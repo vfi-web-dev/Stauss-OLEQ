@@ -22,7 +22,7 @@ services:
       MYSQL_ROOT_PASSWORD: prisma
       MYSQL_DATABASE: tests
   soketi:
-    container_name: "vfi-soketi-server"
+    container_name: "soketi_server"
     restart: unless-stopped
     image: "quay.io/soketi/soketi:1.4-16-debian"
     ports:
