@@ -52,20 +52,20 @@ const isAuthed = (requiredPermission?: "ADMIN") =>
 
     const dbUser = await ctx.prisma.user.upsert({
       where: {
-        email: email,
+        email,
       },
       update: {
         firstName: ctx.user.firstName,
         lastName: ctx.user.lastName,
       },
       create: {
-        email: email ?? "",
+        email,
         firstName: ctx.user.firstName,
         lastName: ctx.user.lastName,
       },
     });
 
-    if(requiredPermission === "ADMIN" && !dbUser.isAdmin) {
+    if (requiredPermission === "ADMIN" && !dbUser.isAdmin) {
       throw new TRPCError({
         code: "UNAUTHORIZED",
         message: "You do not have permission to access this resource",
