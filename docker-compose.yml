@@ -1,0 +1,40 @@
+# Set the version of docker compose to use
+version: '3.9'
+
+# The containers that compose the project
+services:
+  test-db:
+    image: mysql
+    restart: always
+    container_name: vfi-tests-db
+    ports:
+      - '3312:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: prisma
+      MYSQL_DATABASE: tests
+  local-db:
+    image: mysql
+    restart: always
+    container_name: vfi-localdb
+    ports:
+      - '3313:3306'
+    environment:
+      MYSQL_ROOT_PASSWORD: prisma
+      MYSQL_DATABASE: tests
+  soketi:
+    container_name: "vfi-soketi-server"
+    restart: unless-stopped
+    image: "quay.io/soketi/soketi:1.4-16-debian"
+    ports:
+      - "6001:6001"
+      - "9601:9601"
+    environment:
+      DEBUG: 1
+      SOKETI_DEFAULT_APP_ID: app-id
+      SOKETI_DEFAULT_APP_KEY: app-key
+      SOKETI_DEFAULT_APP_SECRET: app-secret
+    networks:
+      - soketi_network
+networks:
+  soketi_network:
+    driver: bridge
