@@ -5,5 +5,9 @@ type Props = {
   children: React.ReactNode;
 };
 export default function Layout({ children }: Props) {
-  return <div className={clsx([""])}>{children}</div>;
+  return (
+    <div className={clsx(["bg-slate-800", "min-h-screen", "text-slate-50"])}>
+      {children}
+    </div>
+  );
 }

@@ -1,0 +1,72 @@
+import * as React from "react";
+
+import {
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
+import clsx from "clsx";
+
+export default function Table<Data>({
+  data,
+  columns,
+}: {
+  data: Data[];
+  columns: ColumnDef<Data, any>[];
+}) {
+  const memoColumns = React.useMemo(() => columns, [columns]);
+  const memoData = React.useMemo(() => data, [data]);
+
+  const table = useReactTable({
+    data: memoData,
+    columns: memoColumns,
+    getCoreRowModel: getCoreRowModel(),
+  });
+
+  return (
+    <>
+      <table className="min-w-full divide-y divide-slate-300">
+        <thead className="bg-slate-700 text-slate-50">
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map((header, index) => (
+                <th
+                  key={header.id}
+                  className={clsx(
+                    "px-3 py-3.5  text-sm font-semibold",
+                    index === 0 ? "text-left" : "text-right"
+                  )}
+                >
+                  {header.isPlaceholder
+                    ? null
+                    : flexRender(
+                        header.column.columnDef.header,
+                        header.getContext()
+                      )}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody className="divide-y divide-slate-500 bg-slate-700">
+          {table.getRowModel().rows.map((row) => (
+            <tr key={row.id}>
+              {row.getVisibleCells().map((cell, index) => (
+                <td
+                  key={cell.id}
+                  className={clsx(
+                    "whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium sm:pl-6",
+                    index === 0 ? "text-left" : "text-right"
+                  )}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
