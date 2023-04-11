@@ -1,6 +1,6 @@
 import React from "react";
-import { cva } from "cva";
-import type { VariantProps } from "cva";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 
 const helperText = cva(["mt-1",  "italic"], {
   variants: {

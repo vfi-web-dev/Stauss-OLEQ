@@ -1,12 +1,11 @@
-
-import type { VariantProps } from "cva";
+import type { VariantProps } from "class-variance-authority";
 import React from "react";
-import { ExclamationCircleIcon } from "@heroicons/react/20/solid";
-import { FieldError } from "react-hook-form";
+import { type FieldError } from "react-hook-form";
 import HelperText from "@/ui/HelperText";
 import InlineIcon from "@/ui/InlineIcon";
 import { input } from "@/ui/Input";
 import InputLabel from "@/ui/InputLabel";
+import { AlertCircleIcon } from "lucide-react";
 
 type TBase = React.DetailedHTMLProps<
   React.InputHTMLAttributes<HTMLTextAreaElement>,
@@ -50,7 +49,6 @@ const TextAreaGroup = React.forwardRef<HTMLTextAreaElement, TInputProps>(
     },
     ref
   ) => {
-
     return (
       <>
         <InputLabel htmlFor={name}>{label}</InputLabel>
@@ -80,7 +78,7 @@ const TextAreaGroup = React.forwardRef<HTMLTextAreaElement, TInputProps>(
           {(error || inlineTrailingAddOn) && (
             <InlineIcon intent={error ? "danger" : "primary"}>
               {error ? (
-                <ExclamationCircleIcon aria-hidden="true" className="h-5 w-5" />
+                <AlertCircleIcon aria-hidden="true" className="h-5 w-5" />
               ) : (
                 inlineTrailingAddOn
               )}

@@ -1,6 +1,6 @@
 
 import React from "react";
-import type { VariantProps } from "cva";
+import type { VariantProps } from "class-variance-authority";
 import { input } from "@/ui/Input";
 
 

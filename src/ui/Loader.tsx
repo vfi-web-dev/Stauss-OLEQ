@@ -1,5 +1,5 @@
-import { cva } from "cva";
-import type { VariantProps } from "cva";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 import * as React from "react";
 
 const loaderWrapper = cva(["flex", "h-full", "w-full"], {

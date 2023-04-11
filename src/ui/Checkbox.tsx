@@ -1,9 +1,9 @@
 import HelperText from "@/ui/HelperText";
 import InputLabel from "@/ui/InputLabel";
-import type { VariantProps } from "cva";
-import { cva } from "cva";
+import type { VariantProps } from "class-variance-authority";
+import { cva } from "class-variance-authority";
 import React from "react";
-import { FieldError } from "react-hook-form";
+import { type FieldError } from "react-hook-form";
 
 const checkbox = cva(["rounded"], {
   variants: {

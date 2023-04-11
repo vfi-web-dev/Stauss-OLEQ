@@ -1,6 +1,6 @@
 import React from "react";
-import { cva } from "cva";
-import type { VariantProps } from "cva";
+import { cva } from "class-variance-authority";
+import type { VariantProps } from "class-variance-authority";
 
 const inlineIcon = cva(
   ["pointer-events-none", "absolute", "inset-y-0", "flex", "items-center"],

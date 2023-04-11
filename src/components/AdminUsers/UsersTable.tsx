@@ -1,11 +1,11 @@
 import React from "react";
-import { type User } from "@prisma/client";
 import Link from "next/link";
 import Table from "@/components/Table";
 import { createColumnHelper } from "@tanstack/react-table";
 import { api } from "@/utils/api";
 import { toast } from "react-toastify";
 import Loader from "@/ui/Loader";
+import { type User } from "@/db/schema";
 
 export default function UsersTable({ data }: { data: User[] }) {
   const qc = api.useContext();
@@ -43,9 +43,9 @@ export default function UsersTable({ data }: { data: User[] }) {
       header: "Admin",
       cell: (info) => (
         <button
-          className={info.getValue() ? "text-green-500" : "text-red-400"}
+          className={info.getValue() ? "text-green-400" : "text-red-400"}
+          disabled={meQ.data?.id === info.row.original.id}
           onClick={() => {
-            if (meQ.data?.id === info.row.original.id) return;
             toggleAdminM.mutate({
               id: info.row.original.id,
               isAdmin: !info.getValue(),
