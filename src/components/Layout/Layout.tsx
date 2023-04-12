@@ -6,8 +6,8 @@ type Props = {
 };
 export default function Layout({ children }: Props) {
   return (
-    <div className={clsx(["bg-slate-800", "min-h-screen", "text-slate-50"])}>
+    <main className={clsx(["bg-slate-800", "min-h-screen", "text-slate-50"])}>
       {children}
-    </div>
+    </main>
   );
 }

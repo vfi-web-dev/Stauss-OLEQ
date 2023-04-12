@@ -1,10 +1,10 @@
 import type { VariantProps } from "class-variance-authority";
 import React from "react";
 import { type FieldError } from "react-hook-form";
-import HelperText from "@/ui/HelperText";
-import InlineIcon from "@/ui/InlineIcon";
-import { input } from "@/ui/Input";
-import InputLabel from "@/ui/InputLabel";
+import HelperText from "@/components/ui/HelperText";
+import InlineIcon from "@/components/ui/InlineIcon";
+import { input } from "@/components/ui/Input";
+import InputLabel from "@/components/ui/InputLabel";
 import { AlertCircleIcon } from "lucide-react";
 
 type TBase = React.DetailedHTMLProps<

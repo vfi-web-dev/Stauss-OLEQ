@@ -1,5 +1,5 @@
-import HelperText from "@/ui/HelperText";
-import InputLabel from "@/ui/InputLabel";
+import HelperText from "@/components/ui/HelperText";
+import InputLabel from "@/components/ui/InputLabel";
 import type { VariantProps } from "class-variance-authority";
 import { cva } from "class-variance-authority";
 import React from "react";

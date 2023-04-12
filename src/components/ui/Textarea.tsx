@@ -1,7 +1,7 @@
 
 import React from "react";
 import type { VariantProps } from "class-variance-authority";
-import { input } from "@/ui/Input";
+import { input } from "@/components/ui/Input";
 
 
 export type InputProps = React.DetailedHTMLProps<

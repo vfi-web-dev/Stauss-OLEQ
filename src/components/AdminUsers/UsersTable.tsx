@@ -4,7 +4,7 @@ import Table from "@/components/Table";
 import { createColumnHelper } from "@tanstack/react-table";
 import { api } from "@/utils/api";
 import { toast } from "react-toastify";
-import Loader from "@/ui/Loader";
+import Loader from "@/components/ui/Loader";
 import { type User } from "@/db/schema";
 
 export default function UsersTable({ data }: { data: User[] }) {

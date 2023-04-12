@@ -8,11 +8,11 @@ export const input = cva(
     variants: {
       intent: {
         primary: [
-          "border-slate-600",
+          "border-blue-600",
           "text-slate-50",
-          "bg-slate-700",
-          "focus:border-neutral-500",
-          "focus:ring-neutral-500",
+          "bg-white",
+          "focus:border-blue-600",
+          "focus:ring-blue-600",
         ],
         danger: [
           "border-red-300",
@@ -59,7 +59,6 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
     );
   }
 );
-
 
 Input.displayName = "Input";
 export default Input;

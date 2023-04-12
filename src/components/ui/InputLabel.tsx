@@ -5,7 +5,7 @@ import type { VariantProps } from "class-variance-authority";
 const inputLabel = cva(["mb-1", "text-sm font-medium",], {
   variants: {
     intent: {
-      primary: ["text-slate-200"],
+      primary: [""],
       danger: ["text-red-600"],
     },
     size: {

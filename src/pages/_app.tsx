@@ -10,7 +10,6 @@ import { api } from "../utils/api";
 
 import "../styles/globals.css";
 import "react-toastify/dist/ReactToastify.css";
-import Layout from "@/components/Layout";
 
 const publicPages = ["/", "/sign-in/[[...index]]", "/sign-up/[[...index]]"];
 
@@ -24,9 +23,7 @@ const MyApp: AppType = ({ Component, pageProps }) => {
         <>
           <SignedIn>
             <div>
-              <Layout>
-                <Component {...pageProps} />
-              </Layout>
+              <Component {...pageProps} />
             </div>
           </SignedIn>
           <SignedOut>
