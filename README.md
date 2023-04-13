@@ -26,4 +26,3 @@
     - [ ] Multiple contacts
 
 - [ ] Lender Partner Landing Partner Sign Up
-  - [ ] 

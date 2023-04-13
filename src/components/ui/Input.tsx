@@ -9,7 +9,7 @@ export const input = cva(
       intent: {
         primary: [
           "border-blue-600",
-          "text-slate-50",
+          "text-slate-900",
           "bg-white",
           "focus:border-blue-600",
           "focus:ring-blue-600",
