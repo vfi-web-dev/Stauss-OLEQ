@@ -10,6 +10,7 @@ import { api } from "../utils/api";
 
 import "../styles/globals.css";
 import "react-toastify/dist/ReactToastify.css";
+import Layout from "@/components/Layout/Layout";
 
 const publicPages = ["/", "/sign-in/[[...index]]", "/sign-up/[[...index]]"];
 
@@ -18,9 +19,11 @@ const MyApp: AppType = ({ Component, pageProps }) => {
   return (
     <ClerkProvider {...pageProps}>
       {publicPages.includes(router.pathname) ? (
-        <Component {...pageProps} />
+        <Layout>
+          <Component {...pageProps} />
+        </Layout>
       ) : (
-        <>
+        <Layout>
           <SignedIn>
             <div>
               <Component {...pageProps} />
@@ -29,7 +32,7 @@ const MyApp: AppType = ({ Component, pageProps }) => {
           <SignedOut>
             <RedirectToSignIn />
           </SignedOut>
-        </>
+        </Layout>
       )}
     </ClerkProvider>
   );

@@ -144,8 +144,8 @@ const ApplicationForm = () => {
           render={({ field: { onChange, value } }) => (
             <Slider
               min={0}
-              max={10_000_000}
-              step={50_000}
+              max={60}
+              step={6}
               onValueChange={onChange}
               value={value}
             />

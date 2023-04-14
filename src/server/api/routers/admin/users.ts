@@ -2,11 +2,60 @@ import { z } from "zod";
 import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
 import { users } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { TRPCError } from "@trpc/server";
+import { createId } from "@/utils/nanoId";
 
 export const adminUserRouter = createTRPCRouter({
+  update: adminProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        email: z.string().email().max(100),
+        firstName: z.string().min(1).max(50),
+        lastName: z.string().min(1).max(50),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db
+        .update(users)
+        .set({
+          email: input.email,
+          firstName: input.firstName,
+          lastName: input.lastName,
+        })
+        .where(eq(users.id, input.id));
+
+      return true;
+    }),
+  create: adminProcedure
+    .input(
+      z.object({
+        email: z.string().email().max(100),
+        firstName: z.string().min(1).max(50),
+        lastName: z.string().min(1).max(50),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db
+        .insert(users)
+        .values({
+          id: createId(),
+          email: input.email,
+          firstName: input.firstName,
+          lastName: input.lastName,
+        })
+        .onDuplicateKeyUpdate({
+          set: {
+            email: input.email,
+            firstName: input.firstName,
+            lastName: input.lastName,
+          },
+        });
+
+      return true;
+    }),
   getAll: adminProcedure.query(async ({ ctx }) => {
     const dbUsers = await ctx.db.select().from(users);
-
     return dbUsers;
   }),
   toggleAdmin: adminProcedure
@@ -17,6 +66,13 @@ export const adminUserRouter = createTRPCRouter({
       })
     )
     .mutation(async ({ ctx, input }) => {
+      if (input.id === ctx.user.id && input.isAdmin === false) {
+        throw new TRPCError({
+          message: "You cannot remove admin privileges from yourself",
+          code: "BAD_REQUEST",
+        });
+      }
+
       await ctx.db
         .update(users)
         .set({

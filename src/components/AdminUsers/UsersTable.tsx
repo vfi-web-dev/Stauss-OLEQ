@@ -6,8 +6,15 @@ import { api } from "@/utils/api";
 import { toast } from "react-toastify";
 import Loader from "@/components/ui/Loader";
 import { type User } from "@/db/schema";
+import { PencilIcon } from "lucide-react";
 
-export default function UsersTable({ data }: { data: User[] }) {
+export default function UsersTable({
+  data,
+  setEditUser,
+}: {
+  data: User[];
+  setEditUser: React.Dispatch<React.SetStateAction<User | boolean>>;
+}) {
   const qc = api.useContext();
   const meQ = api.user.me.useQuery();
 
@@ -22,6 +29,20 @@ export default function UsersTable({ data }: { data: User[] }) {
   });
 
   const columns = [
+    columnHelper.display({
+      header: "Edit",
+      cell: (info) => {
+        return (
+          <button
+            onClick={() => {
+              setEditUser(info.row.original);
+            }}
+          >
+            <PencilIcon className="h-4 w-4" />
+          </button>
+        );
+      },
+    }),
     columnHelper.accessor("firstName", {
       header: "First Name",
       cell: (info) => info.getValue(),
