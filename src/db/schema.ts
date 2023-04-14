@@ -30,13 +30,19 @@ export const users = mysqlTable(
 
 export type User = InferModel<typeof users>;
 
-export const lenders = mysqlTable("lenders", {
-  id: varchar("id", { length: 20 }).primaryKey().notNull(),
-  createdAt: datetime("created_at")
-    .default(sql`(CURRENT_TIMESTAMP())`)
-    .notNull(),
-  companyName: varchar("company_name", { length: 255 }).notNull(),
-});
+export const lenders = mysqlTable(
+  "lenders",
+  {
+    id: varchar("id", { length: 20 }).primaryKey().notNull(),
+    createdAt: datetime("created_at")
+      .default(sql`(CURRENT_TIMESTAMP())`)
+      .notNull(),
+    name: varchar("name", { length: 255 }).notNull(),
+  },
+  (table) => ({
+    nameIdx: uniqueIndex("name_idx").on(table.name),
+  })
+);
 
 export type Lender = InferModel<typeof lenders>;
 

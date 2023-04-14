@@ -1,8 +1,69 @@
-
 import { z } from "zod";
 import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
-import { users } from "@/db/schema";
+import { lenders, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
+import { createId } from "@/utils/nanoId";
 
 export const adminLendersRouter = createTRPCRouter({
+  getAll: adminProcedure.query(async ({ ctx }) => {
+    const lendersDb = await ctx.db.select().from(lenders);
+
+    return lendersDb;
+  }),
+  get: adminProcedure
+    .input(
+      z.object({
+        lenderId: z.string(),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const lenderDb = await ctx.db
+        .select()
+        .from(lenders)
+        .where(eq(lenders.id, input.lenderId));
+
+      return lenderDb;
+    }),
+  update: adminProcedure
+    .input(
+      z.object({
+        lenderId: z.string(),
+        name: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db
+        .update(lenders)
+        .set({
+          name: input.name,
+        })
+        .where(eq(lenders.id, input.lenderId));
+
+      return true;
+    }),
+  create: adminProcedure
+    .input(
+      z.object({
+        name: z.string(),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      const lenderDb = await ctx.db
+        .select({
+          id: lenders.id,
+        })
+        .from(lenders)
+        .where(eq(lenders.name, input.name));
+
+      if (lenderDb.length > 0) {
+        throw new Error("Lender already exists");
+      }
+
+      await ctx.db.insert(lenders).values({
+        id: createId(),
+        name: input.name,
+      });
+
+      return true;
+    }),
 });
