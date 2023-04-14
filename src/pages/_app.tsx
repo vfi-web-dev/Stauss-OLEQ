@@ -19,20 +19,20 @@ const MyApp: AppType = ({ Component, pageProps }) => {
   return (
     <ClerkProvider {...pageProps}>
       {publicPages.includes(router.pathname) ? (
-        <Layout>
-          <Component {...pageProps} />
-        </Layout>
+        <Component {...pageProps} />
       ) : (
-        <Layout>
+        <>
           <SignedIn>
-            <div>
-              <Component {...pageProps} />
-            </div>
+            <Layout>
+              <div>
+                <Component {...pageProps} />
+              </div>
+            </Layout>
           </SignedIn>
           <SignedOut>
             <RedirectToSignIn />
           </SignedOut>
-        </Layout>
+        </>
       )}
     </ClerkProvider>
   );

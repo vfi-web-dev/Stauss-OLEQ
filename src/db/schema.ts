@@ -30,6 +30,36 @@ export const users = mysqlTable(
 
 export type User = InferModel<typeof users>;
 
+export const lenders = mysqlTable("lenders", {
+  id: varchar("id", { length: 20 }).primaryKey().notNull(),
+  createdAt: datetime("created_at")
+    .default(sql`(CURRENT_TIMESTAMP())`)
+    .notNull(),
+  companyName: varchar("company_name", { length: 255 }).notNull(),
+});
+
+export type Lender = InferModel<typeof lenders>;
+
+export const lenderUsers = mysqlTable(
+  "lender_users",
+  {
+    id: varchar("id", { length: 20 }).primaryKey().notNull(),
+    createdAt: datetime("created_at")
+      .default(sql`(CURRENT_TIMESTAMP())`)
+      .notNull(),
+    lenderId: varchar("lender_id", { length: 20 }).notNull(),
+    userId: varchar("user_id", { length: 20 }).notNull(),
+  },
+  (table) => ({
+    lenderIdUserIdIdx: uniqueIndex("lender_id_user_id_idx").on(
+      table.lenderId,
+      table.userId
+    ),
+  })
+);
+
+export type LenderUser = InferModel<typeof lenderUsers>;
+
 export const deals = mysqlTable(
   "deals",
   {
@@ -46,8 +76,10 @@ export const deals = mysqlTable(
     askAmount: int("ask_amount").notNull(),
     useOfFunds: varchar("use_of_funds", { length: 1000 }).notNull(),
     termLength: smallint("term_length").notNull(),
-    timelineMonths: tinyint("timeline_months").notNull(), 
-    financialStatements: varchar("financial_statements", { length: 255 }).notNull(),
+    timelineMonths: tinyint("timeline_months").notNull(),
+    financialStatements: varchar("financial_statements", {
+      length: 255,
+    }).notNull(),
     amountRaised: int("amount_raised"),
     ownerInvested: int("owner_invested"),
     currentCash: int("current_cash"),
@@ -56,4 +88,5 @@ export const deals = mysqlTable(
   (table) => ({
     emailIdx: uniqueIndex("email_idx").on(table.email),
     askAmountIdx: uniqueIndex("ask_amount_idx").on(table.askAmount),
-  }))
+  })
+);
