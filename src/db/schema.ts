@@ -90,6 +90,7 @@ export const deals = mysqlTable(
     ownerInvested: int("owner_invested"),
     currentCash: int("current_cash"),
     callTime: datetime("call_time").notNull(),
+    lenderContact: varchar("lender_contact", { length: 20 }),
   },
   (table) => ({
     emailIdx: uniqueIndex("email_idx").on(table.email),

@@ -3,8 +3,19 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import InputGroup from "@/components/ui/InputGroup";
 import { Button } from "@/components/ui/Button";
+import { Lender } from "@/db/schema";
+import { api } from "@/utils/api";
+import { toast } from "react-toastify";
 
-const LenderForm = () => {
+const LenderForm = ({
+  lender,
+  cancel,
+}: {
+  lender?: Lender;
+  cancel: () => void;
+}) => {
+  const qc = api.useContext();
+
   const formSchema = z.object({
     name: z.string().min(1).max(255),
   });
@@ -13,13 +24,44 @@ const LenderForm = () => {
 
   const form = useForm<TFormSchema>({
     resolver: zodResolver(formSchema),
+    defaultValues: {
+      name: lender?.name || "",
+    },
   });
 
   const errors = form.formState.errors;
 
+  const createM = api.admin.lenders.create.useMutation({
+    onSuccess: () => {
+      qc.admin.lenders.invalidate();
+      toast.success("Lender created");
+      cancel();
+    },
+    onError: (err) => {
+      toast.error(err.message);
+    },
+  });
+
+  const updateM = api.admin.lenders.update.useMutation({
+    onSuccess: () => {
+      qc.admin.lenders.invalidate();
+      toast.success("Lender updated");
+      cancel();
+    },
+    onError: (err) => {
+      toast.error(err.message);
+    },
+  });
+
   const onSubmit = (data: TFormSchema) => {
-    console.log(data);
+    if (lender) {
+      updateM.mutate({ lenderId: lender.id, ...data });
+    } else {
+      createM.mutate(data);
+    }
   };
+
+  const isLoading = createM.isLoading || updateM.isLoading;
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
@@ -28,7 +70,10 @@ const LenderForm = () => {
         label="Company Name"
         {...form.register("name")}
       />
-      <Button>Save</Button>
+      <Button disabled={isLoading}>{isLoading ? "Saving..." : "Save"}</Button>
+      <Button type={"button"} onClick={cancel}>
+        Cancel
+      </Button>
     </form>
   );
 };
