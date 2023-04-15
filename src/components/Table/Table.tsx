@@ -25,8 +25,8 @@ export default function Table<Data>({
   });
 
   return (
-    <>
-      <table className="min-w-full divide-y divide-slate-300">
+    <div className={clsx(['overflow-x-auto'])}>
+      <table className="w-full divide-y divide-slate-30">
         <thead className="bg-slate-700 text-slate-50">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
@@ -67,6 +67,6 @@ export default function Table<Data>({
           ))}
         </tbody>
       </table>
-    </>
+    </div>
   );
 }

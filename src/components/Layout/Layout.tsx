@@ -1,6 +1,7 @@
 import React from "react";
 import clsx from "clsx";
-import Sidebar from "@/components/AdminDashboard/Sidebar";
+import Sidebar from "@/components/Layout/Sidebar";
+import { ToastContainer } from "react-toastify";
 
 type Props = {
   children: React.ReactNode;
@@ -20,6 +21,9 @@ export default function Layout({ children }: Props) {
       >
         <div className={clsx(["px-4", "sm-px-6", "lg:px-8"])}>{children}</div>
       </main>
+      <aside>
+        <ToastContainer autoClose={4000} />
+      </aside>
     </>
   );
 }

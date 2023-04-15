@@ -2,8 +2,8 @@ import { Fragment, useState } from "react";
 import { Dialog, Transition } from "@headlessui/react";
 import { MenuIcon, XIcon } from "lucide-react";
 import { UserButton } from "@clerk/nextjs";
-import SidebarContent from "@/components/AdminDashboard/SidebarContent";
 import clsx from "clsx";
+import SidebarContent from "@/components/Layout/SidebarContent";
 
 export default function Sidebar() {
   const [sidebarOpen, setSidebarOpen] = useState(false);

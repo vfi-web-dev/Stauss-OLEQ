@@ -11,6 +11,7 @@ import { api } from "../utils/api";
 import "../styles/globals.css";
 import "react-toastify/dist/ReactToastify.css";
 import Layout from "@/components/Layout/Layout";
+import { ToastContainer } from "react-toastify";
 
 const publicPages = ["/", "/sign-in/[[...index]]", "/sign-up/[[...index]]"];
 
@@ -19,7 +20,14 @@ const MyApp: AppType = ({ Component, pageProps }) => {
   return (
     <ClerkProvider {...pageProps}>
       {publicPages.includes(router.pathname) ? (
-        <Component {...pageProps} />
+        <>
+          <main>
+            <Component {...pageProps} />
+          </main>
+          <aside>
+            <ToastContainer autoClose={4000} />
+          </aside>
+        </>
       ) : (
         <>
           <SignedIn>

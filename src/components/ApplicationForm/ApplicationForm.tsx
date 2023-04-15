@@ -6,6 +6,8 @@ import { Button } from "@/components/Primer/Button";
 import clsx from "clsx";
 import TypeRadios from "@/components/ApplicationForm/TypeRadios";
 import { Slider } from "@/components/ui/Slider";
+import { api } from "@/utils/api";
+import { toast } from "react-toastify";
 
 const formSchema = z.object({
   companyName: z.string().min(1).max(255),
@@ -51,8 +53,33 @@ const ApplicationForm = () => {
 
   const errors = form.formState.errors;
 
+  const createM = api.deals.create.useMutation({
+    onSuccess: () => {
+      toast.success("Application Submitted! We'll be in touch soon.");
+    },
+    onError: (err) => {
+      toast.error(err.message);
+    },
+  });
+
   const onSubmit = (data: FormSchema) => {
-    console.log(data);
+    createM.mutate({
+      companyName: data.companyName,
+      financeType: data.financeType,
+      email: data.email,
+      firstName: data.firstName,
+      lastName: data.lastName,
+      prevYearRevenue: data.prevYearRevenue[0] ?? 0,
+      askAmount: data.askAmount[0] ?? 0,
+      useOfFunds: data.useOfFunds,
+      termLength: data.termLength[0] ?? 0,
+      timelineMonths: data.timelineMonths[0] ?? 0,
+      financialStatements: data.financialStatements,
+      amountRaised: data.amountRaised[0] ?? 0,
+      ownerInvested: data.ownerInvested[0] ?? 0,
+      currentCash: data.currentCash[0] ?? 0,
+      callTime: data.callTime,
+    });
   };
 
   return (
