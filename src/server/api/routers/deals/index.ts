@@ -1,7 +1,6 @@
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
 import { deals } from "@/db/schema";
-import { eq } from "drizzle-orm";
 import { createId } from "@/utils/nanoId";
 
 export const dealsRouter = createTRPCRouter({

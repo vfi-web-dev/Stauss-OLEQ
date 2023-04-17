@@ -5,18 +5,29 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { api } from "@/utils/api";
 import { toast } from "react-toastify";
 import Loader from "@/components/ui/Loader";
-import { type User } from "@/db/schema";
 import { PencilIcon } from "lucide-react";
+import {
+  SelectTrigger,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectValue,
+} from "@/components/ui/Select";
+import { RouterOutputs } from "@/utils/api";
+
+export type GetAllUser = RouterOutputs["admin"]["users"]["getAll"][number];
 
 export default function UsersTable({
   data,
   setEditUser,
 }: {
-  data: User[];
-  setEditUser: React.Dispatch<React.SetStateAction<User | boolean>>;
+  data: RouterOutputs["admin"]["users"]["getAll"];
+  setEditUser: React.Dispatch<React.SetStateAction<GetAllUser | boolean>>;
 }) {
   const qc = api.useContext();
   const meQ = api.user.me.useQuery();
+
+  const lendersQ = api.admin.lenders.getAll.useQuery();
 
   const toggleAdminM = api.admin.users.toggleAdmin.useMutation({
     onSuccess: async () => {
@@ -27,6 +38,41 @@ export default function UsersTable({
       toast.error(err.message);
     },
   });
+
+  const assignLenderM = api.admin.users.assignLender.useMutation({
+    onMutate: async ({ lenderId, userId }) => {
+      await qc.admin.users.getAll.cancel();
+      const previousUsers = qc.admin.users.getAll.getData();
+
+      qc.admin.users.getAll.setData(undefined, (old) => {
+        return old?.map((user) => {
+          if (user.id === userId) {
+            return {
+              ...user,
+              lenderId,
+            };
+          }
+          return user;
+        });
+      });
+
+      return previousUsers;
+    },
+    onSuccess: async () => {
+      qc.admin.users.invalidate();
+    },
+    onError: (err) => {
+      toast.error(err.message);
+    },
+  });
+
+  const handleLenderChange = (lenderId: string, userId: string) => {
+    assignLenderM.mutate({ lenderId, userId });
+  };
+
+  const uniqueLenders = lendersQ.data?.filter(
+    (lender, index, self) => index === self.findIndex((t) => t.id === lender.id)
+  );
 
   const columns = [
     columnHelper.display({
@@ -60,6 +106,33 @@ export default function UsersTable({
         </Link>
       ),
     }),
+    columnHelper.display({
+      header: "Lender",
+      cell: (info) => {
+        return uniqueLenders ? (
+          <Select
+            onValueChange={(value) =>
+              handleLenderChange(value, info.row.original.id)
+            }
+            value={info.row.original.lenderId || undefined}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Assign a lender" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={""}>No Lender</SelectItem>
+              {uniqueLenders.map((lender) => {
+                return (
+                  <SelectItem key={lender.id} value={lender.id}>
+                    {lender.name}
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+        ) : null;
+      },
+    }),
     columnHelper.accessor("isAdmin", {
       header: "Admin",
       cell: (info) => (
@@ -89,4 +162,4 @@ export default function UsersTable({
   return <Table data={data} columns={columns} />;
 }
 
-const columnHelper = createColumnHelper<User>();
+const columnHelper = createColumnHelper<GetAllUser>();

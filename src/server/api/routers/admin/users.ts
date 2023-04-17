@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
-import { users } from "@/db/schema";
+import { lenders, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { TRPCError } from "@trpc/server";
 import { createId } from "@/utils/nanoId";
@@ -55,9 +55,38 @@ export const adminUserRouter = createTRPCRouter({
       return true;
     }),
   getAll: adminProcedure.query(async ({ ctx }) => {
-    const dbUsers = await ctx.db.select().from(users);
+    const dbUsers = await ctx.db
+      .select({
+        id: users.id,
+        email: users.email,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        isAdmin: users.isAdmin,
+        lenderName: lenders.name,
+        lenderId: lenders.id,
+      })
+      .from(users)
+      .leftJoin(lenders, eq(users.lenderId, lenders.id));
+
     return dbUsers;
   }),
+  assignLender: adminProcedure
+    .input(
+      z.object({
+        userId: z.string(),
+        lenderId: z.string().or(z.null()),
+      })
+    )
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db
+        .update(users)
+        .set({
+          lenderId: input.lenderId ?? null,
+        })
+        .where(eq(users.id, input.userId));
+
+      return true;
+    }),
   toggleAdmin: adminProcedure
     .input(
       z.object({

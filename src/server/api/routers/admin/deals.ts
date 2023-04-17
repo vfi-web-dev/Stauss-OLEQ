@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
-import { deals, lenderUsers, lenders, users } from "@/db/schema";
+import { deals,  lenders, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { createId } from "@/utils/nanoId";
+import { TRPCError } from "@trpc/server";
 
 export const adminDealsRouter = createTRPCRouter({
   getAll: adminProcedure.query(async ({ ctx }) => {
@@ -13,4 +14,26 @@ export const adminDealsRouter = createTRPCRouter({
 
     return dealsDb;
   }),
+  get: adminProcedure
+    .input(
+      z.object({
+        dealId: z.string(),
+      })
+    )
+    .query(async ({ ctx, input }) => {
+      const dealDb = await ctx.db
+        .select()
+        .from(deals)
+        .where(eq(deals.id, input.dealId))
+        .limit(1);
+
+      if (!dealDb[0]) {
+        throw new TRPCError({
+          code: "NOT_FOUND",
+          message: "Deal not found",
+        });
+      }
+
+      return dealDb[0];
+    }),
 });

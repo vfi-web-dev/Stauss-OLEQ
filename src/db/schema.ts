@@ -22,6 +22,7 @@ export const users = mysqlTable(
     firstName: varchar("first_name", { length: 50 }),
     lastName: varchar("last_name", { length: 50 }),
     isAdmin: boolean("is_admin").default(false),
+    lenderId: varchar("lender_id", { length: 20 }),
   },
   (table) => ({
     emailIdx: uniqueIndex("email_idx").on(table.email),
@@ -45,26 +46,6 @@ export const lenders = mysqlTable(
 );
 
 export type Lender = InferModel<typeof lenders>;
-
-export const lenderUsers = mysqlTable(
-  "lender_users",
-  {
-    id: varchar("id", { length: 20 }).primaryKey().notNull(),
-    createdAt: datetime("created_at")
-      .default(sql`(CURRENT_TIMESTAMP())`)
-      .notNull(),
-    lenderId: varchar("lender_id", { length: 20 }).notNull(),
-    userId: varchar("user_id", { length: 20 }).notNull(),
-  },
-  (table) => ({
-    lenderIdUserIdIdx: uniqueIndex("lender_id_user_id_idx").on(
-      table.lenderId,
-      table.userId
-    ),
-  })
-);
-
-export type LenderUser = InferModel<typeof lenderUsers>;
 
 export const deals = mysqlTable("deals", {
   id: varchar("id", { length: 20 }).primaryKey().notNull(),

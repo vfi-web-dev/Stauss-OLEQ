@@ -3,18 +3,18 @@ import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import InputGroup from "@/components/ui/InputGroup";
-import { User } from "@/db/schema";
 import { Button } from "@/components/ui/Button";
 import { api } from "@/utils/api";
 import { toast } from "react-toastify";
 import clsx from "clsx";
+import { GetAllUser } from "@/components/AdminUsers/UsersTable";
 
 const UserForm = ({
   user,
   setEditUser,
 }: {
-  user?: User | boolean;
-  setEditUser: React.Dispatch<React.SetStateAction<User | boolean>>;
+  user?: GetAllUser | boolean;
+  setEditUser: React.Dispatch<React.SetStateAction<GetAllUser | boolean>>;
 }) => {
   const qc = api.useContext();
   const formSchema = z.object({

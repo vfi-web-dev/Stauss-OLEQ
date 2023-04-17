@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
-import { deals, lenderUsers, lenders, users } from "@/db/schema";
+import { deals, lenders, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { createId } from "@/utils/nanoId";
 
@@ -11,12 +11,12 @@ export const adminLendersRouter = createTRPCRouter({
         id: lenders.id,
         name: lenders.name,
         createdAt: lenders.createdAt,
-        // deals: deals.id,
       })
       .from(lenders)
-      .leftJoin(lenderUsers, eq(lenders.id, lenderUsers.lenderId))
-      .leftJoin(users, eq(lenderUsers.userId, users.id))
+      .leftJoin(users, eq(lenders.id, users.lenderId))
       .leftJoin(deals, eq(users.id, deals.lenderContact));
+
+    
 
     return lendersDb;
   }),
@@ -30,8 +30,7 @@ export const adminLendersRouter = createTRPCRouter({
       const lenderDb = await ctx.db
         .select()
         .from(lenders)
-        .leftJoin(lenderUsers, eq(lenders.id, lenderUsers.lenderId))
-        .leftJoin(users, eq(lenderUsers.userId, users.id))
+        .leftJoin(users, eq(lenders.id, users.lenderId))
         .leftJoin(deals, eq(users.id, deals.lenderContact))
         .where(eq(lenders.id, input.lenderId));
 
