@@ -2,17 +2,87 @@ import React from "react";
 import Link from "next/link";
 import Table from "@/components/Table";
 import { createColumnHelper } from "@tanstack/react-table";
-import { type Deal } from "@/db/schema";
 import dt from "date-and-time";
 import { formatDollars } from "@/utils/generalFunctions";
+import { DealForTable } from "@/components/AdminDashboard";
+import { api } from "@/utils/api";
+import {
+  SelectTrigger,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectValue,
+} from "@/components/ui/Select";
+import { toast } from "react-toastify";
 
-export default function DealsTable({ data }: { data: Deal[] }) {
+export default function DealsTable({ data }: { data: DealForTable[] }) {
+  const qc = api.useContext();
+  const lendersQ = api.admin.lenders.allIndividuals.useQuery();
+
+  const assignLenderM = api.admin.deals.assignLender.useMutation({
+    onMutate: async ({ userId, dealId }) => {
+      await qc.admin.deals.getAll.cancel();
+      const previousDeals = qc.admin.deals.getAll.getData();
+
+      qc.admin.deals.getAll.setData(undefined, (old) => {
+        return old?.map((deal) => {
+          if (deal.id === dealId) {
+            return {
+              ...deal,
+              lenderId: userId,
+            };
+          }
+          return deal;
+        });
+      });
+
+      return previousDeals;
+    },
+    onError: (err) => {
+      toast.error(err.message);
+    },
+    onSettled: async () => {
+      await qc.admin.deals.getAll.invalidate();
+    },
+  });
+
   const columns = [
     columnHelper.accessor("id", {
       header: "ID",
       cell: (info) => (
         <Link href={`/admin/deals/${info.getValue()}`}>{info.getValue()}</Link>
       ),
+    }),
+
+    columnHelper.display({
+      header: "Lender",
+      cell: (info) => {
+        return lendersQ.data ? (
+          <Select
+            onValueChange={(value) => {
+              assignLenderM.mutate({
+                dealId: info.row.original.id,
+                userId: value,
+              });
+            }}
+            value={info.row.original.lenderContact || undefined}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Assign a lender" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={""}>No Lender</SelectItem>
+              {lendersQ.data.map((lender) => {
+                return (
+                  <SelectItem key={lender.id} value={lender.id}>
+                    {lender.lenderName} - {lender.firstName} {lender.lastName}
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+        ) : null;
+      },
     }),
     columnHelper.accessor("createdAt", {
       header: "Date Submitted",
@@ -71,4 +141,4 @@ export default function DealsTable({ data }: { data: Deal[] }) {
   return <Table data={data} columns={columns} />;
 }
 
-const columnHelper = createColumnHelper<Deal>();
+const columnHelper = createColumnHelper<DealForTable>();

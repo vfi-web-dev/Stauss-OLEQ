@@ -5,6 +5,20 @@ import { eq } from "drizzle-orm";
 import { createId } from "@/utils/nanoId";
 
 export const adminLendersRouter = createTRPCRouter({
+  allIndividuals: adminProcedure.query(async ({ ctx }) => {
+    const dbLenders = await ctx.db
+      .select({
+        lenderName: lenders.name,
+        id: users.id,
+        firstName: users.firstName,
+        lastName: users.lastName,
+      })
+      .from(lenders)
+      .innerJoin(users, eq(lenders.id, users.lenderId))
+      .orderBy(lenders.name);
+
+    return dbLenders;
+  }),
   getAll: adminProcedure.query(async ({ ctx }) => {
     const lendersDb = await ctx.db
       .select({
@@ -12,7 +26,7 @@ export const adminLendersRouter = createTRPCRouter({
         name: lenders.name,
         createdAt: lenders.createdAt,
       })
-      .from(lenders)
+      .from(lenders);
 
     return lendersDb;
   }),
