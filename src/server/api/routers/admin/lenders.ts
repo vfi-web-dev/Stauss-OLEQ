@@ -13,10 +13,6 @@ export const adminLendersRouter = createTRPCRouter({
         createdAt: lenders.createdAt,
       })
       .from(lenders)
-      .leftJoin(users, eq(lenders.id, users.lenderId))
-      .leftJoin(deals, eq(users.id, deals.lenderContact));
-
-    
 
     return lendersDb;
   }),

@@ -70,10 +70,6 @@ export default function UsersTable({
     assignLenderM.mutate({ lenderId, userId });
   };
 
-  const uniqueLenders = lendersQ.data?.filter(
-    (lender, index, self) => index === self.findIndex((t) => t.id === lender.id)
-  );
-
   const columns = [
     columnHelper.display({
       header: "Edit",
@@ -109,7 +105,7 @@ export default function UsersTable({
     columnHelper.display({
       header: "Lender",
       cell: (info) => {
-        return uniqueLenders ? (
+        return lendersQ.data ? (
           <Select
             onValueChange={(value) =>
               handleLenderChange(value, info.row.original.id)
@@ -121,7 +117,7 @@ export default function UsersTable({
             </SelectTrigger>
             <SelectContent>
               <SelectItem value={""}>No Lender</SelectItem>
-              {uniqueLenders.map((lender) => {
+              {lendersQ.data.map((lender) => {
                 return (
                   <SelectItem key={lender.id} value={lender.id}>
                     {lender.name}
