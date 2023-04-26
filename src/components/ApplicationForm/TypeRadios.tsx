@@ -34,7 +34,7 @@ const RadioOption = ({
 }) => {
   const currentValue = form.watch().financeType;
   return (
-    <div className={clsx([""])}>
+    <div className={clsx(["flex", "justify-evenly", "space-x-4"])}>
       <input
         type="radio"
         {...form.register("financeType")}
@@ -44,22 +44,26 @@ const RadioOption = ({
       />
       <label
         className={clsx([
+          "w-full",
           "border",
           "p-4",
-          "rounded-md",
+          "rounded-2xl",
           "cursor-pointer",
           "text-center",
           "w-1/4",
-          "text-sm",
+          "text-lg",
           "font-medium",
           "text-gray-900",
-          "bg-white",
-          "hover:bg-gray-50",
           "focus:outline-none",
           "focus:ring-2",
           "focus:ring-offset-2",
-          "focus:ring-indigo-500",
-          currentValue === value && "border-indigo-500",
+          "focus:ring-lime-500",
+          currentValue === value && "text-white",
+          currentValue === value && "bg-lime-600",
+          "hover:bg-lime-600",
+          "hover:text-white",
+          "transition-all",
+          "duration-300",
         ])}
         htmlFor={value}
       >

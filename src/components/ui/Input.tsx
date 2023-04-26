@@ -8,16 +8,13 @@ export const input = cva(
     variants: {
       intent: {
         primary: [
-          "border-blue-600",
-          "text-slate-100",
-          "bg-slate-700",
-          "focus:border-blue-600",
-          "focus:ring-blue-600",
+          "border-neutral-600",
+          "focus:border-neutral-600",
+          "focus:ring-neutral-600",
         ],
         danger: [
           "border-red-300",
           "text-red-400",
-          "bg-slate-700",
           "placeholder-red-300",
           "focus:border-red-500",
           "focus:outline-none",

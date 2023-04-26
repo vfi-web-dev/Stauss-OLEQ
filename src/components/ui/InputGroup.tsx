@@ -49,7 +49,7 @@ const InputGroup = React.forwardRef<HTMLInputElement, TInputProps>(
     ref
   ) => {
     return (
-      <>
+      <div>
         <InputLabel htmlFor={name}>{label}</InputLabel>
         <div className="relative mt-1 rounded-md shadow-sm">
           {inlineLeadingAddOn && (
@@ -89,7 +89,7 @@ const InputGroup = React.forwardRef<HTMLInputElement, TInputProps>(
             {error?.message ?? helperText}
           </HelperText>
         )}
-      </>
+      </div>
     );
   }
 );

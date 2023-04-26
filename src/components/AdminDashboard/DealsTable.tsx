@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/Select";
 import { toast } from "react-toastify";
+import { PencilIcon } from "lucide-react";
 
 export default function DealsTable({ data }: { data: DealForTable[] }) {
   const qc = api.useContext();
@@ -48,9 +49,11 @@ export default function DealsTable({ data }: { data: DealForTable[] }) {
 
   const columns = [
     columnHelper.accessor("id", {
-      header: "ID",
+      header: "Details",
       cell: (info) => (
-        <Link href={`/admin/deals/${info.getValue()}`}>{info.getValue()}</Link>
+        <Link href={`/admin/deals/${info.getValue()}`}>
+          <PencilIcon />
+        </Link>
       ),
     }),
 
