@@ -1,8 +1,9 @@
 import About from "@/components/About";
-import ApplicationForm from "@/components/ApplicationForm/ApplicationForm";
 import ApplicationWrapper from "@/components/ApplicationForm/ApplicationWrapper";
+import FAQs from "@/components/FAQs/FAQs";
 import Hero from "@/components/Hero/Hero";
 import HowItWorks from "@/components/HowItWorks/HowItWorks";
+import InfoSection from "@/components/InfoSection";
 import clsx from "clsx";
 import Head from "next/head";
 
@@ -23,6 +24,8 @@ export default function Home() {
         <ApplicationWrapper />
         <About />
         <HowItWorks />
+        <FAQs />
+        <InfoSection />
       </div>
     </>
   );
