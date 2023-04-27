@@ -5,7 +5,7 @@ import ApplicationForm from "@/components/ApplicationForm/ApplicationForm";
 export default function ApplicationWrapper() {
   return (
     <div
-      id="application"
+      id="apply"
       className={clsx([
         "-my-16",
         "max-w-3xl",

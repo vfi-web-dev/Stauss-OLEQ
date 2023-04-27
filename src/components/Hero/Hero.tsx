@@ -1,12 +1,10 @@
 import React from "react";
 import clsx from "clsx";
-import TopBar from "@/components/Hero/TopBar";
 import ImageSvg from "@/components/Hero/ImageSvg";
 
 export default function Hero() {
   return (
     <div className={clsx(["bg-gradient-to-b from-teal-50 to-teal-100"])}>
-      <TopBar />
       <div className={clsx(["text-center", "py-12", "max-w-2xl", "mx-auto"])}>
         <h1 className={clsx(["text-4xl", "font-semibold", "pb-6"])}>
           <span className={clsx(["text-sky-600"])}>Business</span> Lending

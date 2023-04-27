@@ -1,9 +1,12 @@
 import About from "@/components/About";
 import ApplicationWrapper from "@/components/ApplicationForm/ApplicationWrapper";
 import FAQs from "@/components/FAQs/FAQs";
+import Footer from "@/components/Footer/Footer";
 import Hero from "@/components/Hero/Hero";
 import HowItWorks from "@/components/HowItWorks/HowItWorks";
 import InfoSection from "@/components/InfoSection";
+import Testimonials from "@/components/Testimonials/Testimonials";
+import TopBar from "@/components/TopBar";
 import clsx from "clsx";
 import Head from "next/head";
 
@@ -20,12 +23,17 @@ export default function Home() {
         />
       </Head>
       <div className={clsx(["bg-neutral-50"])}>
-        <Hero />
-        <ApplicationWrapper />
-        <About />
-        <HowItWorks />
-        <FAQs />
-        <InfoSection />
+        <TopBar />
+        <main>
+          <Hero />
+          <ApplicationWrapper />
+          <About />
+          <HowItWorks />
+          <FAQs />
+          <InfoSection />
+          <Testimonials />
+          <Footer />
+        </main>
       </div>
     </>
   );
