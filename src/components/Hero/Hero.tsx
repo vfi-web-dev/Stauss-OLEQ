@@ -29,7 +29,7 @@ export default function Hero() {
         >
           Get Funded Today
         </button>
-        <div className={clsx(["flex", "justify-center"])}>
+        <div className={clsx(["flex", "justify-center", "py-12"])}>
           <ImageSvg />
         </div>
       </div>

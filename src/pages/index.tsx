@@ -32,7 +32,7 @@ export default function Home() {
           <FAQs />
           <InfoSection />
           <Testimonials />
-          <Footer />
+          <Footer /> 
         </main>
       </div>
     </>

@@ -4,13 +4,20 @@ import HandshakeSVG from "@/components/InfoSection/HandshakeSVG";
 
 export default function InfoSection() {
   return (
-    <div id="how-it-works" className={clsx(["max-w-3xl", "mx-auto"])}>
+    <div id="how-it-works" className={clsx(["max-w-3xl", "mx-auto", "px-4"])}>
       <div className={clsx(["grid", "grid-cols-2", "gap-12", "items-center"])}>
-        <div className={clsx(["flex"])}>
+        <div className={clsx(["flex", "col-span-2", "sm:col-span-1"])}>
           <HandshakeSVG />
         </div>
-        <div>
-          <h3 className={clsx(["text-5xl", "font-semibold", "pb-6"])}>
+        <div
+          className={clsx([
+            "col-span-2",
+            "sm:col-span-1",
+            "text-center",
+            "sm:text-left",
+          ])}
+        >
+          <h3 className={clsx(["text-4xl", "font-semibold", "pb-6"])}>
             Managing Future Growth
           </h3>
           <p>

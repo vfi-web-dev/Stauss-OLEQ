@@ -10,7 +10,7 @@ export default function HowItWorks() {
           <span className="inline-flex items-center rounded-full bg-green-50 px-4 py-1 font-medium text-green-700 ring-1 ring-inset ring-green-600/10">
             HOW IT WORKS
           </span>
-          <h1 className={clsx(["text-5xl", "py-4", "font-semibold"])}>
+          <h1 className={clsx(["text-4xl", "py-4", "font-semibold"])}>
             Help People Save
           </h1>
           <p className={clsx(["max-w-sm", "mx-auto"])}>
@@ -26,6 +26,7 @@ export default function HowItWorks() {
           "gap-4",
           "items-center",
           "pt-10",
+          "px-4",
         ])}
       >
         <Card
@@ -64,14 +65,39 @@ function Card({
   description: string;
 }) {
   return (
-    <div className={clsx(["rounded-lg", "drop-shadow-lg", "p-8", "bg-white"])}>
+    <div
+      className={clsx([
+        "rounded-lg",
+        "drop-shadow-lg",
+        "p-8",
+        "bg-white",
+        "col-span-3",
+        "sm:col-span-1",
+        "h-full"
+      ])}
+    >
       <div
-        className={clsx(["rounded-full", "bg-green-600", "p-4", "inline-flex"])}
+        className={clsx([
+          "flex",
+          "sm:block",
+          "space-x-4",
+          "items-center",
+          "sm:space-x-0",
+        ])}
       >
-        {icon}
+        <div
+          className={clsx([
+            "rounded-full",
+            "bg-green-600",
+            "p-4",
+            "inline-flex",
+          ])}
+        >
+          {icon}
+        </div>
+        <h3 className={clsx(["py-6", "text-3xl", "font-semibold"])}>{title}</h3>
       </div>
-      <h3 className={clsx(["py-6", "text-3xl", "font-semibold"])}>{title}</h3>
-      <p>{description}</p>
+      <p className={clsx(["p-4", "sm:p-0"])}>{description}</p>
     </div>
   );
 }

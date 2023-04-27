@@ -5,18 +5,18 @@ import {
   AccordionContent,
   AccordionItem,
   AccordionTrigger,
-} from "@/components/ui/Accordian";
+} from "@/components/ui/Accordion";
 
 export default function FAQs() {
   return (
-    <div id="faqs" className={clsx(["py-12", "max-w-3xl", "mx-auto"])}>
+    <div id="faqs" className={clsx(["py-12", "max-w-3xl", "mx-auto", "px-4"])}>
       <div className={clsx(["text-center"])}>
         <div className={clsx(["py-4"])}>
           <span className="inline-flex items-center rounded-full bg-teal-50 px-4 py-1 font-medium text-sky-700 ring-1 ring-inset ring-sky-600/10">
             F. A. Q.
           </span>
         </div>
-        <h1 className={clsx(["text-5xl", "font-semibold"])}>
+        <h1 className={clsx(["text-4xl", "font-semibold"])}>
           Frequently Asked Questions
         </h1>
         <p className={clsx(["py-4"])}>
@@ -27,8 +27,10 @@ export default function FAQs() {
         className={clsx([
           "bg-sky-100",
           "rounded-2xl",
-          "px-20",
-          "py-12",
+          "px-10",
+          "sm:px-20",
+          "py-6",
+          "sm:py-12",
         ])}
       >
         <Accordion type="single" collapsible>

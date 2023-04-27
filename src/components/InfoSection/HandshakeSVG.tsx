@@ -1,11 +1,10 @@
 import React from "react";
-import clsx from "clsx";
 
 export default function HandshakeSVG() {
   return (
     <svg
       width="678"
-      height="480"
+      height="360"
       viewBox="0 0 678 526"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"

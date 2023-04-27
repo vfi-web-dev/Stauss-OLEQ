@@ -1,8 +1,8 @@
 const ImageSvg = () => {
   return (
     <svg
-      width="954"
-      height="355"
+      width="600"
+      height="200"
       viewBox="0 0 954 355"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
