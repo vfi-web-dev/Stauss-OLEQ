@@ -9,6 +9,13 @@ import { api } from "@/utils/api";
 import { toast } from "react-toastify";
 import { Button } from "@/components/ui/Button";
 import TextAreaGroup from "@/components/ui/TextAreaGroup";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/Select";
 
 const formSchema = z.object({
   companyName: z.string().min(1).max(255),
@@ -34,20 +41,20 @@ const ApplicationForm = () => {
   const form = useForm<FormSchema>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      companyName: "Company Name",
-      firstName: "First Name",
-      lastName: "Last Name",
-      email: "email@gmail.test.com",
-      useOfFunds: "Get rich",
-      financialStatements: "Audited Financial Statements",
-      financeType: "ventureLeasing",
-      prevYearRevenue: [50_000],
-      askAmount: [500_000],
+      // companyName: "Company Name",
+      // firstName: "First Name",
+      // lastName: "Last Name",
+      // email: "email@gmail.test.com",
+      // useOfFunds: "Get rich",
+      // financialStatements: "Audited",
+      // financeType: "ventureLeasing",
+      prevYearRevenue: [0],
+      askAmount: [10_000_000],
       termLength: [36],
       timelineMonths: [6],
-      amountRaised: [100_000],
-      ownerInvested: [100_000],
-      currentCash: [75_000],
+      amountRaised: [0],
+      ownerInvested: [0],
+      currentCash: [0],
       // callTime: new Date().toISOString().slice(0, 10),
     },
   });
@@ -167,8 +174,8 @@ const ApplicationForm = () => {
                     render={({ field: { onChange, value } }) => (
                       <Slider
                         min={0}
-                        max={10_000_000}
-                        step={50_000}
+                        max={50_000_000}
+                        step={250_000}
                         onValueChange={onChange}
                         value={value}
                       />
@@ -188,8 +195,8 @@ const ApplicationForm = () => {
                     name="askAmount"
                     render={({ field: { onChange, value } }) => (
                       <Slider
-                        min={0}
-                        max={10_000_000}
+                        min={250_000}
+                        max={50_000_000}
                         step={50_000}
                         onValueChange={onChange}
                         value={value}
@@ -198,15 +205,6 @@ const ApplicationForm = () => {
                   />
                 </div>
 
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <TextAreaGroup
-                    error={errors?.useOfFunds}
-                    label="Use of Funds"
-                    placeholder="Use of Funds"
-                    helperText="Please describe how you plan to use the funds."
-                    {...form.register("useOfFunds")}
-                  />
-                </div>
                 <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
                   <label
                     htmlFor="termLength"
@@ -250,78 +248,121 @@ const ApplicationForm = () => {
                   />
                 </div>
 
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <InputGroup
-                    error={errors?.financialStatements}
-                    label="What type of financial statements can you provide?"
-                    placeholder="Audited"
-                    {...form.register("financialStatements")}
-                  />
-                </div>
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <label
-                    htmlFor="amountRaised"
-                    className="block pb-3 text-sm font-medium text-gray-700"
-                  >
-                    Amount Raised: $
-                    {(form.getValues()?.amountRaised[0] ?? 0).toLocaleString()}
-                  </label>
-                  <Controller
-                    control={form.control}
-                    name="amountRaised"
-                    render={({ field: { onChange, value } }) => (
-                      <Slider
-                        min={0}
-                        max={10_000_000}
-                        step={1}
-                        onValueChange={onChange}
-                        value={value}
+                {form.getValues()?.financeType === "ventureLeasing" && (
+                  <>
+                    <div
+                      className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
+                    >
+                      <label
+                        htmlFor="amountRaised"
+                        className="block pb-3 text-sm font-medium text-gray-700"
+                      >
+                        Amount Raised: $
+                        {(
+                          form.getValues()?.amountRaised[0] ?? 0
+                        ).toLocaleString()}
+                      </label>
+                      <Controller
+                        control={form.control}
+                        name="amountRaised"
+                        render={({ field: { onChange, value } }) => (
+                          <Slider
+                            min={0}
+                            max={10_000_000}
+                            step={1}
+                            onValueChange={onChange}
+                            value={value}
+                          />
+                        )}
                       />
-                    )}
-                  />
-                </div>
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <label
-                    htmlFor="ownerInvested"
-                    className="block pb-3 text-sm font-medium text-gray-700"
-                  >
-                    Personal Investment: $
-                    {(form.getValues()?.ownerInvested[0] ?? 0).toLocaleString()}
-                  </label>
-                  <Controller
-                    control={form.control}
-                    name="ownerInvested"
-                    render={({ field: { onChange, value } }) => (
-                      <Slider
-                        min={0}
-                        max={10_000_000}
-                        step={1}
-                        onValueChange={onChange}
-                        value={value}
+                    </div>
+                    <div
+                      className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
+                    >
+                      <label
+                        htmlFor="ownerInvested"
+                        className="block pb-3 text-sm font-medium text-gray-700"
+                      >
+                        Personal Investment: $
+                        {(
+                          form.getValues()?.ownerInvested[0] ?? 0
+                        ).toLocaleString()}
+                      </label>
+                      <Controller
+                        control={form.control}
+                        name="ownerInvested"
+                        render={({ field: { onChange, value } }) => (
+                          <Slider
+                            min={0}
+                            max={10_000_000}
+                            step={1}
+                            onValueChange={onChange}
+                            value={value}
+                          />
+                        )}
                       />
-                    )}
+                    </div>
+
+                    <div
+                      className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
+                    >
+                      <label
+                        htmlFor="currentCash"
+                        className="block pb-3 text-sm font-medium text-gray-700"
+                      >
+                        Current Cash: $
+                        {(form.getValues()?.currentCash ?? 0).toLocaleString()}
+                      </label>
+                      <Controller
+                        control={form.control}
+                        name="currentCash"
+                        render={({ field: { onChange, value } }) => (
+                          <Slider
+                            min={0}
+                            max={10_000_000}
+                            step={1}
+                            onValueChange={onChange}
+                            value={value}
+                          />
+                        )}
+                      />
+                    </div>
+                    <div></div>
+                  </>
+                )}
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <TextAreaGroup
+                    error={errors?.useOfFunds}
+                    label="Use of Funds"
+                    placeholder="Use of Funds"
+                    helperText="Please describe how you plan to use the funds."
+                    {...form.register("useOfFunds")}
                   />
                 </div>
 
                 <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
                   <label
-                    htmlFor="currentCash"
+                    htmlFor="financialStatements"
                     className="block pb-3 text-sm font-medium text-gray-700"
                   >
-                    Current Cash: $
-                    {(form.getValues()?.currentCash ?? 0).toLocaleString()}
+                    What kind of financial statements can you provide?
                   </label>
                   <Controller
                     control={form.control}
-                    name="currentCash"
+                    name={"financialStatements"}
                     render={({ field: { onChange, value } }) => (
-                      <Slider
-                        min={0}
-                        max={10_000_000}
-                        step={1}
-                        onValueChange={onChange}
-                        value={value}
-                      />
+                      <Select value={value} onValueChange={onChange}>
+                        <SelectTrigger>
+                          <SelectValue placeholder="" />
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="Audited">Audited</SelectItem>
+                          <SelectItem value="Reviewed">Reviewed</SelectItem>
+                          <SelectItem value="Internal">
+                            Internally Prepared with Tax Return
+                          </SelectItem>
+                        </SelectContent>
+                      </Select>
                     )}
                   />
                 </div>

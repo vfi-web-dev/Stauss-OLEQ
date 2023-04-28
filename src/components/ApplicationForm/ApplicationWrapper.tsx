@@ -9,7 +9,8 @@ export default function ApplicationWrapper() {
       className={clsx([
         "-my-16",
         "max-w-3xl",
-        "px-16",
+        "px-6",
+        "sm:px-16",
         "mx-auto",
         "bg-white",
         "rounded-2xl",
