@@ -1576,8 +1576,8 @@ const ImageSvg = () => {
           y2="340.067"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#E4F6FF" />
-          <stop offset="1" stop-color="#E4F6FF" stop-opacity="0" />
+          <stop stopColor="#E4F6FF" />
+          <stop offset="1" stopColor="#E4F6FF" stopOpacity="0" />
         </linearGradient>
       </defs>
     </svg>

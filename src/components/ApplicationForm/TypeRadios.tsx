@@ -4,7 +4,7 @@ import { UseFormReturn } from "react-hook-form";
 
 const TypeRadios = ({ form }: { form: UseFormReturn<FormSchema, any> }) => {
   return (
-    <div className={clsx(["sm:flex", "sm:justify-between", "pb-6"])}>
+    <div className={clsx(["pb-6"])}>
       <RadioOption
         form={form}
         value={"ventureLeasing"}
@@ -49,7 +49,7 @@ const RadioOption = ({
   const currentValue = form.watch().financeType;
   return (
     <>
-      <div className={clsx(["py-2", "w-full", "sm:hidden"])}>
+      <div className={clsx(["py-2", "w-full"])}>
         <input
           type="radio"
           {...form.register("financeType")}
@@ -70,11 +70,10 @@ const RadioOption = ({
           <>
             <span className="flex items-center">
               <span className="flex flex-col text-sm">
-                <span className="font-medium text-gray-900">{label}</span>
-                <span className="text-gray-500">
-                  <span className="hidden sm:mx-1 sm:inline" aria-hidden="true">
-                    &middot;
-                  </span>{" "}
+                <span className="text-lg font-medium text-gray-900">
+                  {label}
+                </span>
+                <span className="pt-2 italic text-gray-500">
                   <span className="block sm:inline">{description}</span>
                 </span>
               </span>
@@ -91,49 +90,6 @@ const RadioOption = ({
               aria-hidden="true"
             />
           </>
-        </label>
-      </div>
-      <div
-        className={clsx([
-          "hidden",
-          "sm:flex",
-          "sm:justify-evenly",
-          "sm:space-x-4",
-        ])}
-      >
-        <input
-          type="radio"
-          {...form.register("financeType")}
-          id={value}
-          value={value}
-          className="hidden"
-        />
-        <label
-          className={clsx([
-            "w-full",
-            "border",
-            "p-4",
-            "rounded-2xl",
-            "cursor-pointer",
-            "text-center",
-            "w-1/4",
-            "text-lg",
-            "font-medium",
-            "text-gray-900",
-            "focus:outline-none",
-            "focus:ring-2",
-            "focus:ring-offset-2",
-            "focus:ring-lime-500",
-            currentValue === value && "text-white",
-            currentValue === value && "bg-lime-600",
-            "hover:bg-lime-600",
-            "hover:text-white",
-            "transition-all",
-            "duration-300",
-          ])}
-          htmlFor={value}
-        >
-          {label}
         </label>
       </div>
     </>

@@ -5,7 +5,7 @@ import type { VariantProps } from "class-variance-authority";
 const helperText = cva(["mt-1",  "italic"], {
   variants: {
     intent: {
-      primary: ["text-slate-50"],
+      primary: ["text-slate-900"],
       danger: ["text-red-400"],
     },
     size: {

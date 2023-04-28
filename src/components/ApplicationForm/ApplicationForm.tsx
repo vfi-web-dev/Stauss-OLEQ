@@ -8,6 +8,7 @@ import { Slider } from "@/components/ui/Slider";
 import { api } from "@/utils/api";
 import { toast } from "react-toastify";
 import { Button } from "@/components/ui/Button";
+import TextAreaGroup from "@/components/ui/TextAreaGroup";
 
 const formSchema = z.object({
   companyName: z.string().min(1).max(255),
@@ -24,7 +25,7 @@ const formSchema = z.object({
   amountRaised: z.array(z.number()),
   ownerInvested: z.array(z.number()),
   currentCash: z.array(z.number()),
-  callTime: z.string(),
+  // callTime: z.string(),
 });
 
 export type FormSchema = z.infer<typeof formSchema>;
@@ -47,7 +48,7 @@ const ApplicationForm = () => {
       amountRaised: [100_000],
       ownerInvested: [100_000],
       currentCash: [75_000],
-      callTime: "2024-01-01",
+      // callTime: new Date().toISOString().slice(0, 10),
     },
   });
 
@@ -78,209 +79,270 @@ const ApplicationForm = () => {
       amountRaised: data.amountRaised[0] ?? 0,
       ownerInvested: data.ownerInvested[0] ?? 0,
       currentCash: data.currentCash[0] ?? 0,
-      callTime: data.callTime,
+      // callTime: data.callTime,
     });
   };
 
+  const typeSelected = form.watch("financeType");
+  const personalInfo =
+    !!form.watch("companyName") &&
+    !!form.watch("firstName") &&
+    !!form.watch("lastName") &&
+    !!form.watch("email");
+
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className={clsx([""])}>
+      <h2
+        className={clsx(["text-2xl", "font-semibold", "pb-2", "text-center"])}
+      >
+        What kind of financing are you looking for?
+      </h2>
       <TypeRadios form={form} />
-      <div className={clsx(["grid", "grid-cols-2", "gap-4"])}>
-        <InputGroup
-          error={errors?.companyName}
-          label="Company Name"
-          placeholder="Company Name"
-          {...form.register("companyName")}
-        />
-        <InputGroup
-          error={errors?.firstName}
-          label="First Name"
-          placeholder="First Name"
-          {...form.register("firstName")}
-        />
-        <InputGroup
-          error={errors?.lastName}
-          label="Last Name"
-          placeholder="Last Name"
-          {...form.register("lastName")}
-        />
-        <InputGroup
-          error={errors?.email}
-          label="Email"
-          placeholder="Email"
-          {...form.register("email")}
-        />
+      {typeSelected && (
+        <div className={clsx([])}>
+          <div className={clsx(["grid", "grid-cols-2", "gap-4"])}>
+            <h3 className={clsx(["text-2xl", "font-semibold"])}>
+              Personal Information
+            </h3>
+            <div className={clsx(["col-span-2"])}>
+              <InputGroup
+                error={errors?.companyName}
+                label="Company Name"
+                placeholder="Company Name"
+                {...form.register("companyName")}
+              />
+            </div>
+            <div className={clsx(["col-span-2"])}>
+              <InputGroup
+                error={errors?.firstName}
+                label="First Name"
+                placeholder="First Name"
+                {...form.register("firstName")}
+              />
+            </div>
+            <div className={clsx(["col-span-2"])}>
+              <InputGroup
+                error={errors?.lastName}
+                label="Last Name"
+                placeholder="Last Name"
+                {...form.register("lastName")}
+              />
+            </div>
+            <div className={clsx(["col-span-2"])}>
+              <InputGroup
+                error={errors?.email}
+                label="Email"
+                placeholder="Email"
+                {...form.register("email")}
+              />
+            </div>
+            {personalInfo && (
+              <>
+                <h3
+                  className={clsx([
+                    "text-2xl",
+                    "font-semibold",
+                    "col-span-2",
+                    "pt-6",
+                  ])}
+                >
+                  Financial Information
+                </h3>
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <label
+                    htmlFor="prevYearRevenue"
+                    className="block pb-3 text-sm font-medium text-gray-700"
+                  >
+                    Previous Year Revenue:{" "}
+                    <span className={clsx([""])}>
+                      $
+                      {(
+                        form.getValues()?.prevYearRevenue[0] ?? 0
+                      ).toLocaleString()}
+                    </span>
+                  </label>
+                  <Controller
+                    control={form.control}
+                    name="prevYearRevenue"
+                    render={({ field: { onChange, value } }) => (
+                      <Slider
+                        min={0}
+                        max={10_000_000}
+                        step={50_000}
+                        onValueChange={onChange}
+                        value={value}
+                      />
+                    )}
+                  />
+                </div>
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <label
+                    htmlFor="askAmount"
+                    className="block pb-3 text-sm font-medium text-gray-700"
+                  >
+                    Ask Amount: $
+                    {(form.getValues()?.askAmount[0] ?? 0).toLocaleString()}
+                  </label>
+                  <Controller
+                    control={form.control}
+                    name="askAmount"
+                    render={({ field: { onChange, value } }) => (
+                      <Slider
+                        min={0}
+                        max={10_000_000}
+                        step={50_000}
+                        onValueChange={onChange}
+                        value={value}
+                      />
+                    )}
+                  />
+                </div>
 
-        <div className={clsx(["py-6"])}>
-          <label
-            htmlFor="prevYearRevenue"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Previous Year Revenue
-          </label>
-          <Controller
-            control={form.control}
-            name="prevYearRevenue"
-            render={({ field: { onChange, value } }) => (
-              <Slider
-                min={0}
-                max={10_000_000}
-                step={50_000}
-                onValueChange={onChange}
-                value={value}
-              />
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <TextAreaGroup
+                    error={errors?.useOfFunds}
+                    label="Use of Funds"
+                    placeholder="Use of Funds"
+                    helperText="Please describe how you plan to use the funds."
+                    {...form.register("useOfFunds")}
+                  />
+                </div>
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <label
+                    htmlFor="termLength"
+                    className="block pb-3 text-sm font-medium text-gray-700"
+                  >
+                    Term Length: {form.getValues()?.termLength[0] ?? 0} Months
+                  </label>
+                  <Controller
+                    control={form.control}
+                    name="termLength"
+                    render={({ field: { onChange, value } }) => (
+                      <Slider
+                        min={0}
+                        max={60}
+                        step={6}
+                        onValueChange={onChange}
+                        value={value}
+                      />
+                    )}
+                  />
+                </div>
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <label
+                    htmlFor="timelineMonths"
+                    className="block pb-3 text-sm font-medium text-gray-700"
+                  >
+                    Time Line: {form.getValues()?.timelineMonths[0] ?? 0} Months
+                  </label>
+                  <Controller
+                    control={form.control}
+                    name="timelineMonths"
+                    render={({ field: { onChange, value } }) => (
+                      <Slider
+                        min={0}
+                        max={12}
+                        step={1}
+                        onValueChange={onChange}
+                        value={value}
+                      />
+                    )}
+                  />
+                </div>
+
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <InputGroup
+                    error={errors?.financialStatements}
+                    label="What type of financial statements can you provide?"
+                    placeholder="Audited"
+                    {...form.register("financialStatements")}
+                  />
+                </div>
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <label
+                    htmlFor="amountRaised"
+                    className="block pb-3 text-sm font-medium text-gray-700"
+                  >
+                    Amount Raised: $
+                    {(form.getValues()?.amountRaised[0] ?? 0).toLocaleString()}
+                  </label>
+                  <Controller
+                    control={form.control}
+                    name="amountRaised"
+                    render={({ field: { onChange, value } }) => (
+                      <Slider
+                        min={0}
+                        max={10_000_000}
+                        step={1}
+                        onValueChange={onChange}
+                        value={value}
+                      />
+                    )}
+                  />
+                </div>
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <label
+                    htmlFor="ownerInvested"
+                    className="block pb-3 text-sm font-medium text-gray-700"
+                  >
+                    Personal Investment: $
+                    {(form.getValues()?.ownerInvested[0] ?? 0).toLocaleString()}
+                  </label>
+                  <Controller
+                    control={form.control}
+                    name="ownerInvested"
+                    render={({ field: { onChange, value } }) => (
+                      <Slider
+                        min={0}
+                        max={10_000_000}
+                        step={1}
+                        onValueChange={onChange}
+                        value={value}
+                      />
+                    )}
+                  />
+                </div>
+
+                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
+                  <label
+                    htmlFor="currentCash"
+                    className="block pb-3 text-sm font-medium text-gray-700"
+                  >
+                    Current Cash: $
+                    {(form.getValues()?.currentCash ?? 0).toLocaleString()}
+                  </label>
+                  <Controller
+                    control={form.control}
+                    name="currentCash"
+                    render={({ field: { onChange, value } }) => (
+                      <Slider
+                        min={0}
+                        max={10_000_000}
+                        step={1}
+                        onValueChange={onChange}
+                        value={value}
+                      />
+                    )}
+                  />
+                </div>
+                {/* <InputGroup
+                  error={errors?.callTime}
+                  label="When do you have time to discuss your financing needs?"
+                  placeholder="Tomorrow at 2pm"
+                  type="date"
+                  {...form.register("callTime")}
+                /> */}
+
+                <div className={clsx(["pt-6", "text-center", "col-span-2"])}>
+                  <Button color="blue" size={"lg"}>
+                    Apply Now
+                  </Button>
+                </div>
+              </>
             )}
-          />
+          </div>
         </div>
-        <div className={clsx(["py-6"])}>
-          <label
-            htmlFor="askAmount"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Ask Amount
-          </label>
-          <Controller
-            control={form.control}
-            name="askAmount"
-            render={({ field: { onChange, value } }) => (
-              <Slider
-                min={0}
-                max={10_000_000}
-                step={50_000}
-                onValueChange={onChange}
-                value={value}
-              />
-            )}
-          />
-        </div>
-        <InputGroup
-          error={errors?.useOfFunds}
-          label="Use of Funds"
-          placeholder="Use of Funds"
-          {...form.register("useOfFunds")}
-        />
-        <div className={clsx(["py-6"])}>
-          <label
-            htmlFor="termLength"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Term Length
-          </label>
-          <Controller
-            control={form.control}
-            name="termLength"
-            render={({ field: { onChange, value } }) => (
-              <Slider
-                min={0}
-                max={60}
-                step={6}
-                onValueChange={onChange}
-                value={value}
-              />
-            )}
-          />
-        </div>
-        <div className={clsx(["py-6"])}>
-          <label
-            htmlFor="timelineMonths"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Time Line
-          </label>
-          <Controller
-            control={form.control}
-            name="timelineMonths"
-            render={({ field: { onChange, value } }) => (
-              <Slider
-                min={0}
-                max={12}
-                step={1}
-                onValueChange={onChange}
-                value={value}
-              />
-            )}
-          />
-        </div>
-        <InputGroup
-          error={errors?.financialStatements}
-          label="What type of financial statements can you provide?"
-          placeholder="Audited"
-          {...form.register("financialStatements")}
-        />
-        <div className={clsx(["py-6"])}>
-          <label
-            htmlFor="amountRaised"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Amount Raised
-          </label>
-          <Controller
-            control={form.control}
-            name="amountRaised"
-            render={({ field: { onChange, value } }) => (
-              <Slider
-                min={0}
-                max={10_000_000}
-                step={1}
-                onValueChange={onChange}
-                value={value}
-              />
-            )}
-          />
-        </div>
-        <div className={clsx(["py-6"])}>
-          <label
-            htmlFor="ownerInvested"
-            className="block text-sm font-medium text-gray-700"
-          >
-            How much have you invested in the company?
-          </label>
-          <Controller
-            control={form.control}
-            name="ownerInvested"
-            render={({ field: { onChange, value } }) => (
-              <Slider
-                min={0}
-                max={10_000_000}
-                step={1}
-                onValueChange={onChange}
-                value={value}
-              />
-            )}
-          />
-        </div>
-        <div className={clsx(["py-6"])}>
-          <label
-            htmlFor="currentCash"
-            className="block text-sm font-medium text-gray-700"
-          >
-            Current Cash
-          </label>
-          <Controller
-            control={form.control}
-            name="currentCash"
-            render={({ field: { onChange, value } }) => (
-              <Slider
-                min={0}
-                max={10_000_000}
-                step={1}
-                onValueChange={onChange}
-                value={value}
-              />
-            )}
-          />
-        </div>
-        <InputGroup
-          error={errors?.callTime}
-          label="When do you have time to discuss your financing needs?"
-          placeholder="Tomorrow at 2pm"
-          type="date"
-          {...form.register("callTime")}
-        />
-      </div>
-      <div className={clsx(["pt-6", "text-center"])}>
-        <Button color="blue">Submit Now</Button>
-      </div>
+      )}
     </form>
   );
 };

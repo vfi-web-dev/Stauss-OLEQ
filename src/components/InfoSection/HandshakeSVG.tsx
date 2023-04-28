@@ -414,8 +414,8 @@ export default function HandshakeSVG() {
           y2="207.377"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#E1E5EF" />
-          <stop offset="0.9995" stop-color="#E1E5EF" />
+          <stop stopColor="#E1E5EF" />
+          <stop offset="0.9995" stopColor="#E1E5EF" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_174_1228"
@@ -425,8 +425,8 @@ export default function HandshakeSVG() {
           y2="208.5"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#E1E5EF" />
-          <stop offset="0.9995" stop-color="#E1E5EF" />
+          <stop stopColor="#E1E5EF" />
+          <stop offset="0.9995" stopColor="#E1E5EF" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_174_1228"
@@ -436,8 +436,8 @@ export default function HandshakeSVG() {
           y2="283.978"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#E1E5EF" />
-          <stop offset="0.9995" stop-color="#E1E5EF" />
+          <stop stopColor="#E1E5EF" />
+          <stop offset="0.9995" stopColor="#E1E5EF" />
         </linearGradient>
       </defs>
     </svg>

@@ -21,7 +21,7 @@ export const dealsRouter = createTRPCRouter({
         amountRaised: z.number().optional(),
         ownerInvested: z.number().optional(),
         currentCash: z.number().optional(),
-        callTime: z.string(),
+        // callTime: z.string(),
       })
     )
     .mutation(async ({ ctx, input }) => {
@@ -41,7 +41,7 @@ export const dealsRouter = createTRPCRouter({
         amountRaised: input.amountRaised,
         ownerInvested: input.ownerInvested,
         currentCash: input.currentCash,
-        callTime: new Date(input.callTime),
+        // callTime: new Date(input.callTime),
       });
 
       return true;

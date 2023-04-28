@@ -50,7 +50,7 @@ const TextAreaGroup = React.forwardRef<HTMLTextAreaElement, TInputProps>(
     ref
   ) => {
     return (
-      <>
+      <div>
         <InputLabel htmlFor={name}>{label}</InputLabel>
         <div className="relative mt-1 rounded-md shadow-sm">
           {inlineLeadingAddOn && (
@@ -90,7 +90,7 @@ const TextAreaGroup = React.forwardRef<HTMLTextAreaElement, TInputProps>(
             {error?.message ?? helperText}
           </HelperText>
         )}
-      </>
+      </div>
     );
   }
 );

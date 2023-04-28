@@ -621,8 +621,8 @@ export default function AboutSvg() {
           y2="151.56"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4EC6FD" />
-          <stop offset="1" stop-color="#1AA0FE" />
+          <stop stopColor="#4EC6FD" />
+          <stop offset="1" stopColor="#1AA0FE" />
         </linearGradient>
         <linearGradient
           id="paint1_linear_174_539"
@@ -632,8 +632,8 @@ export default function AboutSvg() {
           y2="148.462"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4EC6FD" />
-          <stop offset="1" stop-color="#1AA0FE" />
+          <stop stopColor="#4EC6FD" />
+          <stop offset="1" stopColor="#1AA0FE" />
         </linearGradient>
         <linearGradient
           id="paint2_linear_174_539"
@@ -643,8 +643,8 @@ export default function AboutSvg() {
           y2="145.364"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4EC6FD" />
-          <stop offset="1" stop-color="#1AA0FE" />
+          <stop stopColor="#4EC6FD" />
+          <stop offset="1" stopColor="#1AA0FE" />
         </linearGradient>
         <linearGradient
           id="paint3_linear_174_539"
@@ -654,8 +654,8 @@ export default function AboutSvg() {
           y2="266.17"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#B5D9F8" />
-          <stop offset="1" stop-color="#8EC1F8" />
+          <stop stopColor="#B5D9F8" />
+          <stop offset="1" stopColor="#8EC1F8" />
         </linearGradient>
         <linearGradient
           id="paint4_linear_174_539"
@@ -665,8 +665,8 @@ export default function AboutSvg() {
           y2="263.852"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#B5D9F8" />
-          <stop offset="1" stop-color="#8EC1F8" />
+          <stop stopColor="#B5D9F8" />
+          <stop offset="1" stopColor="#8EC1F8" />
         </linearGradient>
         <linearGradient
           id="paint5_linear_174_539"
@@ -676,8 +676,8 @@ export default function AboutSvg() {
           y2="116.879"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#B5D9F8" />
-          <stop offset="1" stop-color="#8EC1F8" />
+          <stop stopColor="#B5D9F8" />
+          <stop offset="1" stopColor="#8EC1F8" />
         </linearGradient>
         <linearGradient
           id="paint6_linear_174_539"
@@ -687,8 +687,8 @@ export default function AboutSvg() {
           y2="61.4071"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#7489D6" />
-          <stop offset="1" stop-color="#7C90D9" />
+          <stop stopColor="#7489D6" />
+          <stop offset="1" stopColor="#7C90D9" />
         </linearGradient>
         <linearGradient
           id="paint7_linear_174_539"
@@ -698,8 +698,8 @@ export default function AboutSvg() {
           y2="448.465"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFB8AB" />
-          <stop offset="1" stop-color="#F99D8A" />
+          <stop stopColor="#FFB8AB" />
+          <stop offset="1" stopColor="#F99D8A" />
         </linearGradient>
         <linearGradient
           id="paint8_linear_174_539"
@@ -709,8 +709,8 @@ export default function AboutSvg() {
           y2="449.422"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFB8AB" />
-          <stop offset="1" stop-color="#F99D8A" />
+          <stop stopColor="#FFB8AB" />
+          <stop offset="1" stopColor="#F99D8A" />
         </linearGradient>
         <linearGradient
           id="paint9_linear_174_539"
@@ -720,8 +720,8 @@ export default function AboutSvg() {
           y2="448.424"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#182C7E" />
-          <stop offset="1" stop-color="#1A0048" />
+          <stop stopColor="#182C7E" />
+          <stop offset="1" stopColor="#1A0048" />
         </linearGradient>
         <linearGradient
           id="paint10_linear_174_539"
@@ -731,8 +731,8 @@ export default function AboutSvg() {
           y2="342.274"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#182C7E" />
-          <stop offset="1" stop-color="#1A0048" />
+          <stop stopColor="#182C7E" />
+          <stop offset="1" stopColor="#1A0048" />
         </linearGradient>
         <linearGradient
           id="paint11_linear_174_539"
@@ -742,8 +742,8 @@ export default function AboutSvg() {
           y2="452.465"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#182C7E" />
-          <stop offset="1" stop-color="#1A0048" />
+          <stop stopColor="#182C7E" />
+          <stop offset="1" stopColor="#1A0048" />
         </linearGradient>
         <linearGradient
           id="paint12_linear_174_539"
@@ -753,8 +753,8 @@ export default function AboutSvg() {
           y2="239.266"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFB8AB" />
-          <stop offset="1" stop-color="#F99D8A" />
+          <stop stopColor="#FFB8AB" />
+          <stop offset="1" stopColor="#F99D8A" />
         </linearGradient>
         <linearGradient
           id="paint13_linear_174_539"
@@ -764,8 +764,8 @@ export default function AboutSvg() {
           y2="184.317"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFB8AB" />
-          <stop offset="1" stop-color="#F99D8A" />
+          <stop stopColor="#FFB8AB" />
+          <stop offset="1" stopColor="#F99D8A" />
         </linearGradient>
         <linearGradient
           id="paint14_linear_174_539"
@@ -775,8 +775,8 @@ export default function AboutSvg() {
           y2="184.573"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFB8AB" />
-          <stop offset="1" stop-color="#F99D8A" />
+          <stop stopColor="#FFB8AB" />
+          <stop offset="1" stopColor="#F99D8A" />
         </linearGradient>
         <linearGradient
           id="paint15_linear_174_539"
@@ -786,8 +786,8 @@ export default function AboutSvg() {
           y2="159.057"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#3945BA" />
-          <stop offset="1" stop-color="#0C176F" />
+          <stop stopColor="#3945BA" />
+          <stop offset="1" stopColor="#0C176F" />
         </linearGradient>
         <linearGradient
           id="paint16_linear_174_539"
@@ -797,8 +797,8 @@ export default function AboutSvg() {
           y2="451.064"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#002E7E" />
-          <stop offset="1" stop-color="#151A6D" />
+          <stop stopColor="#002E7E" />
+          <stop offset="1" stopColor="#151A6D" />
         </linearGradient>
         <linearGradient
           id="paint17_linear_174_539"
@@ -808,8 +808,8 @@ export default function AboutSvg() {
           y2="452.162"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#002E7E" />
-          <stop offset="1" stop-color="#151A6D" />
+          <stop stopColor="#002E7E" />
+          <stop offset="1" stopColor="#151A6D" />
         </linearGradient>
         <linearGradient
           id="paint18_linear_174_539"
@@ -819,8 +819,8 @@ export default function AboutSvg() {
           y2="151.734"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFB8AB" />
-          <stop offset="1" stop-color="#F99D8A" />
+          <stop stopColor="#FFB8AB" />
+          <stop offset="1" stopColor="#F99D8A" />
         </linearGradient>
         <linearGradient
           id="paint19_linear_174_539"
@@ -830,8 +830,8 @@ export default function AboutSvg() {
           y2="290.964"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#6DB0FF" />
-          <stop offset="1" stop-color="#4B56BB" />
+          <stop stopColor="#6DB0FF" />
+          <stop offset="1" stopColor="#4B56BB" />
         </linearGradient>
         <linearGradient
           id="paint20_linear_174_539"
@@ -841,8 +841,8 @@ export default function AboutSvg() {
           y2="184.039"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#B5D9F8" />
-          <stop offset="1" stop-color="#8EC1F8" />
+          <stop stopColor="#B5D9F8" />
+          <stop offset="1" stopColor="#8EC1F8" />
         </linearGradient>
         <linearGradient
           id="paint21_linear_174_539"
@@ -852,8 +852,8 @@ export default function AboutSvg() {
           y2="191.441"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#B5D9F8" />
-          <stop offset="1" stop-color="#8EC1F8" />
+          <stop stopColor="#B5D9F8" />
+          <stop offset="1" stopColor="#8EC1F8" />
         </linearGradient>
         <linearGradient
           id="paint22_linear_174_539"
@@ -863,8 +863,8 @@ export default function AboutSvg() {
           y2="197.574"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#6DB0FF" />
-          <stop offset="1" stop-color="#4B56BB" />
+          <stop stopColor="#6DB0FF" />
+          <stop offset="1" stopColor="#4B56BB" />
         </linearGradient>
         <linearGradient
           id="paint23_linear_174_539"
@@ -874,8 +874,8 @@ export default function AboutSvg() {
           y2="232.06"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#182C7E" />
-          <stop offset="1" stop-color="#1A0048" />
+          <stop stopColor="#182C7E" />
+          <stop offset="1" stopColor="#1A0048" />
         </linearGradient>
         <linearGradient
           id="paint24_linear_174_539"
@@ -885,8 +885,8 @@ export default function AboutSvg() {
           y2="289.374"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#B5D9F8" />
-          <stop offset="1" stop-color="#8EC1F8" />
+          <stop stopColor="#B5D9F8" />
+          <stop offset="1" stopColor="#8EC1F8" />
         </linearGradient>
         <linearGradient
           id="paint25_linear_174_539"
@@ -896,8 +896,8 @@ export default function AboutSvg() {
           y2="208.109"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFB8AB" />
-          <stop offset="1" stop-color="#F99D8A" />
+          <stop stopColor="#FFB8AB" />
+          <stop offset="1" stopColor="#F99D8A" />
         </linearGradient>
         <linearGradient
           id="paint26_linear_174_539"
@@ -907,8 +907,8 @@ export default function AboutSvg() {
           y2="276.199"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#184AA7" />
-          <stop offset="1" stop-color="#190E5B" />
+          <stop stopColor="#184AA7" />
+          <stop offset="1" stopColor="#190E5B" />
         </linearGradient>
         <linearGradient
           id="paint27_linear_174_539"
@@ -918,8 +918,8 @@ export default function AboutSvg() {
           y2="154.698"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFC39A" />
-          <stop offset="1" stop-color="#E8A38C" />
+          <stop stopColor="#FFC39A" />
+          <stop offset="1" stopColor="#E8A38C" />
         </linearGradient>
         <linearGradient
           id="paint28_linear_174_539"
@@ -929,8 +929,8 @@ export default function AboutSvg() {
           y2="443.375"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FCCFB0" />
-          <stop offset="1" stop-color="#FCBA97" />
+          <stop stopColor="#FCCFB0" />
+          <stop offset="1" stopColor="#FCBA97" />
         </linearGradient>
         <linearGradient
           id="paint29_linear_174_539"
@@ -940,8 +940,8 @@ export default function AboutSvg() {
           y2="178.679"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#435FEA" />
-          <stop offset="1" stop-color="#008EFF" />
+          <stop stopColor="#435FEA" />
+          <stop offset="1" stopColor="#008EFF" />
         </linearGradient>
         <linearGradient
           id="paint30_linear_174_539"
@@ -951,8 +951,8 @@ export default function AboutSvg() {
           y2="217.823"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFC39A" />
-          <stop offset="1" stop-color="#E8A38C" />
+          <stop stopColor="#FFC39A" />
+          <stop offset="1" stopColor="#E8A38C" />
         </linearGradient>
         <linearGradient
           id="paint31_linear_174_539"
@@ -962,8 +962,8 @@ export default function AboutSvg() {
           y2="440.887"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#002E66" />
-          <stop offset="1" stop-color="#1A0048" />
+          <stop stopColor="#002E66" />
+          <stop offset="1" stopColor="#1A0048" />
         </linearGradient>
         <linearGradient
           id="paint32_linear_174_539"
@@ -973,8 +973,8 @@ export default function AboutSvg() {
           y2="437.705"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FCCFB0" />
-          <stop offset="1" stop-color="#FCBA97" />
+          <stop stopColor="#FCCFB0" />
+          <stop offset="1" stopColor="#FCBA97" />
         </linearGradient>
         <linearGradient
           id="paint33_linear_174_539"
@@ -984,8 +984,8 @@ export default function AboutSvg() {
           y2="437.303"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#002E66" />
-          <stop offset="1" stop-color="#1A0048" />
+          <stop stopColor="#002E66" />
+          <stop offset="1" stopColor="#1A0048" />
         </linearGradient>
         <linearGradient
           id="paint34_linear_174_539"
@@ -995,8 +995,8 @@ export default function AboutSvg() {
           y2="279.565"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#3945BA" />
-          <stop offset="1" stop-color="#0C176F" />
+          <stop stopColor="#3945BA" />
+          <stop offset="1" stopColor="#0C176F" />
         </linearGradient>
         <linearGradient
           id="paint35_linear_174_539"
@@ -1006,8 +1006,8 @@ export default function AboutSvg() {
           y2="165.7"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFC39A" />
-          <stop offset="1" stop-color="#E8A38C" />
+          <stop stopColor="#FFC39A" />
+          <stop offset="1" stopColor="#E8A38C" />
         </linearGradient>
         <linearGradient
           id="paint36_linear_174_539"
@@ -1017,8 +1017,8 @@ export default function AboutSvg() {
           y2="168.13"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFC39A" />
-          <stop offset="1" stop-color="#E8A38C" />
+          <stop stopColor="#FFC39A" />
+          <stop offset="1" stopColor="#E8A38C" />
         </linearGradient>
         <linearGradient
           id="paint37_linear_174_539"
@@ -1028,8 +1028,8 @@ export default function AboutSvg() {
           y2="145.189"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#3945BA" />
-          <stop offset="1" stop-color="#0C176F" />
+          <stop stopColor="#3945BA" />
+          <stop offset="1" stopColor="#0C176F" />
         </linearGradient>
         <linearGradient
           id="paint38_linear_174_539"
@@ -1039,8 +1039,8 @@ export default function AboutSvg() {
           y2="155.3"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFC39A" />
-          <stop offset="1" stop-color="#E8A38C" />
+          <stop stopColor="#FFC39A" />
+          <stop offset="1" stopColor="#E8A38C" />
         </linearGradient>
         <linearGradient
           id="paint39_linear_174_539"
@@ -1050,8 +1050,8 @@ export default function AboutSvg() {
           y2="144.505"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#3945BA" />
-          <stop offset="1" stop-color="#0C176F" />
+          <stop stopColor="#3945BA" />
+          <stop offset="1" stopColor="#0C176F" />
         </linearGradient>
         <linearGradient
           id="paint40_linear_174_539"
@@ -1061,8 +1061,8 @@ export default function AboutSvg() {
           y2="234.153"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFC39A" />
-          <stop offset="1" stop-color="#E8A38C" />
+          <stop stopColor="#FFC39A" />
+          <stop offset="1" stopColor="#E8A38C" />
         </linearGradient>
         <linearGradient
           id="paint41_linear_174_539"
@@ -1072,8 +1072,8 @@ export default function AboutSvg() {
           y2="218.049"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#435FEA" />
-          <stop offset="1" stop-color="#008EFF" />
+          <stop stopColor="#435FEA" />
+          <stop offset="1" stopColor="#008EFF" />
         </linearGradient>
         <linearGradient
           id="paint42_linear_174_539"
@@ -1083,8 +1083,8 @@ export default function AboutSvg() {
           y2="325.655"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#2E2A87" />
-          <stop offset="1" stop-color="#000E42" />
+          <stop stopColor="#2E2A87" />
+          <stop offset="1" stopColor="#000E42" />
         </linearGradient>
         <linearGradient
           id="paint43_linear_174_539"
@@ -1094,8 +1094,8 @@ export default function AboutSvg() {
           y2="180.937"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#435FEA" />
-          <stop offset="1" stop-color="#008EFF" />
+          <stop stopColor="#435FEA" />
+          <stop offset="1" stopColor="#008EFF" />
         </linearGradient>
         <linearGradient
           id="paint44_linear_174_539"
@@ -1105,8 +1105,8 @@ export default function AboutSvg() {
           y2="179.428"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#435FEA" />
-          <stop offset="1" stop-color="#008EFF" />
+          <stop stopColor="#435FEA" />
+          <stop offset="1" stopColor="#008EFF" />
         </linearGradient>
         <linearGradient
           id="paint45_linear_174_539"
@@ -1116,8 +1116,8 @@ export default function AboutSvg() {
           y2="185.365"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#3945BA" />
-          <stop offset="1" stop-color="#0C176F" />
+          <stop stopColor="#3945BA" />
+          <stop offset="1" stopColor="#0C176F" />
         </linearGradient>
         <linearGradient
           id="paint46_linear_174_539"
@@ -1127,9 +1127,9 @@ export default function AboutSvg() {
           y2="482.953"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4EC6FD" />
-          <stop offset="0.00461489" stop-color="#4EC6FD" />
-          <stop offset="1" stop-color="#008EFF" />
+          <stop stopColor="#4EC6FD" />
+          <stop offset="0.00461489" stopColor="#4EC6FD" />
+          <stop offset="1" stopColor="#008EFF" />
         </linearGradient>
         <linearGradient
           id="paint47_linear_174_539"
@@ -1139,9 +1139,9 @@ export default function AboutSvg() {
           y2="482.953"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4EC6FD" />
-          <stop offset="0.00461489" stop-color="#4EC6FD" />
-          <stop offset="1" stop-color="#008EFF" />
+          <stop stopColor="#4EC6FD" />
+          <stop offset="0.00461489" stopColor="#4EC6FD" />
+          <stop offset="1" stopColor="#008EFF" />
         </linearGradient>
         <linearGradient
           id="paint48_linear_174_539"
@@ -1151,9 +1151,9 @@ export default function AboutSvg() {
           y2="482.953"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4EC6FD" />
-          <stop offset="0.00461489" stop-color="#4EC6FD" />
-          <stop offset="1" stop-color="#008EFF" />
+          <stop stopColor="#4EC6FD" />
+          <stop offset="0.00461489" stopColor="#4EC6FD" />
+          <stop offset="1" stopColor="#008EFF" />
         </linearGradient>
         <linearGradient
           id="paint49_linear_174_539"
@@ -1163,9 +1163,9 @@ export default function AboutSvg() {
           y2="482.953"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#4EC6FD" />
-          <stop offset="0.00461489" stop-color="#4EC6FD" />
-          <stop offset="1" stop-color="#008EFF" />
+          <stop stopColor="#4EC6FD" />
+          <stop offset="0.00461489" stopColor="#4EC6FD" />
+          <stop offset="1" stopColor="#008EFF" />
         </linearGradient>
         <linearGradient
           id="paint50_linear_174_539"
@@ -1175,8 +1175,8 @@ export default function AboutSvg() {
           y2="220.895"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="white" />
-          <stop offset="1" stop-color="#DEE3FC" />
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="#DEE3FC" />
         </linearGradient>
         <linearGradient
           id="paint51_linear_174_539"
@@ -1186,8 +1186,8 @@ export default function AboutSvg() {
           y2="231.297"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#A3CEFC" />
-          <stop offset="1" stop-color="#00BBFF" />
+          <stop stopColor="#A3CEFC" />
+          <stop offset="1" stopColor="#00BBFF" />
         </linearGradient>
         <linearGradient
           id="paint52_linear_174_539"
@@ -1197,8 +1197,8 @@ export default function AboutSvg() {
           y2="247.44"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="white" />
-          <stop offset="1" stop-color="#DEE3FC" />
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="#DEE3FC" />
         </linearGradient>
         <linearGradient
           id="paint53_linear_174_539"
@@ -1208,8 +1208,8 @@ export default function AboutSvg() {
           y2="256.457"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="white" />
-          <stop offset="1" stop-color="#DEE3FC" />
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="#DEE3FC" />
         </linearGradient>
         <linearGradient
           id="paint54_linear_174_539"
@@ -1219,8 +1219,8 @@ export default function AboutSvg() {
           y2="246.179"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="white" />
-          <stop offset="1" stop-color="#DEE3FC" />
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="#DEE3FC" />
         </linearGradient>
         <linearGradient
           id="paint55_linear_174_539"
@@ -1230,8 +1230,8 @@ export default function AboutSvg() {
           y2="255.262"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="white" />
-          <stop offset="1" stop-color="#DEE3FC" />
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="#DEE3FC" />
         </linearGradient>
         <linearGradient
           id="paint56_linear_174_539"
@@ -1241,8 +1241,8 @@ export default function AboutSvg() {
           y2="246.681"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="white" />
-          <stop offset="1" stop-color="#DEE3FC" />
+          <stop stopColor="white" />
+          <stop offset="1" stopColor="#DEE3FC" />
         </linearGradient>
         <linearGradient
           id="paint57_linear_174_539"
@@ -1252,9 +1252,9 @@ export default function AboutSvg() {
           y2="81.0213"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#89D7FF" />
-          <stop offset="0.2174" stop-color="#9CDDFE" />
-          <stop offset="1" stop-color="#DEF1FB" />
+          <stop stopColor="#89D7FF" />
+          <stop offset="0.2174" stopColor="#9CDDFE" />
+          <stop offset="1" stopColor="#DEF1FB" />
         </linearGradient>
         <linearGradient
           id="paint58_linear_174_539"
@@ -1264,8 +1264,8 @@ export default function AboutSvg() {
           y2="96.2261"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#06B1FD" />
-          <stop offset="1" stop-color="#0084FF" />
+          <stop stopColor="#06B1FD" />
+          <stop offset="1" stopColor="#0084FF" />
         </linearGradient>
         <linearGradient
           id="paint59_linear_174_539"
@@ -1275,8 +1275,8 @@ export default function AboutSvg() {
           y2="141.063"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#1AD2FF" />
-          <stop offset="1" stop-color="#0063FF" />
+          <stop stopColor="#1AD2FF" />
+          <stop offset="1" stopColor="#0063FF" />
         </linearGradient>
         <linearGradient
           id="paint60_linear_174_539"
@@ -1286,8 +1286,8 @@ export default function AboutSvg() {
           y2="308.285"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint61_linear_174_539"
@@ -1297,8 +1297,8 @@ export default function AboutSvg() {
           y2="326.279"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint62_linear_174_539"
@@ -1308,8 +1308,8 @@ export default function AboutSvg() {
           y2="332.155"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint63_linear_174_539"
@@ -1319,8 +1319,8 @@ export default function AboutSvg() {
           y2="139.63"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint64_linear_174_539"
@@ -1330,8 +1330,8 @@ export default function AboutSvg() {
           y2="148.129"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint65_linear_174_539"
@@ -1341,8 +1341,8 @@ export default function AboutSvg() {
           y2="150.905"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint66_linear_174_539"
@@ -1352,8 +1352,8 @@ export default function AboutSvg() {
           y2="28.3144"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint67_linear_174_539"
@@ -1363,8 +1363,8 @@ export default function AboutSvg() {
           y2="40.2905"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint68_linear_174_539"
@@ -1374,8 +1374,8 @@ export default function AboutSvg() {
           y2="44.2012"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint69_linear_174_539"
@@ -1385,8 +1385,8 @@ export default function AboutSvg() {
           y2="305.726"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint70_linear_174_539"
@@ -1396,8 +1396,8 @@ export default function AboutSvg() {
           y2="320.014"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint71_linear_174_539"
@@ -1407,8 +1407,8 @@ export default function AboutSvg() {
           y2="324.68"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint72_linear_174_539"
@@ -1418,8 +1418,8 @@ export default function AboutSvg() {
           y2="451.58"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint73_linear_174_539"
@@ -1429,8 +1429,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint74_linear_174_539"
@@ -1440,8 +1440,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint75_linear_174_539"
@@ -1451,8 +1451,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint76_linear_174_539"
@@ -1462,8 +1462,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint77_linear_174_539"
@@ -1473,8 +1473,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint78_linear_174_539"
@@ -1484,8 +1484,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint79_linear_174_539"
@@ -1495,8 +1495,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint80_linear_174_539"
@@ -1506,8 +1506,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint81_linear_174_539"
@@ -1517,8 +1517,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint82_linear_174_539"
@@ -1528,8 +1528,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint83_linear_174_539"
@@ -1539,8 +1539,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint84_linear_174_539"
@@ -1550,8 +1550,8 @@ export default function AboutSvg() {
           y2="451.582"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint85_linear_174_539"
@@ -1561,8 +1561,8 @@ export default function AboutSvg() {
           y2="436.416"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint86_linear_174_539"
@@ -1572,8 +1572,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint87_linear_174_539"
@@ -1583,8 +1583,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint88_linear_174_539"
@@ -1594,8 +1594,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint89_linear_174_539"
@@ -1605,8 +1605,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint90_linear_174_539"
@@ -1616,8 +1616,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint91_linear_174_539"
@@ -1627,8 +1627,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint92_linear_174_539"
@@ -1638,8 +1638,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint93_linear_174_539"
@@ -1649,8 +1649,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint94_linear_174_539"
@@ -1660,8 +1660,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint95_linear_174_539"
@@ -1671,8 +1671,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint96_linear_174_539"
@@ -1682,8 +1682,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint97_linear_174_539"
@@ -1693,8 +1693,8 @@ export default function AboutSvg() {
           y2="436.418"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint98_linear_174_539"
@@ -1704,8 +1704,8 @@ export default function AboutSvg() {
           y2="421.251"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint99_linear_174_539"
@@ -1715,8 +1715,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint100_linear_174_539"
@@ -1726,8 +1726,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint101_linear_174_539"
@@ -1737,8 +1737,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint102_linear_174_539"
@@ -1748,8 +1748,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint103_linear_174_539"
@@ -1759,8 +1759,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint104_linear_174_539"
@@ -1770,8 +1770,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint105_linear_174_539"
@@ -1781,8 +1781,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint106_linear_174_539"
@@ -1792,8 +1792,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint107_linear_174_539"
@@ -1803,8 +1803,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint108_linear_174_539"
@@ -1814,8 +1814,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint109_linear_174_539"
@@ -1825,8 +1825,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint110_linear_174_539"
@@ -1836,8 +1836,8 @@ export default function AboutSvg() {
           y2="421.253"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint111_linear_174_539"
@@ -1847,8 +1847,8 @@ export default function AboutSvg() {
           y2="406.086"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint112_linear_174_539"
@@ -1858,8 +1858,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint113_linear_174_539"
@@ -1869,8 +1869,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint114_linear_174_539"
@@ -1880,8 +1880,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint115_linear_174_539"
@@ -1891,8 +1891,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint116_linear_174_539"
@@ -1902,8 +1902,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint117_linear_174_539"
@@ -1913,8 +1913,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint118_linear_174_539"
@@ -1924,8 +1924,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint119_linear_174_539"
@@ -1935,8 +1935,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint120_linear_174_539"
@@ -1946,8 +1946,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint121_linear_174_539"
@@ -1957,8 +1957,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint122_linear_174_539"
@@ -1968,8 +1968,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
         <linearGradient
           id="paint123_linear_174_539"
@@ -1979,8 +1979,8 @@ export default function AboutSvg() {
           y2="406.088"
           gradientUnits="userSpaceOnUse"
         >
-          <stop stop-color="#FFE16F" />
-          <stop offset="1" stop-color="#FFBB3F" />
+          <stop stopColor="#FFE16F" />
+          <stop offset="1" stopColor="#FFBB3F" />
         </linearGradient>
       </defs>
     </svg>

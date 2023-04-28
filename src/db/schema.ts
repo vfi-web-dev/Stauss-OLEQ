@@ -68,7 +68,7 @@ export const deals = mysqlTable("deals", {
   amountRaised: int("amount_raised"),
   ownerInvested: int("owner_invested"),
   currentCash: int("current_cash"),
-  callTime: datetime("call_time").notNull(),
+  callTime: datetime("call_time"),
   lenderContact: varchar("lender_contact", { length: 20 }),
 });
 

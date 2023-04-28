@@ -137,7 +137,13 @@ export default function DealsTable({ data }: { data: DealForTable[] }) {
     }),
     columnHelper.accessor("callTime", {
       header: "Appointment Time",
-      cell: (info) => dt.format(info.getValue(), "MM/DD/YYYY HH:mm"),
+      cell: (info) =>
+        info.getValue()
+          ? dt.format(
+              info.getValue() ?? new Date("2000-12-01"),
+              "MM/DD/YYYY HH:mm"
+            )
+          : null,
     }),
   ];
 
