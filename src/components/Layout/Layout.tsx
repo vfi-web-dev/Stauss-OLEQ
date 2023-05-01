@@ -10,15 +10,7 @@ export default function Layout({ children }: Props) {
   return (
     <>
       <Sidebar />
-      <main
-        className={clsx([
-          "bg-slate-800",
-          "min-h-screen",
-          "text-slate-50",
-          "py-10",
-          "lg:pl-72",
-        ])}
-      >
+      <main className={clsx(["min-h-screen", "py-10", "lg:pl-72"])}>
         <div className={clsx(["px-4", "sm-px-6", "lg:px-8"])}>{children}</div>
       </main>
       <aside>

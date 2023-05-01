@@ -26,5 +26,3 @@
     - [ ] Multiple contacts
 
 - [ ] Lender Partner Landing Partner Sign Up
-
-- [ ] Fix income based on loan type

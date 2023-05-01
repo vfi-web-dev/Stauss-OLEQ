@@ -25,7 +25,7 @@ export default function Sidebar() {
               leaveFrom="opacity-100"
               leaveTo="opacity-0"
             >
-              <div className="fixed inset-0 bg-gray-900/80" />
+              <div className="fixed inset-0" />
             </Transition.Child>
 
             <div className="fixed inset-0 flex">
@@ -73,10 +73,10 @@ export default function Sidebar() {
           <SidebarContent />
         </div>
 
-        <div className="sticky top-0 z-40 flex items-center gap-x-6 bg-slate-900 px-4 py-4 shadow-sm sm:px-6 lg:hidden">
+        <div className="sticky top-0 z-40 flex items-center gap-x-6 px-4 py-4 shadow-sm sm:px-6 lg:hidden">
           <button
             type="button"
-            className="-m-2.5 p-2.5 text-slate-100 lg:hidden"
+            className="-m-2.5 p-2.5 lg:hidden"
             onClick={() => setSidebarOpen(true)}
           >
             <span className="sr-only">Open sidebar</span>

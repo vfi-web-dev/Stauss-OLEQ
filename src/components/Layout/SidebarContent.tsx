@@ -13,7 +13,7 @@ export default function SidebarContent() {
   const { pathname } = useRouter();
   return (
     <>
-      <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-slate-700 px-6 pb-2">
+      <div className="flex grow flex-col gap-y-5 overflow-y-auto bg-slate-100 px-6 pb-2 shadow-lg">
         <div className="flex h-16 shrink-0 items-center">{/* Logo */}</div>
         <nav className="flex flex-1 flex-col">
           <ul role="list" className="flex flex-1 flex-col gap-y-7">
@@ -25,8 +25,8 @@ export default function SidebarContent() {
                       href={item.href}
                       className={clsx(
                         pathname === item.href
-                          ? "bg-slate-500 text-sky-400"
-                          : "text-slate-100 hover:bg-slate-600 hover:text-sky-400",
+                          ? "text-sky-400"
+                          : "hover:bg-slate-200 hover:text-sky-400",
                         "group flex gap-x-3 rounded-md p-2 text-sm font-semibold leading-6"
                       )}
                     >

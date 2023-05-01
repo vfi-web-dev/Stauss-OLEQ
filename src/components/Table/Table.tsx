@@ -25,9 +25,9 @@ export default function Table<Data>({
   });
 
   return (
-    <div className={clsx(['overflow-x-auto'])}>
-      <table className="w-full divide-y divide-slate-30">
-        <thead className="bg-slate-700 text-slate-50">
+    <div className={clsx(["overflow-x-auto"])}>
+      <table className="divide-slate-30 w-full divide-y">
+        <thead className="bg-slate-100 text-slate-800">
           {table.getHeaderGroups().map((headerGroup) => (
             <tr key={headerGroup.id}>
               {headerGroup.headers.map((header, index) => (
@@ -49,7 +49,7 @@ export default function Table<Data>({
             </tr>
           ))}
         </thead>
-        <tbody className="divide-y divide-slate-500 bg-slate-700">
+        <tbody className="divide-y divide-slate-300 bg-slate-50">
           {table.getRowModel().rows.map((row) => (
             <tr key={row.id}>
               {row.getVisibleCells().map((cell, index) => (
