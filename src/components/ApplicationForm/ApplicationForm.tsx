@@ -16,6 +16,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select";
+import HelperText from "../ui/HelperText";
 
 const formSchema = z.object({
   companyName: z.string().min(1).max(255),
@@ -41,13 +42,13 @@ const ApplicationForm = () => {
   const form = useForm<FormSchema>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      // companyName: "Company Name",
-      // firstName: "First Name",
-      // lastName: "Last Name",
-      // email: "email@gmail.test.com",
-      // useOfFunds: "Get rich",
-      // financialStatements: "Audited",
-      // financeType: "ventureLeasing",
+      companyName: "Company Name",
+      firstName: "First Name",
+      lastName: "Last Name",
+      email: "email@gmail.test.com",
+      useOfFunds: "Get rich",
+      financialStatements: "Audited",
+      financeType: "ventureLeasing",
       prevYearRevenue: [0],
       askAmount: [10_000_000],
       termLength: [36],
@@ -171,15 +172,40 @@ const ApplicationForm = () => {
                   <Controller
                     control={form.control}
                     name="prevYearRevenue"
-                    render={({ field: { onChange, value } }) => (
-                      <Slider
-                        min={0}
-                        max={50_000_000}
-                        step={250_000}
-                        onValueChange={onChange}
-                        value={value}
-                      />
-                    )}
+                    render={({ field: { onChange, value } }) => {
+                      let max = 10_000_000;
+                      let min = 0;
+                      let inc = 250_000;
+                      switch (typeSelected) {
+                        case "middleMarket":
+                          max = 50_000_000;
+                          min = 10_000_000;
+                          inc = 1_000_000;
+                          break;
+                        case "upperMiddleMarket":
+                          max = 100_000_000;
+                          min = 50_000_000;
+                          inc = 2_500_000;
+                          break;
+                        case "largeTicket":
+                          max = 2_500_000_000;
+                          min = 100_000_000;
+                          inc = 10_000_000;
+                          break;
+                        default:
+                          break;
+                      }
+
+                      return (
+                        <Slider
+                          min={min}
+                          max={max}
+                          step={inc}
+                          onValueChange={onChange}
+                          value={value}
+                        />
+                      );
+                    }}
                   />
                 </div>
                 <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
@@ -188,20 +214,28 @@ const ApplicationForm = () => {
                     className="block pb-3 text-sm font-medium text-gray-700"
                   >
                     Ask Amount: $
-                    {(form.getValues()?.askAmount[0] ?? 0).toLocaleString()}
+                    {(form.getValues()?.askAmount[0] ?? 0).toLocaleString()}{" "}
+                    {(form.getValues()?.askAmount[0] ?? 0) === 250_000_000 &&
+                      "+"}
                   </label>
                   <Controller
                     control={form.control}
                     name="askAmount"
-                    render={({ field: { onChange, value } }) => (
-                      <Slider
-                        min={250_000}
-                        max={50_000_000}
-                        step={50_000}
-                        onValueChange={onChange}
-                        value={value}
-                      />
-                    )}
+                    render={({ field: { onChange, value } }) => {
+                      return (
+                        <Slider
+                          min={250_000}
+                          max={
+                            (form.getValues()?.askAmount[0] ?? 0) > 50_000_000
+                              ? 250_000_000
+                              : 55_000_000
+                          }
+                          step={250_000}
+                          onValueChange={onChange}
+                          value={value}
+                        />
+                      );
+                    }}
                   />
                 </div>
 
@@ -218,7 +252,7 @@ const ApplicationForm = () => {
                     render={({ field: { onChange, value } }) => (
                       <Slider
                         min={0}
-                        max={60}
+                        max={84}
                         step={6}
                         onValueChange={onChange}
                         value={value}
@@ -246,6 +280,11 @@ const ApplicationForm = () => {
                       />
                     )}
                   />
+                  <div className={clsx(["pt-2"])}>
+                    <HelperText>
+                      When do you need the funds available by?
+                    </HelperText>
+                  </div>
                 </div>
 
                 {form.getValues()?.financeType === "ventureLeasing" && (
@@ -260,7 +299,9 @@ const ApplicationForm = () => {
                         Amount Raised: $
                         {(
                           form.getValues()?.amountRaised[0] ?? 0
-                        ).toLocaleString()}
+                        ).toLocaleString()}{" "}
+                        {form.getValues()?.amountRaised[0] === 10_000_000 &&
+                          "+"}
                       </label>
                       <Controller
                         control={form.control}
@@ -269,7 +310,7 @@ const ApplicationForm = () => {
                           <Slider
                             min={0}
                             max={10_000_000}
-                            step={1}
+                            step={250_000}
                             onValueChange={onChange}
                             value={value}
                           />
@@ -286,7 +327,9 @@ const ApplicationForm = () => {
                         Personal Investment: $
                         {(
                           form.getValues()?.ownerInvested[0] ?? 0
-                        ).toLocaleString()}
+                        ).toLocaleString()}{" "}
+                        {form.getValues()?.ownerInvested[0] === 10_000_000 &&
+                          "+"}
                       </label>
                       <Controller
                         control={form.control}
@@ -295,7 +338,7 @@ const ApplicationForm = () => {
                           <Slider
                             min={0}
                             max={10_000_000}
-                            step={1}
+                            step={250_000}
                             onValueChange={onChange}
                             value={value}
                           />
@@ -311,7 +354,10 @@ const ApplicationForm = () => {
                         className="block pb-3 text-sm font-medium text-gray-700"
                       >
                         Current Cash: $
-                        {(form.getValues()?.currentCash ?? 0).toLocaleString()}
+                        {(
+                          form.getValues()?.currentCash[0] ?? 0
+                        ).toLocaleString()}{" "}
+                        {form.getValues()?.currentCash[0] === 10_000_000 && "+"}
                       </label>
                       <Controller
                         control={form.control}
@@ -320,7 +366,7 @@ const ApplicationForm = () => {
                           <Slider
                             min={0}
                             max={10_000_000}
-                            step={1}
+                            step={250_000}
                             onValueChange={onChange}
                             value={value}
                           />
@@ -376,7 +422,7 @@ const ApplicationForm = () => {
 
                 <div className={clsx(["pt-6", "text-center", "col-span-2"])}>
                   <Button color="blue" size={"lg"}>
-                    Apply Now
+                    Submit
                   </Button>
                 </div>
               </>

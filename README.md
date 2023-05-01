@@ -13,7 +13,7 @@
     - [ ] Date
     - [ ] Paid by Who
   - [ ] Lender
-  - [ ] Follow reminder 
+  - [ ] Follow reminder
   - [ ] Lender Point of Contact
     - [ ] Phone
     - [ ] Name
@@ -26,3 +26,5 @@
     - [ ] Multiple contacts
 
 - [ ] Lender Partner Landing Partner Sign Up
+
+- [ ] Fix income based on loan type

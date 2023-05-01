@@ -5,7 +5,6 @@ import Link from "next/link";
 
 const navigation = [
   { name: "Home", href: "/" },
-  { name: "Apply", href: "/#apply" },
   { name: "About", href: "/#about" },
   { name: "How It Works", href: "/#how-it-works" },
   { name: "FAQs", href: "/#faqs" },
@@ -27,7 +26,7 @@ export default function TopBar() {
                         href={"/#apply"}
                         className="rounded-full bg-sky-600 px-3 py-1 text-xs text-white hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2 sm:hidden"
                       >
-                        APPLY TODAY
+                        GET STARTED
                       </Link>
                     </div>
                     <div className="sticky top-0 hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
@@ -50,7 +49,7 @@ export default function TopBar() {
                       href={"/#apply"}
                       className="rounded-full bg-sky-600 px-3 py-1 text-xs text-white hover:text-white focus:outline-none focus:ring-2 focus:ring-sky-500 focus:ring-offset-2"
                     >
-                      APPLY TODAY
+                      GET STARTED
                     </Link>
                   </div>
                   <div className="-mr-2 flex items-center sm:hidden">
@@ -73,7 +72,7 @@ export default function TopBar() {
               </div>
 
               <Disclosure.Panel className="sm:hidden">
-                <div className="space-y-1 pb-3 pt-2 border-t">
+                <div className="space-y-1 border-t pb-3 pt-2">
                   {navigation.map((item) => (
                     <Disclosure.Button key={item.name}>
                       <Link
