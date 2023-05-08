@@ -17,6 +17,7 @@ import {
   SelectValue,
 } from "@/components/ui/Select";
 import HelperText from "../ui/HelperText";
+import React from "react";
 
 const formSchema = z.object({
   companyName: z.string().min(1).max(255),
@@ -42,13 +43,6 @@ const ApplicationForm = () => {
   const form = useForm<FormSchema>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      // companyName: "Company Name",
-      // firstName: "First Name",
-      // lastName: "Last Name",
-      // email: "email@gmail.test.com",
-      // useOfFunds: "Get rich",
-      // financialStatements: "Audited",
-      // financeType: "ventureLeasing",
       prevYearRevenue: [0],
       askAmount: [10_000_000],
       termLength: [36],
@@ -59,6 +53,23 @@ const ApplicationForm = () => {
       // callTime: new Date().toISOString().slice(0, 10),
     },
   });
+
+  React.useEffect(() => {
+    switch (form.watch("financeType")) {
+      case "middleMarket":
+        form.setValue("prevYearRevenue", [10_000_000]);
+        break;
+      case "upperMiddleMarket":
+        form.setValue("prevYearRevenue", [50_000_000]);
+        break;
+      case "largeTicket":
+        form.setValue("prevYearRevenue", [100_000_000]);
+        break;
+      default:
+        form.setValue("prevYearRevenue", [0]);
+        break;
+    }
+  }, [form.watch("financeType")]);
 
   const errors = form.formState.errors;
 
@@ -164,9 +175,7 @@ const ApplicationForm = () => {
                     Previous Year Revenue:{" "}
                     <span className={clsx([""])}>
                       $
-                      {(
-                        form.getValues()?.prevYearRevenue[0] ?? 0
-                      ).toLocaleString()}
+                      {(form.watch("prevYearRevenue")[0] ?? 0).toLocaleString()}
                     </span>
                   </label>
                   <Controller
@@ -176,7 +185,7 @@ const ApplicationForm = () => {
                       let max = 10_000_000;
                       let min = 0;
                       let inc = 250_000;
-                      switch (typeSelected) {
+                      switch (form.watch("financeType")) {
                         case "middleMarket":
                           max = 50_000_000;
                           min = 10_000_000;

@@ -73,3 +73,42 @@ export const deals = mysqlTable("deals", {
 });
 
 export type Deal = InferModel<typeof deals>;
+
+export const notes = mysqlTable(
+  "notes",
+  {
+    id: varchar("id", { length: 20 }).primaryKey().notNull(),
+    createdAt: datetime("created_at")
+      .default(sql`(CURRENT_TIMESTAMP())`)
+      .notNull(),
+    dealId: varchar("deal_id", { length: 20 }).notNull(),
+    note: varchar("note", { length: 5000 }).notNull(),
+  },
+  (table) => ({
+    dealIdIdx: uniqueIndex("deal_id_idx").on(table.dealId),
+  })
+);
+
+export type Note = InferModel<typeof notes>;
+
+export const taskDefaults = mysqlTable("taskDefaults", {
+  id: varchar("id", { length: 20 }).primaryKey().notNull(),
+  text: varchar("text", { length: 512 }),
+  createdAt: datetime("created_at")
+    .default(sql`(CURRENT_TIMESTAMP())`)
+    .notNull(),
+});
+
+export type TaskDefault = InferModel<typeof taskDefaults>;
+
+export const tasks = mysqlTable("tasks", {
+  dealId: varchar("deal_id", { length: 20 }).primaryKey().notNull(),
+  text: varchar("text", { length: 512 }),
+  createdAt: datetime("created_at")
+    .default(sql`(CURRENT_TIMESTAMP())`)
+    .notNull(),
+  dueDate: datetime("due_date").notNull(),
+  complete: boolean("complete").default(false),
+});
+
+export type DealTask = InferModel<typeof tasks>;

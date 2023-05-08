@@ -107,7 +107,7 @@ export default function UsersTable({
       cell: (info) => {
         return lendersQ.data ? (
           <Select
-            onValueChange={(value) =>
+            onValueChange={(value: string) =>
               handleLenderChange(value, info.row.original.id)
             }
             value={info.row.original.lenderId || undefined}
