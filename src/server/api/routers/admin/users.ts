@@ -3,7 +3,7 @@ import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
 import { lenders, users } from "@/db/schema";
 import { TRPCError } from "@trpc/server";
 import { createId } from "@/utils/nanoId";
-import { eq } from "drizzle-orm/expressions";
+import { eq } from "drizzle-orm";
 
 export const adminUserRouter = createTRPCRouter({
   update: adminProcedure

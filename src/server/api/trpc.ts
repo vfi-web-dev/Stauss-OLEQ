@@ -6,7 +6,7 @@ import superjson from "superjson";
 import db from "@/db";
 import { users } from "@/db/schema";
 import { createId } from "@/utils/nanoId";
-import { eq } from "drizzle-orm/expressions";
+import { eq } from "drizzle-orm";
 
 type AuthContext = {
   user: User | null;

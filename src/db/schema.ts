@@ -8,8 +8,8 @@ import {
   int,
   tinyint,
 } from "drizzle-orm/mysql-core";
-import { sql } from "drizzle-orm/sql";
-import { type InferModel } from "drizzle-orm/table";
+import { sql } from "drizzle-orm";
+import { type InferModel } from "drizzle-orm";
 
 export const users = mysqlTable(
   "users",
@@ -102,13 +102,14 @@ export const taskDefaults = mysqlTable("taskDefaults", {
 export type TaskDefault = InferModel<typeof taskDefaults>;
 
 export const tasks = mysqlTable("tasks", {
-  dealId: varchar("deal_id", { length: 20 }).primaryKey().notNull(),
+  id: varchar("id", { length: 20 }).primaryKey().notNull(),
+  dealId: varchar("deal_id", { length: 20 }).notNull(),
   text: varchar("text", { length: 512 }),
   createdAt: datetime("created_at")
     .default(sql`(CURRENT_TIMESTAMP())`)
     .notNull(),
   dueDate: datetime("due_date").notNull(),
-  complete: boolean("complete").default(false),
+  complete: boolean("complete").default(false).notNull(),
 });
 
 export type DealTask = InferModel<typeof tasks>;

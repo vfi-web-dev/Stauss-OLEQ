@@ -2,7 +2,7 @@ import { z } from "zod";
 import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
 import { deals, lenders, users } from "@/db/schema";
 import { TRPCError } from "@trpc/server";
-import { eq } from "drizzle-orm/expressions";
+import { eq } from "drizzle-orm";
 
 export const adminDealsRouter = createTRPCRouter({
   assignLender: adminProcedure

@@ -1,17 +1,18 @@
 import React from "react";
 import clsx from "clsx";
-import { useRouter } from "next/router";
 import { api } from "@/utils/api";
 import dt from "date-and-time";
+import useQuery from "@/hooks/useQuery";
+import TaskList from "@/components/AdminDealDetails/TaskList";
 
 export default function AdminDealDetails() {
-  const { query } = useRouter();
-  const dealId = typeof query.dealId === "string" ? query.dealId : "";
+  const dealId = useQuery("dealId");
 
   const { data: deal } = api.admin.deals.get.useQuery(
     { dealId },
     { enabled: !!dealId }
   );
+
 
   if (!deal) return null;
 
@@ -34,12 +35,12 @@ export default function AdminDealDetails() {
   } = deal;
 
   return (
-    <div className={clsx(["container", "px-4", "md:px-12"])}>
+    <div  className={clsx(["container", "px-4", "md:px-12"])}>
       <h1 className={clsx(["text-2xl", "font-semibold"])}>{companyName}</h1>
       <div>
         <h3 className={clsx(["text-xl"])}>{getType(financeType)}</h3>
       </div>
-      <div className={clsx(["py-2"])}>
+      <div className={clsx(["py-2"])} >
         <h3 className={clsx(["text-lg"])}>
           {firstName} {lastName}
         </h3>
@@ -106,6 +107,9 @@ export default function AdminDealDetails() {
             </>
           )}
         </div>
+      </div>
+      <div>
+        <TaskList />
       </div>
     </div>
   );

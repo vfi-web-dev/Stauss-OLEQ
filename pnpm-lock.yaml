@@ -19,6 +19,9 @@ dependencies:
   '@planetscale/database':
     specifier: ^1.6.0
     version: 1.6.0
+  '@radix-ui/react-checkbox':
+    specifier: ^1.0.3
+    version: 1.0.3(react-dom@18.2.0)(react@18.2.0)
   '@radix-ui/react-dialog':
     specifier: ^1.0.3
     version: 1.0.3(@types/react@18.0.28)(react-dom@18.2.0)(react@18.2.0)
@@ -56,8 +59,8 @@ dependencies:
     specifier: 0.17.6-76e73f3
     version: 0.17.6-76e73f3
   drizzle-orm:
-    specifier: ^0.23.2
-    version: 0.23.2(@planetscale/database@1.6.0)
+    specifier: ^0.25.4
+    version: 0.25.4(@planetscale/database@1.6.0)
   jotai:
     specifier: ^2.0.3
     version: 2.0.3(react@18.2.0)
@@ -3313,16 +3316,18 @@ packages:
       - supports-color
     dev: false
 
-  /drizzle-orm@0.23.2(@planetscale/database@1.6.0):
-    resolution: {integrity: sha512-GSOhOc+gGSMsf3eyBzL1Yb0g0M3pOurWmFI1lVhOrmMQCVuA/smJgYSy4UeTzBV521+J+emiFaSKSomEmc+fog==}
+  /drizzle-orm@0.25.4(@planetscale/database@1.6.0):
+    resolution: {integrity: sha512-vURs2SqDh5pk81WWE4hR8gFKDTRmCK4FbaUGsZoljKnjKvMrjlA5xFPGiCih4/1XKqnOgSuh+I6T9KGBjYcPAA==}
     peerDependencies:
       '@aws-sdk/client-rds-data': '>=3'
       '@cloudflare/workers-types': '>=3'
+      '@libsql/client': '*'
       '@neondatabase/serverless': '>=0.1'
       '@planetscale/database': '>=1'
       '@types/better-sqlite3': '*'
       '@types/pg': '*'
       '@types/sql.js': '*'
+      '@vercel/postgres': '*'
       better-sqlite3: '>=7'
       bun-types: '*'
       knex: '*'
@@ -3337,6 +3342,8 @@ packages:
         optional: true
       '@cloudflare/workers-types':
         optional: true
+      '@libsql/client':
+        optional: true
       '@neondatabase/serverless':
         optional: true
       '@planetscale/database':
@@ -3346,6 +3353,8 @@ packages:
       '@types/pg':
         optional: true
       '@types/sql.js':
+        optional: true
+      '@vercel/postgres':
         optional: true
       better-sqlite3:
         optional: true
