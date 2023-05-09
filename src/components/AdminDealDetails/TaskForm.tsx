@@ -10,7 +10,7 @@ import clsx from "clsx";
 import { DealTask } from "@/db/schema";
 import useQuery from "@/hooks/useQuery";
 
-const TaskForm = ({ task }: { task?: DealTask }) => {
+const TaskForm = ({ task, next }: { task?: DealTask; next?: () => void }) => {
   const dealId = useQuery("dealId");
   const qc = api.useContext();
   const formSchema = z.object({
@@ -31,25 +31,27 @@ const TaskForm = ({ task }: { task?: DealTask }) => {
 
   const errors = form.formState.errors;
 
-  const createM = api.admin.tasks.insertDealTask.useMutation({
+  const createM = api.admin.deals.insertDealTask.useMutation({
     onSuccess: async () => {
-      await qc.admin.tasks.invalidate();
+      await qc.admin.deals.invalidate();
       toast.success("Task created");
+      form.reset();
+      next && next();
     },
     onError: (err) => {
       toast.error(err.message);
     },
   });
 
-  const updateM = api.admin.tasks.updateDealTask.useMutation({
+  const updateM = api.admin.deals.updateDealTask.useMutation({
     onMutate: async (variables) => {
-      await qc.admin.tasks.getForDeal.cancel();
+      await qc.admin.deals.getTasks.cancel();
       const { taskId, text, dueDate, complete } = variables;
-      const old = qc.admin.tasks.getForDeal.getData({
+      const old = qc.admin.deals.getTasks.getData({
         dealId,
       });
 
-      qc.admin.tasks.getForDeal.setData({
+      qc.admin.deals.getTasks.setData({
         dealId,
       }, (old) => {
         return old?.map((t) => {
@@ -69,10 +71,11 @@ const TaskForm = ({ task }: { task?: DealTask }) => {
       return { old };
     },
     onSuccess: () => {
-      qc.admin.tasks.getForDeal.invalidate();
+      qc.admin.deals.getTasks.invalidate();
+      next && next();
     },
     onError: (e, _, ctx) => {
-      qc.admin.tasks.getForDeal.setData({
+      qc.admin.deals.getTasks.setData({
         dealId,
       }, ctx?.old);
       toast.error(e.message);

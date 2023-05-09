@@ -8,5 +8,5 @@ export const adminRouter = createTRPCRouter({
   users: adminUserRouter,
   lenders: adminLendersRouter,
   deals: adminDealsRouter,
-  tasks: adminTasksRouter,
+  defaultTasks: adminTasksRouter,
 });

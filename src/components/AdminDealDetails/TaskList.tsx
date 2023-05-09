@@ -6,7 +6,7 @@ import clsx from "clsx";
 export default function TaskList() {
   const dealId = useQuery("dealId");
 
-  const { data: tasks } = api.admin.tasks.getForDeal.useQuery(
+  const { data: tasks } = api.admin.deals.getTasks.useQuery(
     { dealId },
     { enabled: !!dealId },
   );

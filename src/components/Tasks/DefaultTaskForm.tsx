@@ -26,18 +26,18 @@ const DefaultTaskForm = ({ task }: { task?: TaskDefault }) => {
 
   const errors = form.formState.errors;
 
-  const createM = api.admin.tasks.createDefault.useMutation({
+  const createM = api.admin.defaultTasks.createDefault.useMutation({
     onSuccess: async () => {
-      await qc.admin.tasks.invalidate();
+      await qc.admin.defaultTasks.invalidate();
     },
     onError: (err) => {
       toast.error(err.message);
     },
   });
 
-  const updateM = api.admin.tasks.updateDefault.useMutation({
+  const updateM = api.admin.defaultTasks.updateDefault.useMutation({
     onSuccess: async () => {
-      await qc.admin.tasks.invalidate();
+      await qc.admin.defaultTasks.invalidate();
     },
     onError: (err) => {
       toast.error(err.message);

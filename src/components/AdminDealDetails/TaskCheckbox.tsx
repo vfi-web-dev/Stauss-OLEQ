@@ -13,6 +13,7 @@ import { api } from "@/utils/api";
 import clsx from "clsx";
 import dt from "date-and-time";
 import { PencilIcon, TrashIcon } from "lucide-react";
+import React from "react";
 import { toast } from "react-toastify";
 
 export default function TaskCheckbox({
@@ -20,18 +21,19 @@ export default function TaskCheckbox({
 }: {
   task: DealTask;
 }) {
+  const [dialogOpen, setDialogOpen] = React.useState(false);
   const dealId = useQuery("dealId");
 
   const qc = api.useContext();
 
-  const deleteM = api.admin.tasks.deleteDealTask.useMutation({
+  const deleteM = api.admin.deals.deleteDealTask.useMutation({
     onMutate: async ({ taskId }) => {
-      await qc.admin.tasks.getForDeal.cancel();
-      const old = qc.admin.tasks.getForDeal.getData({
+      await qc.admin.deals.getTasks.cancel();
+      const old = qc.admin.deals.getTasks.getData({
         dealId,
       });
 
-      qc.admin.tasks.getForDeal.setData({
+      qc.admin.deals.getTasks.setData({
         dealId,
       }, (old) => {
         return old?.filter((t) => {
@@ -42,27 +44,26 @@ export default function TaskCheckbox({
       return { old };
     },
     onSuccess: () => {
-      qc.admin.tasks.getForDeal.invalidate();
-      toast.success("Task deleted");
+      qc.admin.deals.getTasks.invalidate();
     },
     onError: (e, _, ctx) => {
-      qc.admin.tasks.getForDeal.setData({ dealId }, ctx?.old);
+      qc.admin.deals.getTasks.setData({ dealId }, ctx?.old);
       toast.error(e.message);
     },
   });
 
-  const editM = api.admin.tasks.updateDealTask.useMutation({
+  const editM = api.admin.deals.updateDealTask.useMutation({
     onMutate: async (variables) => {
-      await qc.admin.tasks.getForDeal.cancel();
+      await qc.admin.deals.getTasks.cancel();
       const { taskId, text, dueDate, complete } = variables;
-      const old = qc.admin.tasks.getForDeal.getData({
+      const old = qc.admin.deals.getTasks.getData({
         dealId,
       });
 
-      qc.admin.tasks.getForDeal.setData({
+      qc.admin.deals.getTasks.setData({
         dealId,
       }, (old) => {
-        return old?.map((t) => {
+        const updated = old?.map((t) => {
           if (t.id === taskId) {
             return {
               ...t,
@@ -74,15 +75,27 @@ export default function TaskCheckbox({
             return t;
           }
         });
+
+        const completed = updated?.filter((t) =>
+          t.complete
+        ).sort((a, b) => a.dueDate.getTime() - b.dueDate.getTime()) ?? [];
+
+        const incomplete = updated?.filter((t) =>
+          !t.complete
+        ).sort((a, b) =>
+          a.dueDate.getTime() - b.dueDate.getTime()
+        ) ?? [];
+
+        return [...incomplete, ...completed];
       });
 
       return { old };
     },
     onSuccess: () => {
-      qc.admin.tasks.getForDeal.invalidate();
+      qc.admin.deals.getTasks.invalidate();
     },
     onError: (e, _, ctx) => {
-      qc.admin.tasks.getForDeal.setData({
+      qc.admin.deals.getTasks.setData({
         dealId,
       }, ctx?.old);
       toast.error(e.message);
@@ -119,7 +132,10 @@ export default function TaskCheckbox({
         <div>
           <label
             htmlFor={task.id}
-            className="font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70"
+            className={clsx([
+              "font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70",
+              colorSwitch(task.dueDate, task.complete),
+            ])}
           >
             {task.text}
           </label>
@@ -127,14 +143,13 @@ export default function TaskCheckbox({
             className={clsx([
               "text-sm",
               "italic",
-              colorSwitch(task.dueDate, task.complete),
             ])}
           >
             {dt.format(new Date(task.dueDate), "MMM DD, YYYY")}
           </p>
         </div>
         <div className="flex-1 flex justify-end">
-          <Dialog>
+          <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
             <DialogTrigger asChild>
               <button className={clsx(["pr-3"])}>
                 <PencilIcon className={clsx(["h-5"])} />
@@ -142,7 +157,7 @@ export default function TaskCheckbox({
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>Edit Task</DialogHeader>
-              <TaskForm task={task} />
+              <TaskForm task={task} next={() => setDialogOpen(false)} />
             </DialogContent>
           </Dialog>
           <button

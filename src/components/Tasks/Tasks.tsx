@@ -4,7 +4,7 @@ import DefaultTaskForm from "./DefaultTaskForm";
 import TaskTable from "./TaskTable";
 
 export default function Tasks() {
-  const { data: tasks } = api.admin.tasks.getDefaults.useQuery();
+  const { data: tasks } = api.admin.defaultTasks.getDefaults.useQuery();
 
   return (
     <div>

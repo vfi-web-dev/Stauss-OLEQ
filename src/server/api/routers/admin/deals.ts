@@ -1,8 +1,17 @@
 import { z } from "zod";
-import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
-import { deals, lenders, users } from "@/db/schema";
+import { adminProcedure, createTRPCRouter } from "@/server/api/trpc";
+import {
+  deals,
+  DealTask,
+  lenders,
+  taskDefaults,
+  tasks,
+  users,
+} from "@/db/schema";
 import { TRPCError } from "@trpc/server";
 import { eq } from "drizzle-orm";
+import { createId } from "@/utils/nanoId";
+import dt from "date-and-time";
 
 export const adminDealsRouter = createTRPCRouter({
   assignLender: adminProcedure
@@ -10,7 +19,7 @@ export const adminDealsRouter = createTRPCRouter({
       z.object({
         dealId: z.string(),
         userId: z.string(),
-      })
+      }),
     )
     .mutation(async ({ ctx, input }) => {
       await ctx.db
@@ -54,7 +63,7 @@ export const adminDealsRouter = createTRPCRouter({
     .input(
       z.object({
         dealId: z.string(),
-      })
+      }),
     )
     .query(async ({ ctx, input }) => {
       const dealDb = await ctx.db
@@ -71,5 +80,108 @@ export const adminDealsRouter = createTRPCRouter({
       }
 
       return dealDb[0];
+    }),
+
+  insertDealTask: adminProcedure
+    .input(z.object(
+      {
+        dealId: z.string(),
+        text: z.string(),
+        dueDate: z.date(),
+      },
+    )).mutation(async ({ ctx, input }) => {
+      await ctx.db.insert(tasks).values({
+        id: createId(),
+        dueDate: input.dueDate,
+        dealId: input.dealId,
+        text: input.text,
+        complete: false,
+      });
+
+      return true;
+    }),
+  deleteDealTask: adminProcedure.input(z.object({
+    taskId: z.string(),
+  })).mutation(async ({ ctx, input }) => {
+    try {
+      await ctx.db.delete(tasks).where(eq(tasks.id, input.taskId));
+    } catch (e) {
+      throw new TRPCError({
+        code: "BAD_REQUEST",
+        message: "Task not found",
+      });
+    }
+
+    return true;
+  }),
+  updateDealTask: adminProcedure.input(z.object({
+    taskId: z.string(),
+    text: z.string().optional(),
+    dueDate: z.date().optional(),
+    complete: z.boolean().optional(),
+  })).mutation(async ({ ctx, input }) => {
+    try {
+      await ctx.db.update(tasks).set({
+        text: input.text,
+        dueDate: input.dueDate,
+        complete: input.complete,
+      }).where(eq(tasks.id, input.taskId));
+    } catch (e) {
+      throw new TRPCError({
+        code: "BAD_REQUEST",
+        message: "Could not update task",
+      });
+    }
+
+    return true;
+  }),
+  getTasks: adminProcedure
+    .input(z.object({ dealId: z.string() }))
+    .query(async ({ ctx, input }) => {
+      const dbDealTasks = await ctx.db
+        .select()
+        .from(tasks)
+        .where(eq(tasks.dealId, input.dealId))
+        .orderBy(tasks.dueDate);
+
+      if (dbDealTasks.length > 0) {
+        let complete: DealTask[] = [];
+        let all: DealTask[] = [];
+
+        for (const t of dbDealTasks) {
+          if (t.complete) {
+            complete.push(t);
+          } else {
+            all.push(t);
+          }
+        }
+
+        for (const t of complete) {
+          all.push(t);
+        }
+
+        return all;
+      }
+
+      const dbDefaultTasks = await ctx.db.select().from(taskDefaults);
+
+      const readyForInsert = dbDefaultTasks.map<DealTask>((t) => ({
+        id: createId(),
+        text: t.text,
+        dealId: input.dealId,
+        dueDate: dt.addDays(new Date(), 7),
+        complete: false,
+        createdAt: new Date(),
+      }));
+
+      await ctx.db.insert(tasks).values(readyForInsert);
+
+      const defaultAdded = await ctx.db
+        .select()
+        .from(tasks)
+        .where(eq(tasks.dealId, input.dealId))
+        .orderBy(tasks.dueDate);
+
+      return defaultAdded;
     }),
 });

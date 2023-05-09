@@ -15,19 +15,19 @@ import {
 } from "@/components/ui/Dialog";
 import DefaultTaskForm from "./DefaultTaskForm";
 
-export type GetTasks = RouterOutputs["admin"]["tasks"]["getDefaults"][number];
+export type GetTasks = RouterOutputs["admin"]["defaultTasks"]["getDefaults"][number];
 
 export default function TaskTable({
   data,
 }: {
-  data: RouterOutputs["admin"]["tasks"]["getDefaults"];
+  data: RouterOutputs["admin"]["defaultTasks"]["getDefaults"];
 }) {
   const qc = api.useContext();
 
-  const deleteM = api.admin.tasks.deleteDefault.useMutation({
+  const deleteM = api.admin.defaultTasks.deleteDefault.useMutation({
     onSuccess: () => {
       toast.success("Task deleted");
-      qc.admin.tasks.invalidate();
+      qc.admin.defaultTasks.invalidate();
     },
     onError: (e) => {
       toast.error(e.message);
