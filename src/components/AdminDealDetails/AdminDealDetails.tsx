@@ -16,7 +16,6 @@ import {
 import { Button } from "@/components/ui/Button";
 import { toast } from "react-toastify";
 import { Checkbox } from "@/components/ui/Checkbox";
-import Loader from "@/components/ui/Loader";
 
 export default function AdminDealDetails() {
   const dealId = useQuery("dealId");
@@ -30,7 +29,11 @@ export default function AdminDealDetails() {
   );
 
   const updateM = api.admin.deals.update.useMutation({
-    onMutate: (data) => {
+    onMutate: async (data) => {
+      await qc.admin.deals.get.cancel();
+
+      const oldData = qc.admin.deals.get.getData({ dealId });
+
       qc.admin.deals.get.setData({ dealId }, (old) => {
         if (!old) return undefined;
         return {
@@ -38,11 +41,14 @@ export default function AdminDealDetails() {
           closed: data.closed ?? false,
         };
       });
+
+      return { oldData };
     },
     onSettled: () => {
       qc.admin.deals.invalidate();
     },
-    onError: (e) => {
+    onError: (e, _, ctx) => {
+      qc.admin.deals.get.setData({ dealId }, ctx?.oldData);
       toast.error(e.message);
       qc.admin.deals.invalidate();
     },
@@ -94,7 +100,7 @@ export default function AdminDealDetails() {
               closed && "text-green-400",
             ])}
           >
-            Mark Complete
+            Deal Closed
           </label>
         </div>
       </div>
