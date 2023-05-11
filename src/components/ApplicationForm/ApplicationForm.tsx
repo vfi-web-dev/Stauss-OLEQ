@@ -111,6 +111,8 @@ const ApplicationForm = ({ setSubmitted }: {
     !!form.watch("lastName") &&
     !!form.watch("email");
 
+  const isLoading = createM.isLoading;
+
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className={clsx([""])}>
       <h2
@@ -423,19 +425,9 @@ const ApplicationForm = ({ setSubmitted }: {
                     )}
                   />
                 </div>
-                {
-                  /* <InputGroup
-                  error={errors?.callTime}
-                  label="When do you have time to discuss your financing needs?"
-                  placeholder="Tomorrow at 2pm"
-                  type="date"
-                  {...form.register("callTime")}
-                /> */
-                }
-
                 <div className={clsx(["pt-6", "text-center", "col-span-2"])}>
-                  <Button color="blue" size={"lg"}>
-                    Submit
+                  <Button color="blue" size={"lg"} disabled={isLoading}>
+                    {isLoading ? "Sending!" : "Submit"}
                   </Button>
                 </div>
               </>
