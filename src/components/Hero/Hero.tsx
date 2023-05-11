@@ -8,7 +8,7 @@ export default function Hero() {
       <div className={clsx(["text-center", "py-12", "max-w-2xl", "mx-auto"])}>
         <h1 className={clsx(["text-4xl", "font-semibold", "pb-6"])}>
           <span className={clsx(["text-sky-600"])}>Business</span>{" "}
-          Lending Partners, Getting Your Business
+          Lending Partners, Getting Your Business{"  "}
           <span className={clsx(["text-green-600"])}>Objectives Funded</span>
         </h1>
         <p className={clsx(["italic font-semibold"])}>
