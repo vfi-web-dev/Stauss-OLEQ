@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm, Controller } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import InputGroup from "@/components/ui/InputGroup";
 import clsx from "clsx";
 import TypeRadios from "@/components/ApplicationForm/TypeRadios";
@@ -39,7 +39,9 @@ const formSchema = z.object({
 
 export type FormSchema = z.infer<typeof formSchema>;
 
-const ApplicationForm = () => {
+const ApplicationForm = ({ setSubmitted }: {
+  setSubmitted: (val: boolean) => void;
+}) => {
   const form = useForm<FormSchema>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -76,6 +78,7 @@ const ApplicationForm = () => {
   const createM = api.deals.create.useMutation({
     onSuccess: () => {
       toast.success("Application Submitted! We'll be in touch soon.");
+      setSubmitted(true);
     },
     onError: (err) => {
       toast.error(err.message);
@@ -103,8 +106,7 @@ const ApplicationForm = () => {
   };
 
   const typeSelected = form.watch("financeType");
-  const personalInfo =
-    !!form.watch("companyName") &&
+  const personalInfo = !!form.watch("companyName") &&
     !!form.watch("firstName") &&
     !!form.watch("lastName") &&
     !!form.watch("email");
@@ -223,7 +225,8 @@ const ApplicationForm = () => {
                     className="block pb-3 text-sm font-medium text-gray-700"
                   >
                     Ask Amount: $
-                    {(form.getValues()?.askAmount[0] ?? 0).toLocaleString()}{" "}
+                    {(form.getValues()?.askAmount[0] ?? 0).toLocaleString()}
+                    {" "}
                     {(form.getValues()?.askAmount[0] ?? 0) === 250_000_000 &&
                       "+"}
                   </label>
@@ -234,11 +237,10 @@ const ApplicationForm = () => {
                       return (
                         <Slider
                           min={250_000}
-                          max={
-                            (form.getValues()?.askAmount[0] ?? 0) > 50_000_000
-                              ? 250_000_000
-                              : 55_000_000
-                          }
+                          max={(form.getValues()?.askAmount[0] ?? 0) >
+                              50_000_000
+                            ? 250_000_000
+                            : 55_000_000}
                           step={250_000}
                           onValueChange={onChange}
                           value={value}
@@ -421,13 +423,15 @@ const ApplicationForm = () => {
                     )}
                   />
                 </div>
-                {/* <InputGroup
+                {
+                  /* <InputGroup
                   error={errors?.callTime}
                   label="When do you have time to discuss your financing needs?"
                   placeholder="Tomorrow at 2pm"
                   type="date"
                   {...form.register("callTime")}
-                /> */}
+                /> */
+                }
 
                 <div className={clsx(["pt-6", "text-center", "col-span-2"])}>
                   <Button color="blue" size={"lg"}>

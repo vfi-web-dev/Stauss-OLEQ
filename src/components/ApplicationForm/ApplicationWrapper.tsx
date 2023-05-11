@@ -1,8 +1,11 @@
 import React from "react";
 import clsx from "clsx";
 import ApplicationForm from "@/components/ApplicationForm/ApplicationForm";
+import SuccessSection from "@/components/ApplicationForm/SuccessSection";
 
 export default function ApplicationWrapper() {
+  const [submitted, setSubmitted] = React.useState(false);
+
   return (
     <div
       id="apply"
@@ -18,7 +21,8 @@ export default function ApplicationWrapper() {
         "py-12",
       ])}
     >
-      <ApplicationForm />
+      {!submitted && <ApplicationForm setSubmitted={setSubmitted} />}
+      {submitted && <SuccessSection />}
     </div>
   );
 }
