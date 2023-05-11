@@ -18,12 +18,11 @@ export default function InfoSection() {
           ])}
         >
           <h3 className={clsx(["text-4xl", "font-semibold", "pb-6"])}>
-            Managing Future Growth
+            Grow Your Business With Us
           </h3>
           <p>
-            Credit, capital markets, money, and investments. Basically, finance
-            represents money management and the process of acquiring needed
-            funds.
+            The V Financial Sourcing team is dedicated to growing your business
+            by connecting you with the best lender for your situation.
           </p>
         </div>
       </div>

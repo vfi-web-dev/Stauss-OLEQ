@@ -8,7 +8,7 @@ const navigation = [
   { name: "About", href: "/#about" },
   { name: "How It Works", href: "/#how-it-works" },
   { name: "FAQs", href: "/#faqs" },
-  { name: "Testimonials", href: "/#testimonials" },
+  // { name: "Testimonials", href: "/#testimonials" },
 ];
 
 export default function TopBar() {
@@ -42,7 +42,18 @@ export default function TopBar() {
                         GET STARTED
                       </Link>
                     </div>
-                    <div className="sticky top-0 hidden sm:-my-px sm:ml-6 sm:flex sm:space-x-8">
+                    <div
+                      className={clsx([
+                        "sticky",
+                        "top-0",
+                        "hidden",
+                        "sm:-my-px",
+                        "sm:ml-6",
+                        "sm:flex",
+                        "sm:space-x-8",
+                        "sm:justify-between",
+                      ])}
+                    >
                       <div className={clsx(["flex", "items-center"])}>
                         <h1 className={clsx(["font-semibold", "text-2xl"])}>
                           V Financial Sourcing
@@ -139,8 +150,18 @@ export default function TopBar() {
                     <Disclosure.Button key={item.name}>
                       <Link
                         className={clsx(
-                          "border-transparent text-sky-900 hover:border-sky-300 hover:bg-sky-50 hover:text-sky-600",
-                          "block border-l-4 py-2 pl-3 pr-4 text-base font-medium",
+                          "border-transparent",
+                          "text-sky-900",
+                          "hover:border-sky-300",
+                          "hover:bg-sky-50",
+                          "hover:text-sky-600",
+                          "block",
+                          "border-l-4",
+                          "py-2",
+                          "pl-3",
+                          "pr-4",
+                          "text-base",
+                          "font-medium",
                         )}
                         href={item.href}
                       >

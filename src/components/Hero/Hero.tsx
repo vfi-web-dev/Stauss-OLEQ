@@ -7,15 +7,13 @@ export default function Hero() {
     <div className={clsx(["bg-gradient-to-b from-teal-50 to-teal-100"])}>
       <div className={clsx(["text-center", "py-12", "max-w-2xl", "mx-auto"])}>
         <h1 className={clsx(["text-4xl", "font-semibold", "pb-6"])}>
-          <span className={clsx(["text-sky-600"])}>Business</span> Lending
-          Partners, Getting Your Business
-          <span className={clsx(["text-green-600"])}> Objectives Funded</span>
+          <span className={clsx(["text-sky-600"])}>Business</span>{" "}
+          Lending Partners, Getting Your Business
+          <span className={clsx(["text-green-600"])}>Objectives Funded</span>
         </h1>
-        <p>
-          Our goal is to give our lender partners the ability to unify data and
-          insights to accelerate the growth of new-age businesses. With
-          dedicated support and many partnership options, we are here to build
-          something brilliant together with you.
+        <p className={clsx(["italic font-semibold"])}>
+          Get the funding you need for your projects with V Financial Sourcing's
+          vetted lender connections, hassle-free and with no upfront fees.
         </p>
         <button
           className={clsx([

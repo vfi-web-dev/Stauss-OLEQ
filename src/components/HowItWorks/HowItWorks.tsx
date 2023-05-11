@@ -7,7 +7,21 @@ export default function HowItWorks() {
     <div id="how-it-works" className={clsx(["py-12", "max-w-3xl", "mx-auto"])}>
       <div className={clsx(["text-center"])}>
         <div className={clsx(["py-4"])}>
-          <span className="inline-flex items-center rounded-full bg-green-50 px-4 py-1 font-medium text-green-700 ring-1 ring-inset ring-green-600/10">
+          <span
+            className={clsx([
+              "inline-flex",
+              "items-center",
+              "rounded-full",
+              "bg-green-50",
+              "px-4",
+              "py-1",
+              "font-medium",
+              "text-green-700",
+              "ring-1",
+              "ring-inset",
+              "ring-green-600/10",
+            ])}
+          >
             HOW IT WORKS
           </span>
           <h1 className={clsx(["text-4xl", "py-4", "font-semibold"])}>
@@ -30,22 +44,22 @@ export default function HowItWorks() {
         ])}
       >
         <Card
-          title="Use When Needed"
-          description="Banking, leverage or debt, credit, capital markets, money, and investments."
+          title="Finish Our 2 Minute Form"
+          description="Give us a brief overview of your needs so we can finde the right lender for you."
           icon={
             <BarChart4Icon className={clsx(["h-12", "w-12", "text-white"])} />
           }
         />
         <Card
-          title="Working Capital"
-          description="Capital markets, money, and investments. Basically, finance represents money."
+          title="Match With A Lender"
+          description="We'll connect you with the right lender for your situation."
           icon={
             <PieChartIcon className={clsx(["h-12", "w-12", "text-white"])} />
           }
         />
         <Card
-          title="Different Solutions"
-          description="Finance represents money management and the process of acquiring needed funds."
+          title="Receive Your Funds"
+          description="Finish the lender's application and get your funds!"
           icon={
             <LandmarkIcon className={clsx(["h-12", "w-12", "text-white"])} />
           }
@@ -73,7 +87,8 @@ function Card({
         "bg-white",
         "col-span-3",
         "sm:col-span-1",
-        "h-full"
+        "h-full",
+        "text-center",
       ])}
     >
       <div
