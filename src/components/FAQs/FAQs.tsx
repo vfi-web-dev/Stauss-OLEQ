@@ -54,7 +54,7 @@ export default function FAQs() {
               find a loan for you.
             </p>
             <p className={clsx(["pb-3"])}>
-              Upon loan approval, you'll be charged a 1.5% service fee.
+              Upon loan approval, you will be charged a 1.5% service fee.
             </p>
           </Item>
           <Item title="What size of loans can you accommodate?">
@@ -75,21 +75,21 @@ export default function FAQs() {
           <Item title="What does the application process look like?">
             <p className={clsx(["pb-3"])}>
               Fill out the quick form above to give us a sense of the type of
-              loan you're looking for.
+              loan you are looking for.
             </p>
             <p className={clsx(["pb-3"])}>
-              Within 3 business days, we'll reach out and set up a meeting to
+              Within 3 business days, we will reach out and set up a meeting to
               discuss your business and financial situation so that we can find
               you the best lender.
             </p>
             <p className={clsx(["pb-3"])}>
-              Once you've been connected with a lender, you'll go through there
-              application process and get funded.
+              Once you have been connected with a lender, you will go through
+              there application process and get funded.
             </p>
           </Item>
           <Item title="How long does the process take?">
             <p className={clsx(["pb-3"])}>
-              We'll reach out to you within a few days to setup a meeting to
+              We will reach out to you within a few days to setup a meeting to
               discuss the details of your situation.
             </p>
             <p className={clsx(["pb-3"])}>
