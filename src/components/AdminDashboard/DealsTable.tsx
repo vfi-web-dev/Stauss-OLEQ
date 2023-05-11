@@ -141,7 +141,7 @@ export default function DealsTable({ data }: { data: DealForTable[] }) {
       cell: (info) => formatDollars(info.getValue()),
     }),
     columnHelper.accessor("termLength", {
-      header: "Ask Amount",
+      header: "Term Length",
       cell: (info) => info.getValue(),
     }),
     columnHelper.accessor("timelineMonths", {
