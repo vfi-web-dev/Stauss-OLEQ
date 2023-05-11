@@ -25,7 +25,7 @@ export default function HowItWorks() {
             HOW IT WORKS
           </span>
           <h1 className={clsx(["text-4xl", "py-4", "font-semibold"])}>
-            Help People Save
+            Simple, Easy & Fast
           </h1>
           <p className={clsx(["max-w-sm", "mx-auto"])}>
             Basically, finance represents money management and the process of
