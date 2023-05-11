@@ -204,7 +204,6 @@ function Table({
     getCoreRowModel: getCoreRowModel(),
     state: { sorting },
     getSortedRowModel: getSortedRowModel(),
-    debugTable: true,
     onSortingChange: setSorting,
   });
 

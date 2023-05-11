@@ -15,6 +15,41 @@ import { createId } from "@/utils/nanoId";
 import dt from "date-and-time";
 
 export const adminDealsRouter = createTRPCRouter({
+  update: adminProcedure
+    .input(
+      z.object({
+        id: z.string(),
+        financeType: z.string().optional(),
+        companyName: z.string().optional(),
+        firstName: z.string().optional(),
+        lastName: z.string().optional(),
+        email: z.string().email().optional(),
+        prevYearRevenue: z.number().optional(),
+        askAmount: z.number().optional(),
+        useOfFunds: z.string().optional(),
+        termLength: z.number().optional(),
+        timelineMonths: z.number().optional(),
+        amountRaised: z.number().optional(),
+        ownerInvested: z.number().optional(),
+        currentCash: z.number().optional(),
+        callTime: z.date().optional(),
+        dueDate: z.date().optional(),
+        closed: z.boolean().optional(),
+      }),
+    ).mutation(async ({ ctx, input }) => {
+      const { id, ...rest } = input;
+      try {
+        await ctx.db.update(deals).set({
+          ...rest,
+        }).where(eq(deals.id, id));
+      } catch (e) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Could not update deal",
+        });
+      }
+      return true;
+    }),
   assignLender: adminProcedure
     .input(
       z.object({
@@ -76,6 +111,17 @@ export const adminDealsRouter = createTRPCRouter({
 
       uniqueDeals.push(d);
     }
+
+    uniqueDeals.sort((a, b) => {
+      if (a.closed === b.closed) {
+        if (a.dueDate && b.dueDate) {
+          return a.dueDate.getTime() - b.dueDate.getTime();
+        } else {
+          return -1;
+        }
+      }
+      return a.closed ? 1 : -1;
+    });
 
     return uniqueDeals;
   }),

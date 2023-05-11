@@ -14,16 +14,31 @@ import {
   DialogTrigger,
 } from "@/components/ui/Dialog";
 import { Button } from "@/components/ui/Button";
+import { toast } from "react-toastify";
+import { Checkbox } from "@/components/ui/Checkbox";
+import Loader from "@/components/ui/Loader";
 
 export default function AdminDealDetails() {
   const dealId = useQuery("dealId");
   const [noteDialog, setNoteDialog] = React.useState(false);
   const [taskDialog, setTaskDialog] = React.useState(false);
+  const qc = api.useContext();
 
   const { data: deal } = api.admin.deals.get.useQuery(
     { dealId },
     { enabled: !!dealId },
   );
+
+  const updateM = api.admin.deals.update.useMutation({
+    onSettled: () => {
+      qc.admin.deals.invalidate();
+      toast.success("Deal updated");
+    },
+    onError: (e) => {
+      toast.error(e.message);
+      qc.admin.deals.invalidate();
+    },
+  });
 
   if (!deal) return null;
 
@@ -45,9 +60,35 @@ export default function AdminDealDetails() {
     timelineMonths,
   } = deal;
 
+  const isLoading = updateM.isLoading;
+
   return (
     <div className={clsx(["container", "px-4", "md:px-12"])}>
-      <h1 className={clsx(["text-2xl", "font-semibold"])}>{companyName}</h1>
+      <div className={clsx(["flex", "justify-between"])}>
+        <h1 className={clsx(["text-2xl", "font-semibold", "flex-1"])}>
+          {companyName}
+        </h1>
+        <div className={clsx(["flex", "items-center"])}>
+          {isLoading ? <Loader size={"sm"} padding={"xs"} /> : (
+            <Checkbox
+              id="markComplete"
+              className={clsx(["h-6 w-6", "rounded-md", "mr-3"])}
+              checked={deal.closed}
+              onCheckedChange={(checked) =>
+                updateM.mutate({
+                  id: dealId,
+                  closed: !!checked.valueOf(),
+                })}
+            />
+          )}
+          <label
+            htmlFor="markComplete"
+            className={clsx(["text-2xl", "font-semibold"])}
+          >
+            Mark Complete
+          </label>
+        </div>
+      </div>
       <div>
         <h3 className={clsx(["text-xl"])}>{getType(financeType)}</h3>
       </div>
