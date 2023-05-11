@@ -47,7 +47,7 @@ export default function FAQs() {
           "sm:py-12",
         ])}
       >
-        <Accordion>
+        <Accordion type="single" collapsible>
           <Item title="What is the fee for this service?">
             <p className={clsx(["pb-3"])}>
               We require no up-front fees and will never charge you if we cannot
