@@ -34,7 +34,6 @@ const formSchema = z.object({
   amountRaised: z.array(z.number()),
   ownerInvested: z.array(z.number()),
   currentCash: z.array(z.number()),
-  // callTime: z.string(),
 });
 
 export type FormSchema = z.infer<typeof formSchema>;
@@ -101,7 +100,6 @@ const ApplicationForm = ({ setSubmitted }: {
       amountRaised: data.amountRaised[0] ?? 0,
       ownerInvested: data.ownerInvested[0] ?? 0,
       currentCash: data.currentCash[0] ?? 0,
-      // callTime: data.callTime,
     });
   };
 
