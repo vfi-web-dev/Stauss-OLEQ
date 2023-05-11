@@ -1,12 +1,13 @@
 import {
+  boolean,
+  datetime,
+  index,
+  int,
   mysqlTable,
+  smallint,
+  tinyint,
   uniqueIndex,
   varchar,
-  datetime,
-  boolean,
-  smallint,
-  int,
-  tinyint,
 } from "drizzle-orm/mysql-core";
 import { sql } from "drizzle-orm";
 import { type InferModel } from "drizzle-orm";
@@ -26,7 +27,7 @@ export const users = mysqlTable(
   },
   (table) => ({
     emailIdx: uniqueIndex("email_idx").on(table.email),
-  })
+  }),
 );
 
 export type User = InferModel<typeof users>;
@@ -42,7 +43,7 @@ export const lenders = mysqlTable(
   },
   (table) => ({
     nameIdx: uniqueIndex("name_idx").on(table.name),
-  })
+  }),
 );
 
 export type Lender = InferModel<typeof lenders>;
@@ -70,6 +71,7 @@ export const deals = mysqlTable("deals", {
   currentCash: int("current_cash"),
   callTime: datetime("call_time"),
   lenderContact: varchar("lender_contact", { length: 20 }),
+  closed: boolean("closed").default(false).notNull(),
 });
 
 export type Deal = InferModel<typeof deals>;
@@ -82,11 +84,13 @@ export const notes = mysqlTable(
       .default(sql`(CURRENT_TIMESTAMP())`)
       .notNull(),
     dealId: varchar("deal_id", { length: 20 }).notNull(),
+    userId: varchar("user_id", { length: 20 }).notNull(),
     note: varchar("note", { length: 5000 }).notNull(),
   },
   (table) => ({
-    dealIdIdx: uniqueIndex("deal_id_idx").on(table.dealId),
-  })
+    dealIdIdx: index("deal_id_idx").on(table.dealId),
+    userIdIdx: index("user_id_idx").on(table.userId),
+  }),
 );
 
 export type Note = InferModel<typeof notes>;

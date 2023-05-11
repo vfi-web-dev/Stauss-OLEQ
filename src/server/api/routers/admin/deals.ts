@@ -4,6 +4,7 @@ import {
   deals,
   DealTask,
   lenders,
+  notes,
   taskDefaults,
   tasks,
   users,
@@ -52,12 +53,31 @@ export const adminDealsRouter = createTRPCRouter({
         lenderLastName: users.lastName,
         lenderCompany: lenders.name,
         lenderContact: deals.lenderContact,
+        taskId: tasks.id,
+        dueDate: tasks.dueDate,
+        closed: deals.closed,
       })
       .from(deals)
       .leftJoin(users, eq(users.id, deals.lenderContact))
-      .leftJoin(lenders, eq(users.lenderId, lenders.id));
+      .leftJoin(lenders, eq(users.lenderId, lenders.id))
+      .leftJoin(tasks, eq(tasks.dealId, deals.id))
+      .orderBy(tasks.dueDate);
 
-    return dealsDb;
+    type SingleDeal = typeof dealsDb[number];
+
+    let uniqueDeals: SingleDeal[] = [];
+
+    for (const d of dealsDb) {
+      const included = uniqueDeals.find((incD) => d.id === incD.id);
+
+      if (included) {
+        continue;
+      }
+
+      uniqueDeals.push(d);
+    }
+
+    return uniqueDeals;
   }),
   get: adminProcedure
     .input(
@@ -183,5 +203,71 @@ export const adminDealsRouter = createTRPCRouter({
         .orderBy(tasks.dueDate);
 
       return defaultAdded;
+    }),
+  insertNote: adminProcedure
+    .input(z.object({
+      dealId: z.string(),
+      note: z.string(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db.insert(notes).values({
+        id: createId(),
+        note: input.note,
+        dealId: input.dealId,
+        userId: ctx.user.id,
+      });
+      return true;
+    }),
+  updateNote: adminProcedure
+    .input(z.object({
+      noteId: z.string(),
+      note: z.string(),
+    })).mutation(async ({ ctx, input }) => {
+      try {
+        await ctx.db.update(notes).set({
+          note: input.note,
+        }).where(eq(notes.id, input.noteId));
+      } catch (e) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Could not update note",
+        });
+      }
+      return true;
+    }),
+  deleteNote: adminProcedure
+    .input(z.object({
+      noteId: z.string(),
+    })).mutation(async ({ ctx, input }) => {
+      try {
+        await ctx.db.delete(notes).where(eq(notes.id, input.noteId));
+      } catch (e) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Note not found",
+        });
+      }
+
+      return true;
+    }),
+  getNotes: adminProcedure
+    .input(z.object({
+      dealId: z.string(),
+    }))
+    .query(async ({ ctx, input }) => {
+      return await ctx.db.select({
+        id: notes.id,
+        createdAt: notes.createdAt,
+        firstName: users.firstName,
+        lastName: users.lastName,
+        note: notes.note,
+      })
+        .from(notes)
+        .leftJoin(
+          users,
+          eq(users.id, notes.userId),
+        ).where(
+          eq(notes.dealId, input.dealId),
+        ).orderBy(notes.createdAt);
     }),
 });

@@ -5,9 +5,20 @@ import dt from "date-and-time";
 import useQuery from "@/hooks/useQuery";
 import TaskList from "@/components/AdminDealDetails/TaskList";
 import TaskForm from "@/components/AdminDealDetails/TaskForm";
+import NoteForm from "@/components/AdminDealDetails/NoteForm";
+import NotesList from "@/components/AdminDealDetails/NotesList";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTrigger,
+} from "@/components/ui/Dialog";
+import { Button } from "@/components/ui/Button";
 
 export default function AdminDealDetails() {
   const dealId = useQuery("dealId");
+  const [noteDialog, setNoteDialog] = React.useState(false);
+  const [taskDialog, setTaskDialog] = React.useState(false);
 
   const { data: deal } = api.admin.deals.get.useQuery(
     { dealId },
@@ -108,12 +119,33 @@ export default function AdminDealDetails() {
           )}
         </div>
       </div>
-      <div>
+      <div className={clsx(["py-4"])}>
         <TaskList />
-        <div className={clsx(["py-3"])}>
-          <h3 className={clsx(["text-2xl"])}>New Task</h3>
-          <TaskForm />
-        </div>
+        <NotesList />
+      </div>
+      <div className={clsx(["py-3", "flex", "space-x-4"])}>
+        <Dialog open={noteDialog} onOpenChange={setNoteDialog}>
+          <DialogTrigger asChild>
+            <Button>
+              Add New Note
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>Add New Note</DialogHeader>
+            <NoteForm next={() => setNoteDialog(false)} />
+          </DialogContent>
+        </Dialog>
+        <Dialog open={taskDialog} onOpenChange={setTaskDialog}>
+          <DialogTrigger asChild>
+            <Button>
+              Add New Task
+            </Button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>Add New Task</DialogHeader>
+            <TaskForm next={() => setTaskDialog(false)} />
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );

@@ -1,24 +1,36 @@
 import React from "react";
 import Link from "next/link";
-import Table from "@/components/Table";
-import { createColumnHelper } from "@tanstack/react-table";
+import {
+  createColumnHelper,
+  getSortedRowModel,
+  SortingState,
+} from "@tanstack/react-table";
 import dt from "date-and-time";
 import { formatDollars } from "@/utils/generalFunctions";
 import { DealForTable } from "@/components/AdminDashboard";
 import { api } from "@/utils/api";
 import {
-  SelectTrigger,
   Select,
   SelectContent,
   SelectItem,
+  SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select";
 import { toast } from "react-toastify";
-import { PencilIcon } from "lucide-react";
+import { ChevronDownIcon, ChevronUpIcon, PencilIcon } from "lucide-react";
+import {
+  flexRender,
+  getCoreRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+import type { ColumnDef } from "@tanstack/react-table";
+import clsx from "clsx";
+import { daysUntil } from "@/components/AdminDealDetails/TaskCheckbox";
 
 export default function DealsTable({ data }: { data: DealForTable[] }) {
   const qc = api.useContext();
   const lendersQ = api.admin.lenders.allIndividuals.useQuery();
+  const [sorting, setSorting] = React.useState<SortingState>([]);
 
   const assignLenderM = api.admin.deals.assignLender.useMutation({
     onMutate: async ({ userId, dealId }) => {
@@ -60,36 +72,49 @@ export default function DealsTable({ data }: { data: DealForTable[] }) {
     columnHelper.display({
       header: "Lender",
       cell: (info) => {
-        return lendersQ.data ? (
-          <Select
-            onValueChange={(value) => {
-              assignLenderM.mutate({
-                dealId: info.row.original.id,
-                userId: value,
-              });
-            }}
-            value={info.row.original.lenderContact || undefined}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Assign a lender" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={""}>No Lender</SelectItem>
-              {lendersQ.data.map((lender) => {
-                return (
-                  <SelectItem key={lender.id} value={lender.id}>
-                    {lender.lenderName} - {lender.firstName} {lender.lastName}
-                  </SelectItem>
-                );
-              })}
-            </SelectContent>
-          </Select>
-        ) : null;
+        return lendersQ.data
+          ? (
+            <Select
+              onValueChange={(value: string) => {
+                assignLenderM.mutate({
+                  dealId: info.row.original.id,
+                  userId: value,
+                });
+              }}
+              value={info.row.original.lenderContact || undefined}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Assign a lender" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={""}>No Lender</SelectItem>
+                {lendersQ.data.map((lender) => {
+                  return (
+                    <SelectItem key={lender.id} value={lender.id}>
+                      {lender.lenderName} - {lender.firstName} {lender.lastName}
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
+          )
+          : null;
       },
     }),
     columnHelper.accessor("createdAt", {
       header: "Date Submitted",
       cell: (info) => dt.format(info.getValue(), "MM/DD/YYYY"),
+    }),
+    columnHelper.accessor("dueDate", {
+      header: "Next Task",
+      cell: (info) =>
+        info.getValue()
+          ? dt.format(info.getValue() ?? new Date(), "MM/DD/YYYY")
+          : "",
+    }),
+    columnHelper.accessor("closed", {
+      header: "Deal Closed",
+      cell: (info) => info.getValue() ? "Yes" : "No",
     }),
     columnHelper.accessor("companyName", {
       header: "Company Name",
@@ -140,14 +165,131 @@ export default function DealsTable({ data }: { data: DealForTable[] }) {
       cell: (info) =>
         info.getValue()
           ? dt.format(
-              info.getValue() ?? new Date("2000-12-01"),
-              "MM/DD/YYYY HH:mm"
-            )
+            info.getValue() ?? new Date("2000-12-01"),
+            "MM/DD/YYYY HH:mm",
+          )
           : null,
     }),
   ];
 
-  return <Table data={data} columns={columns} />;
+  return (
+    <Table
+      data={data}
+      columns={columns}
+      sorting={sorting}
+      setSorting={setSorting}
+    />
+  );
 }
 
 const columnHelper = createColumnHelper<DealForTable>();
+
+function Table({
+  data,
+  columns,
+  sorting,
+  setSorting,
+}: {
+  data: DealForTable[];
+  columns: ColumnDef<DealForTable, any>[];
+  sorting: SortingState;
+  setSorting: React.Dispatch<React.SetStateAction<SortingState>>;
+}) {
+  const memoColumns = React.useMemo(() => columns, [columns]);
+  const memoData = React.useMemo(() => data, [data]);
+
+  const table = useReactTable({
+    data: memoData,
+    columns: memoColumns,
+    getCoreRowModel: getCoreRowModel(),
+    state: { sorting },
+    getSortedRowModel: getSortedRowModel(),
+    debugTable: true,
+    onSortingChange: setSorting,
+  });
+
+  return (
+    <div className={clsx(["overflow-x-auto"])}>
+      <table className="divide-slate-30 w-full divide-y">
+        <thead className="bg-slate-100 text-slate-800">
+          {table.getHeaderGroups().map((headerGroup) => (
+            <tr key={headerGroup.id}>
+              {headerGroup.headers.map((header, index) => (
+                <th
+                  key={header.id}
+                  className={clsx(
+                    "px-3 py-3.5  text-sm font-semibold",
+                    index === 0 ? "text-left" : "text-right",
+                  )}
+                >
+                  {header.isPlaceholder ? null : (
+                    <div
+                      className={clsx([
+                        header.column.getCanSort()
+                          ? "cursor-pointer select-none"
+                          : "",
+                      ])}
+                      onClick={header.column.getToggleSortingHandler()}
+                    >
+                      <div>
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                      </div>
+                      <div
+                        className={clsx(["col-span-1", "flex justify-end"])}
+                      >
+                        {{
+                          asc: <ChevronUpIcon className={clsx(["h-4"])} />,
+                          desc: <ChevronDownIcon className={clsx(["h-4"])} />,
+                        }[header.column.getIsSorted() as string] ?? null}
+                      </div>
+                    </div>
+                  )}
+                </th>
+              ))}
+            </tr>
+          ))}
+        </thead>
+        <tbody className="divide-y divide-slate-300 bg-slate-50">
+          {table.getRowModel().rows.map((row) => (
+            <tr
+              key={row.id}
+              className={clsx([
+                row.original.closed
+                  ? "bg-green-100"
+                  : colorSwitch(row.original.dueDate),
+              ])}
+            >
+              {row.getVisibleCells().map((cell, index) => (
+                <td
+                  key={cell.id}
+                  className={clsx(
+                    "whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium sm:pl-6",
+                    index === 0 ? "text-left" : "text-right",
+                  )}
+                >
+                  {flexRender(cell.column.columnDef.cell, cell.getContext())}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+const colorSwitch = (date: Date | null) => {
+  if (!date) return "";
+  const days = daysUntil(date);
+
+  if (days < 2) {
+    return "bg-red-100";
+  } else if (days < 7) {
+    return "bg-amber-100";
+  } else {
+    return "";
+  }
+};

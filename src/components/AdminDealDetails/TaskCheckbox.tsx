@@ -162,6 +162,9 @@ export default function TaskCheckbox({
           </Dialog>
           <button
             onClick={() => {
+              if (!confirm("Are you sure you want to delete this task?")) {
+                return;
+              }
               deleteM.mutate({
                 taskId: task.id,
               });
@@ -178,7 +181,7 @@ export default function TaskCheckbox({
   );
 }
 
-const daysUntil = (date: Date) => {
+export const daysUntil = (date: Date) => {
   return Math.round(dt.subtract(new Date(date), new Date()).toDays());
 };
 

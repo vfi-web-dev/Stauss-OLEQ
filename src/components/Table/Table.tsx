@@ -8,7 +8,7 @@ import {
 import type { ColumnDef } from "@tanstack/react-table";
 import clsx from "clsx";
 
-export default function Table<Data>({
+export default function Table<Data,>({
   data,
   columns,
 }: {
@@ -35,15 +35,13 @@ export default function Table<Data>({
                   key={header.id}
                   className={clsx(
                     "px-3 py-3.5  text-sm font-semibold",
-                    index === 0 ? "text-left" : "text-right"
+                    index === 0 ? "text-left" : "text-right",
                   )}
                 >
-                  {header.isPlaceholder
-                    ? null
-                    : flexRender(
-                        header.column.columnDef.header,
-                        header.getContext()
-                      )}
+                  {header.isPlaceholder ? null : flexRender(
+                    header.column.columnDef.header,
+                    header.getContext(),
+                  )}
                 </th>
               ))}
             </tr>
@@ -51,13 +49,16 @@ export default function Table<Data>({
         </thead>
         <tbody className="divide-y divide-slate-300 bg-slate-50">
           {table.getRowModel().rows.map((row) => (
-            <tr key={row.id}>
+            <tr
+              key={row.id}
+              className={clsx([])}
+            >
               {row.getVisibleCells().map((cell, index) => (
                 <td
                   key={cell.id}
                   className={clsx(
                     "whitespace-nowrap py-4 pl-4 pr-3 text-sm font-medium sm:pl-6",
-                    index === 0 ? "text-left" : "text-right"
+                    index === 0 ? "text-left" : "text-right",
                   )}
                 >
                   {flexRender(cell.column.columnDef.cell, cell.getContext())}

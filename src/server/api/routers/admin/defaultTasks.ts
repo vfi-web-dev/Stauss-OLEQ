@@ -5,7 +5,7 @@ import { createId } from "@/utils/nanoId";
 import { eq } from "drizzle-orm";
 import { taskDefaults } from "@/db/schema";
 
-export const adminTasksRouter = createTRPCRouter({
+export const adminDefaultTasksRouter = createTRPCRouter({
   createDefault: adminProcedure
     .input(
       z.object({

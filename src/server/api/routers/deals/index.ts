@@ -1,7 +1,8 @@
 import { z } from "zod";
 import { createTRPCRouter, publicProcedure } from "@/server/api/trpc";
-import { deals } from "@/db/schema";
+import { deals, DealTask, taskDefaults, tasks } from "@/db/schema";
 import { createId } from "@/utils/nanoId";
+import dt from "date-and-time";
 
 export const dealsRouter = createTRPCRouter({
   create: publicProcedure
@@ -21,12 +22,12 @@ export const dealsRouter = createTRPCRouter({
         amountRaised: z.number().optional(),
         ownerInvested: z.number().optional(),
         currentCash: z.number().optional(),
-        // callTime: z.string(),
-      })
+      }),
     )
     .mutation(async ({ ctx, input }) => {
+      const id = createId();
       await ctx.db.insert(deals).values({
-        id: createId(),
+        id,
         companyName: input.companyName,
         financeType: input.financeType,
         askAmount: input.askAmount,
@@ -41,8 +42,20 @@ export const dealsRouter = createTRPCRouter({
         amountRaised: input.amountRaised,
         ownerInvested: input.ownerInvested,
         currentCash: input.currentCash,
-        // callTime: new Date(input.callTime),
       });
+
+      const dbDefaultTasks = await ctx.db.select().from(taskDefaults);
+
+      const readyForInsert = dbDefaultTasks.map<DealTask>((t) => ({
+        id: createId(),
+        text: t.text,
+        dealId: id,
+        dueDate: dt.addDays(new Date(), 7),
+        complete: false,
+        createdAt: new Date(),
+      }));
+
+      await ctx.db.insert(tasks).values(readyForInsert);
 
       return true;
     }),
