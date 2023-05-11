@@ -18,30 +18,15 @@ export const adminDealsRouter = createTRPCRouter({
   update: adminProcedure
     .input(
       z.object({
-        id: z.string(),
-        financeType: z.string().optional(),
-        companyName: z.string().optional(),
-        firstName: z.string().optional(),
-        lastName: z.string().optional(),
-        email: z.string().email().optional(),
-        prevYearRevenue: z.number().optional(),
-        askAmount: z.number().optional(),
-        useOfFunds: z.string().optional(),
-        termLength: z.number().optional(),
-        timelineMonths: z.number().optional(),
-        amountRaised: z.number().optional(),
-        ownerInvested: z.number().optional(),
-        currentCash: z.number().optional(),
-        callTime: z.date().optional(),
-        dueDate: z.date().optional(),
+        dealId: z.string(),
         closed: z.boolean().optional(),
       }),
     ).mutation(async ({ ctx, input }) => {
-      const { id, ...rest } = input;
+      const { dealId, ...rest } = input;
       try {
         await ctx.db.update(deals).set({
           ...rest,
-        }).where(eq(deals.id, id));
+        }).where(eq(deals.id, dealId));
       } catch (e) {
         throw new TRPCError({
           code: "BAD_REQUEST",

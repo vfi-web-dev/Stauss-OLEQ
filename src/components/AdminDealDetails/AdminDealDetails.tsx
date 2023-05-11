@@ -30,9 +30,17 @@ export default function AdminDealDetails() {
   );
 
   const updateM = api.admin.deals.update.useMutation({
+    onMutate: (data) => {
+      qc.admin.deals.get.setData({ dealId }, (old) => {
+        if (!old) return undefined;
+        return {
+          ...old,
+          closed: data.closed ?? false,
+        };
+      });
+    },
     onSettled: () => {
       qc.admin.deals.invalidate();
-      toast.success("Deal updated");
     },
     onError: (e) => {
       toast.error(e.message);
@@ -58,32 +66,33 @@ export default function AdminDealDetails() {
     financialStatements,
     useOfFunds,
     timelineMonths,
+    closed,
   } = deal;
-
-  const isLoading = updateM.isLoading;
 
   return (
     <div className={clsx(["container", "px-4", "md:px-12"])}>
       <div className={clsx(["flex", "justify-between"])}>
-        <h1 className={clsx(["text-2xl", "font-semibold", "flex-1"])}>
+        <h1 className={clsx(["text-2xl", "font-semibold"])}>
           {companyName}
         </h1>
         <div className={clsx(["flex", "items-center"])}>
-          {isLoading ? <Loader size={"sm"} padding={"xs"} /> : (
-            <Checkbox
-              id="markComplete"
-              className={clsx(["h-6 w-6", "rounded-md", "mr-3"])}
-              checked={deal.closed}
-              onCheckedChange={(checked) =>
-                updateM.mutate({
-                  id: dealId,
-                  closed: !!checked.valueOf(),
-                })}
-            />
-          )}
+          <Checkbox
+            id="markComplete"
+            className={clsx(["h-6 w-6", "rounded-md", "mr-3"])}
+            checked={closed}
+            onCheckedChange={(checked) =>
+              updateM.mutate({
+                dealId,
+                closed: !!checked.valueOf(),
+              })}
+          />
           <label
             htmlFor="markComplete"
-            className={clsx(["text-2xl", "font-semibold"])}
+            className={clsx([
+              "text-2xl",
+              "font-semibold",
+              closed && "text-green-400",
+            ])}
           >
             Mark Complete
           </label>
