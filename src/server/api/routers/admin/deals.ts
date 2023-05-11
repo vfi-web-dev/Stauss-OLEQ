@@ -65,7 +65,7 @@ export const adminDealsRouter = createTRPCRouter({
 
     type SingleDeal = typeof dealsDb[number];
 
-    let uniqueDeals: SingleDeal[] = [];
+    const uniqueDeals: SingleDeal[] = [];
 
     for (const d of dealsDb) {
       const included = uniqueDeals.find((incD) => d.id === incD.id);
@@ -165,8 +165,8 @@ export const adminDealsRouter = createTRPCRouter({
         .orderBy(tasks.dueDate);
 
       if (dbDealTasks.length > 0) {
-        let complete: DealTask[] = [];
-        let all: DealTask[] = [];
+        const complete: DealTask[] = [];
+        const all: DealTask[] = [];
 
         for (const t of dbDealTasks) {
           if (t.complete) {

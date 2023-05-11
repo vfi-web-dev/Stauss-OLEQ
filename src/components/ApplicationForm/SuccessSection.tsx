@@ -18,7 +18,7 @@ export default function SuccessSection() {
           Thank you for letting us help you grow your business
         </h2>
         <h3 className={clsx(["py-3", "text-lg italic"])}>
-          We'll reach out shortly, but if you're ready to schedule an
+          We will reach out shortly, but if you are ready to schedule an
           appointment with one of our specialists, please select a convenient
           time below.
         </h3>

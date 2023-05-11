@@ -12,8 +12,9 @@ export default function Hero() {
           <span className={clsx(["text-green-600"])}>Objectives Funded</span>
         </h1>
         <p className={clsx(["italic font-semibold"])}>
-          Get the funding you need for your projects with V Financial Sourcing's
-          vetted lender connections, hassle-free and with no upfront fees.
+          Get the funding you need for your projects with V Financial
+          Sourcing&apos;s vetted lender connections, hassle-free and with no
+          upfront fees.
         </p>
         <button
           className={clsx([

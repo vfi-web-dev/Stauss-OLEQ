@@ -51,8 +51,8 @@ export default function About() {
       </div>
       <p className={clsx(["pt-3"])}>
         By providing initial information, V Financial Sourcing will connect you
-        with a vetted lender that matches your organization's needs to ensure a
-        good fit and set up a meeting with you at your convenience.
+        with a vetted lender that matches your organization&apos;s needs to
+        ensure a good fit and set up a meeting with you at your convenience.
       </p>
       <p className={clsx(["pt-3"])}>
         With no upfront fees, our team is dedicated to working with our lender
