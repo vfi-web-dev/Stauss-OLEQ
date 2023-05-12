@@ -72,7 +72,16 @@ export const deals = mysqlTable("deals", {
   callTime: datetime("call_time"),
   lenderContact: varchar("lender_contact", { length: 20 }),
   closed: boolean("closed").default(false).notNull(),
-});
+  expectedCustomerIncome: int("expected_customer_income"),
+  expectedLenderIncome: int("expected_lender_income"),
+}, (table) => ({
+  searchIdx: index("search_idx").on(
+    table.companyName,
+    table.lastName,
+    table.firstName,
+    table.email,
+  ),
+}));
 
 export type Deal = InferModel<typeof deals>;
 
@@ -117,3 +126,13 @@ export const tasks = mysqlTable("tasks", {
 });
 
 export type DealTask = InferModel<typeof tasks>;
+
+export const incomeRecords = mysqlTable("incomeRecords", {
+  id: varchar("id", { length: 20 }).primaryKey().notNull(),
+  dealId: varchar("deal_id", { length: 20 }).notNull(),
+  date: datetime("date").notNull(),
+  amount: int("amount").notNull(),
+  fromCustomer: boolean("from_customer").notNull().default(false),
+});
+
+export type IncomeRecord = InferModel<typeof incomeRecords>;

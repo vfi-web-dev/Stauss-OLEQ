@@ -10,11 +10,64 @@ import {
   users,
 } from "@/db/schema";
 import { TRPCError } from "@trpc/server";
-import { eq } from "drizzle-orm";
+import { eq, like, or } from "drizzle-orm";
 import { createId } from "@/utils/nanoId";
 import dt from "date-and-time";
 
 export const adminDealsRouter = createTRPCRouter({
+  search: adminProcedure
+    .input(z.object({
+      query: z.string(),
+    })).query(async ({ ctx, input }) => {
+      const { _, ...deal } = deals;
+      const dealsDb = await ctx.db
+        .select({
+          ...deal,
+          lenderFirstName: users.firstName,
+          lenderLastName: users.lastName,
+          lenderCompany: lenders.name,
+          taskId: tasks.id,
+          dueDate: tasks.dueDate,
+        })
+        .from(deals)
+        .leftJoin(users, eq(users.id, deals.lenderContact))
+        .leftJoin(lenders, eq(users.lenderId, lenders.id))
+        .leftJoin(tasks, eq(tasks.dealId, deals.id))
+        .orderBy(tasks.dueDate)
+        .where(or(
+          like(deals.firstName, `%${input.query}%`),
+          like(deals.companyName, `%${input.query}%`),
+          like(deals.lastName, `%${input.query}%`),
+          like(deals.email, `%${input.query}%`),
+        ));
+
+      type SingleDeal = typeof dealsDb[number];
+
+      const uniqueDeals: SingleDeal[] = [];
+
+      for (const d of dealsDb) {
+        const included = uniqueDeals.find((incD) => d.id === incD.id);
+
+        if (included) {
+          continue;
+        }
+
+        uniqueDeals.push(d);
+      }
+
+      uniqueDeals.sort((a, b) => {
+        if (a.closed === b.closed) {
+          if (a.dueDate && b.dueDate) {
+            return a.dueDate.getTime() - b.dueDate.getTime();
+          } else {
+            return -1;
+          }
+        }
+        return a.closed ? 1 : -1;
+      });
+
+      return uniqueDeals;
+    }),
   update: adminProcedure
     .input(
       z.object({
@@ -51,31 +104,15 @@ export const adminDealsRouter = createTRPCRouter({
       return true;
     }),
   getAll: adminProcedure.query(async ({ ctx }) => {
+    const { _, ...deal } = deals;
     const dealsDb = await ctx.db
       .select({
-        id: deals.id,
-        createdAt: deals.createdAt,
-        financeType: deals.financeType,
-        companyName: deals.companyName,
-        firstName: deals.firstName,
-        lastName: deals.lastName,
-        email: deals.email,
-        prevYearRevenue: deals.prevYearRevenue,
-        askAmount: deals.askAmount,
-        useOfFunds: deals.useOfFunds,
-        termLength: deals.termLength,
-        timelineMonths: deals.timelineMonths,
-        amountRaised: deals.amountRaised,
-        ownerInvested: deals.ownerInvested,
-        currentCash: deals.currentCash,
-        callTime: deals.callTime,
+        ...deal,
         lenderFirstName: users.firstName,
         lenderLastName: users.lastName,
         lenderCompany: lenders.name,
-        lenderContact: deals.lenderContact,
         taskId: tasks.id,
         dueDate: tasks.dueDate,
-        closed: deals.closed,
       })
       .from(deals)
       .leftJoin(users, eq(users.id, deals.lenderContact))

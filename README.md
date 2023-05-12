@@ -5,7 +5,7 @@
 - [x] Notes form for deals
 - [x] Task defaults table
 - [x] Add Task to deal
-- [ ] Search Deals
+- [x] Search Deals
 - [ ] Expected payment
 - [ ] Actual payment
 - [ ] Revenue detail page / summary
