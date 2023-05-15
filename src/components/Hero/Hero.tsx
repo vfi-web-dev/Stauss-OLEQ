@@ -13,8 +13,8 @@ export default function Hero() {
         </h1>
         <p className={clsx(["italic font-semibold"])}>
           Get connected with the right funding partner for your capital needs
-          with V Financials Sourcing's vetted lender network, hassle-free and
-          with no upfront fees.
+          with V Financials Sourcing&apos;s vetted lender network, hassle-free
+          and with no upfront fees.
         </p>
         <button
           className={clsx([
