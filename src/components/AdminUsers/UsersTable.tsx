@@ -7,10 +7,10 @@ import { toast } from "react-toastify";
 import Loader from "@/components/ui/Loader";
 import { PencilIcon } from "lucide-react";
 import {
-  SelectTrigger,
   Select,
   SelectContent,
   SelectItem,
+  SelectTrigger,
   SelectValue,
 } from "@/components/ui/Select";
 import { RouterOutputs } from "@/utils/api";
@@ -105,28 +105,29 @@ export default function UsersTable({
     columnHelper.display({
       header: "Lender",
       cell: (info) => {
-        return lendersQ.data ? (
-          <Select
-            onValueChange={(value: string) =>
-              handleLenderChange(value, info.row.original.id)
-            }
-            value={info.row.original.lenderId || undefined}
-          >
-            <SelectTrigger>
-              <SelectValue placeholder="Assign a lender" />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value={""}>No Lender</SelectItem>
-              {lendersQ.data.map((lender) => {
-                return (
-                  <SelectItem key={lender.id} value={lender.id}>
-                    {lender.name}
-                  </SelectItem>
-                );
-              })}
-            </SelectContent>
-          </Select>
-        ) : null;
+        return lendersQ.data
+          ? (
+            <Select
+              onValueChange={(value: string) =>
+                handleLenderChange(value, info.row.original.id)}
+              value={info.row.original.lenderId || undefined}
+            >
+              <SelectTrigger>
+                <SelectValue placeholder="Assign a lender" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value={""}>No Lender</SelectItem>
+                {lendersQ.data.map((lender) => {
+                  return (
+                    <SelectItem key={lender.id} value={lender.id}>
+                      {lender.name}
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
+          )
+          : null;
       },
     }),
     columnHelper.accessor("isAdmin", {
@@ -143,13 +144,15 @@ export default function UsersTable({
           }}
         >
           {toggleAdminM.isLoading &&
-          toggleAdminM.variables?.id === info.row.original.id ? (
-            <Loader padding={"xs"} size={"xs"} />
-          ) : info.getValue() ? (
-            "Yes"
-          ) : (
-            "No"
-          )}
+              toggleAdminM.variables?.id === info.row.original.id
+            ? <Loader padding={"xs"} size={"xs"} />
+            : info.getValue()
+            ? (
+              "Yes"
+            )
+            : (
+              "No"
+            )}
         </button>
       ),
     }),

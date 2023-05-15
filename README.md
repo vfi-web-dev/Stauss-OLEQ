@@ -7,7 +7,7 @@
 - [x] Add Task to deal
 - [x] Search Deals
 - [ ] Expected payment
-- [ ] Actual payment
+- [x] Actual payment
 - [ ] Revenue detail page / summary
 
 1. Domain

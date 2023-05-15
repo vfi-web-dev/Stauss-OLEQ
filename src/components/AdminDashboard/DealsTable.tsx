@@ -26,36 +26,22 @@ import {
 import type { ColumnDef } from "@tanstack/react-table";
 import clsx from "clsx";
 import { daysUntil } from "@/components/AdminDealDetails/TaskCheckbox";
+import Loader from "@/components/ui/Loader";
 
-export default function DealsTable({ data }: { data: DealForTable[] }) {
+export default function DealsTable(
+  { data }: { data: DealForTable[] },
+) {
   const qc = api.useContext();
   const lendersQ = api.admin.lenders.allIndividuals.useQuery();
   const [sorting, setSorting] = React.useState<SortingState>([]);
 
-  const assignLenderM = api.admin.deals.assignLender.useMutation({
-    onMutate: async ({ userId, dealId }) => {
-      await qc.admin.deals.getAll.cancel();
-      const previousDeals = qc.admin.deals.getAll.getData();
-
-      qc.admin.deals.getAll.setData(undefined, (old) => {
-        return old?.map((deal) => {
-          if (deal.id === dealId) {
-            return {
-              ...deal,
-              lenderId: userId,
-            };
-          }
-          return deal;
-        });
-      });
-
-      return previousDeals;
-    },
+  const assignLenderM = api.admin.deals.update.useMutation({
     onError: (err) => {
       toast.error(err.message);
+      qc.admin.deals.search.invalidate();
     },
-    onSettled: async () => {
-      await qc.admin.deals.getAll.invalidate();
+    onSuccess: async () => {
+      qc.admin.deals.search.invalidate();
     },
   });
 
@@ -72,13 +58,16 @@ export default function DealsTable({ data }: { data: DealForTable[] }) {
     columnHelper.display({
       header: "Lender",
       cell: (info) => {
-        return lendersQ.data
+        return assignLenderM.isLoading &&
+            assignLenderM.variables?.dealId === info.row.original.id
+          ? <Loader padding="xs" size="sm" />
+          : lendersQ.data
           ? (
             <Select
               onValueChange={(value: string) => {
                 assignLenderM.mutate({
                   dealId: info.row.original.id,
-                  userId: value,
+                  lenderContact: value,
                 });
               }}
               value={info.row.original.lenderContact || undefined}
@@ -132,6 +121,18 @@ export default function DealsTable({ data }: { data: DealForTable[] }) {
       header: "Email",
       cell: (info) => info.getValue(),
     }),
+    columnHelper.accessor("income", {
+      header: "Income Received",
+      cell: (info) => `$${info.getValue().toLocaleString()}`,
+    }),
+    columnHelper.accessor("expectedCustomerIncome", {
+      header: "Customer Expected",
+      cell: (info) => `$${info.getValue()?.toLocaleString() ?? 0}`,
+    }),
+    columnHelper.accessor("expectedLenderIncome", {
+      header: "Lender Expected",
+      cell: (info) => `$${info.getValue()?.toLocaleString() ?? 0}`,
+    }),
     columnHelper.accessor("prevYearRevenue", {
       header: "Previous Year Revenue",
       cell: (info) => formatDollars(info.getValue()),
@@ -160,16 +161,16 @@ export default function DealsTable({ data }: { data: DealForTable[] }) {
       header: "Current Cash",
       cell: (info) => formatDollars(info.getValue()),
     }),
-    columnHelper.accessor("callTime", {
-      header: "Appointment Time",
-      cell: (info) =>
-        info.getValue()
-          ? dt.format(
-            info.getValue() ?? new Date("2000-12-01"),
-            "MM/DD/YYYY HH:mm",
-          )
-          : null,
-    }),
+    // columnHelper.accessor("callTime", {
+    //   header: "Appointment Time",
+    //   cell: (info) =>
+    //     info.getValue()
+    //       ? dt.format(
+    //         info.getValue() ?? new Date("2000-12-01"),
+    //         "MM/DD/YYYY HH:mm",
+    //       )
+    //       : null,
+    // }),
   ];
 
   return (

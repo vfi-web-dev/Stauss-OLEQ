@@ -130,7 +130,9 @@ export type DealTask = InferModel<typeof tasks>;
 export const incomeRecords = mysqlTable("incomeRecords", {
   id: varchar("id", { length: 20 }).primaryKey().notNull(),
   dealId: varchar("deal_id", { length: 20 }).notNull(),
-  date: datetime("date").notNull(),
+  createdAt: datetime("created_at")
+    .default(sql`(CURRENT_TIMESTAMP())`)
+    .notNull(),
   amount: int("amount").notNull(),
   fromCustomer: boolean("from_customer").notNull().default(false),
 });

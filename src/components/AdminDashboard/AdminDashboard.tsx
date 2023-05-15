@@ -10,14 +10,12 @@ import clsx from "clsx";
 import { SearchIcon } from "lucide-react";
 import Loader from "@/components/ui/Loader";
 
-export type DealForTable = RouterOutputs["admin"]["deals"]["getAll"][number];
+export type DealForTable = RouterOutputs["admin"]["deals"]["search"][number];
 
 export default function AdminDashboard() {
   const [query, setQuery] = React.useState("");
   const dealsQ = api.admin.deals.search.useQuery({
-    query: query,
-  }, {
-    enabled: true,
+    query,
   });
 
   return (

@@ -16,6 +16,9 @@ import {
 import { Button } from "@/components/ui/Button";
 import { toast } from "react-toastify";
 import { Checkbox } from "@/components/ui/Checkbox";
+import { PencilIcon } from "lucide-react";
+import ExpectedIncomeForm from "@/components/AdminDealDetails/ExpectedIncomeForm";
+import RecordIncomeForm from "@/components/AdminDealDetails/RecordIncomeForm";
 
 export default function AdminDealDetails() {
   const dealId = useQuery("dealId");
@@ -34,11 +37,20 @@ export default function AdminDealDetails() {
 
       const oldData = qc.admin.deals.get.getData({ dealId });
 
+      const { dealId: dataId, ...rest } = data;
+
+      const filteredObj = Object.fromEntries(
+        Object.entries(rest).filter(([
+          _,
+          value,
+        ]) => value !== undefined),
+      );
+
       qc.admin.deals.get.setData({ dealId }, (old) => {
         if (!old) return undefined;
         return {
           ...old,
-          closed: data.closed ?? false,
+          ...filteredObj,
         };
       });
 
@@ -73,6 +85,10 @@ export default function AdminDealDetails() {
     useOfFunds,
     timelineMonths,
     closed,
+    expectedLenderIncome,
+    expectedCustomerIncome,
+    customerIncome,
+    lenderIncome,
   } = deal;
 
   return (
@@ -173,6 +189,74 @@ export default function AdminDealDetails() {
               />
             </>
           )}
+        </div>
+      </div>
+      <div className={clsx(["py-2"])}>
+        <Dialog>
+          <DialogTrigger asChild>
+            <button
+              className={clsx([
+                "text-2xl",
+                "flex",
+                "items-center",
+                "justify-start",
+              ])}
+            >
+              <span>
+                Expected Fees{" "}
+              </span>
+              <PencilIcon className={clsx(["h-5", "w-5", "ml-3"])} />
+            </button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>Add Expected Income</DialogHeader>
+            <ExpectedIncomeForm deal={deal} />
+          </DialogContent>
+        </Dialog>
+        <div className={clsx(["grid", "grid-cols-4"])}>
+          <FinancialLabel
+            label="Expected Lender Income"
+            value={expectedLenderIncome}
+            className={clsx(["col-span-4"])}
+          />
+          <FinancialLabel
+            label="Expected Customer Income"
+            value={expectedCustomerIncome}
+            className={clsx(["col-span-4"])}
+          />
+        </div>
+        <Dialog>
+          <DialogTrigger asChild>
+            <button
+              className={clsx([
+                "text-2xl",
+                "flex",
+                "items-center",
+                "justify-start",
+              ])}
+            >
+              <span>
+                Recorded Fees{" "}
+              </span>
+              <PencilIcon className={clsx(["h-5", "w-5", "ml-3"])} />
+            </button>
+          </DialogTrigger>
+          <DialogContent>
+            <DialogHeader>Add Collected Fee</DialogHeader>
+            <RecordIncomeForm deal={deal} />
+          </DialogContent>
+        </Dialog>
+        <div className={clsx(["grid", "grid-cols-4"])}>
+          <FinancialLabel
+            label="Lender Income"
+            value={lenderIncome}
+            className={clsx(["col-span-4"])}
+          />
+          <FinancialLabel
+            label="Customer Income"
+            value={customerIncome}
+            className={clsx(["col-span-4"])}
+          />
         </div>
       </div>
       <div className={clsx(["py-4"])}>

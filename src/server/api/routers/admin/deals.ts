@@ -3,6 +3,7 @@ import { adminProcedure, createTRPCRouter } from "@/server/api/trpc";
 import {
   deals,
   DealTask,
+  incomeRecords,
   lenders,
   notes,
   taskDefaults,
@@ -28,11 +29,14 @@ export const adminDealsRouter = createTRPCRouter({
           lenderCompany: lenders.name,
           taskId: tasks.id,
           dueDate: tasks.dueDate,
+          income: incomeRecords.amount,
+          incomeId: incomeRecords.id,
         })
         .from(deals)
         .leftJoin(users, eq(users.id, deals.lenderContact))
         .leftJoin(lenders, eq(users.lenderId, lenders.id))
         .leftJoin(tasks, eq(tasks.dealId, deals.id))
+        .leftJoin(incomeRecords, eq(incomeRecords.dealId, deals.id))
         .orderBy(tasks.dueDate)
         .where(or(
           like(deals.firstName, `%${input.query}%`),
@@ -55,7 +59,36 @@ export const adminDealsRouter = createTRPCRouter({
         uniqueDeals.push(d);
       }
 
-      uniqueDeals.sort((a, b) => {
+      const uniqueIncomeRecords: SingleDeal[] = [];
+
+      for (const d of dealsDb) {
+        const included = uniqueIncomeRecords.find((incD) =>
+          d.incomeId === incD.incomeId
+        );
+
+        if (included || !d.incomeId) {
+          continue;
+        } else {
+          uniqueIncomeRecords.push(d);
+        }
+      }
+
+      const withIncome = uniqueDeals.map((d) => {
+        const totalIncome = uniqueIncomeRecords.reduce((acc, inc) => {
+          if (inc.id === d.id && inc?.income) {
+            return acc + inc.income;
+          } else {
+            return acc;
+          }
+        }, 0);
+
+        return {
+          ...d,
+          income: totalIncome,
+        };
+      });
+
+      withIncome.sort((a, b) => {
         if (a.closed === b.closed) {
           if (a.dueDate && b.dueDate) {
             return a.dueDate.getTime() - b.dueDate.getTime();
@@ -66,87 +99,58 @@ export const adminDealsRouter = createTRPCRouter({
         return a.closed ? 1 : -1;
       });
 
-      return uniqueDeals;
+      return withIncome;
     }),
   update: adminProcedure
     .input(
       z.object({
         dealId: z.string(),
+        financeType: z.string().max(255).optional(),
+        companyName: z.string().max(255).optional(),
+        firstName: z.string().max(50).optional(),
+        lastName: z.string().max(50).optional(),
+        email: z.string().email().max(255).optional(),
+        prevYearRevenue: z.number().int().optional(),
+        askAmount: z.number().int().optional(),
+        useOfFunds: z.string().max(1000).optional(),
+        termLength: z.number().int().optional(),
+        timelineMonths: z.number().int().optional(),
+        financialStatements: z.string().max(255).optional(),
+        amountRaised: z.number().int().optional(),
+        ownerInvested: z.number().int().optional(),
+        currentCash: z.number().int().optional(),
+        callTime: z.date().optional(),
+        lenderContact: z.string().max(20).optional(),
         closed: z.boolean().optional(),
+        expectedCustomerIncome: z.number().int().optional(),
+        expectedLenderIncome: z.number().int().optional(),
       }),
-    ).mutation(async ({ ctx, input }) => {
+    )
+    .mutation(async ({ ctx, input }) => {
       const { dealId, ...rest } = input;
+      const filteredObj = Object.fromEntries(
+        Object.entries(rest).filter(([
+          _,
+          value,
+        ]) => value !== undefined),
+      );
+
+      console.log(filteredObj);
+
       try {
-        await ctx.db.update(deals).set({
-          ...rest,
-        }).where(eq(deals.id, dealId));
+        await ctx.db
+          .update(deals)
+          .set(filteredObj)
+          .where(eq(deals.id, input.dealId));
       } catch (e) {
         throw new TRPCError({
           code: "BAD_REQUEST",
           message: "Could not update deal",
         });
       }
-      return true;
-    }),
-  assignLender: adminProcedure
-    .input(
-      z.object({
-        dealId: z.string(),
-        userId: z.string(),
-      }),
-    )
-    .mutation(async ({ ctx, input }) => {
-      await ctx.db
-        .update(deals)
-        .set({ lenderContact: input.userId })
-        .where(eq(deals.id, input.dealId));
 
       return true;
     }),
-  getAll: adminProcedure.query(async ({ ctx }) => {
-    const { _, ...deal } = deals;
-    const dealsDb = await ctx.db
-      .select({
-        ...deal,
-        lenderFirstName: users.firstName,
-        lenderLastName: users.lastName,
-        lenderCompany: lenders.name,
-        taskId: tasks.id,
-        dueDate: tasks.dueDate,
-      })
-      .from(deals)
-      .leftJoin(users, eq(users.id, deals.lenderContact))
-      .leftJoin(lenders, eq(users.lenderId, lenders.id))
-      .leftJoin(tasks, eq(tasks.dealId, deals.id))
-      .orderBy(tasks.dueDate);
-
-    type SingleDeal = typeof dealsDb[number];
-
-    const uniqueDeals: SingleDeal[] = [];
-
-    for (const d of dealsDb) {
-      const included = uniqueDeals.find((incD) => d.id === incD.id);
-
-      if (included) {
-        continue;
-      }
-
-      uniqueDeals.push(d);
-    }
-
-    uniqueDeals.sort((a, b) => {
-      if (a.closed === b.closed) {
-        if (a.dueDate && b.dueDate) {
-          return a.dueDate.getTime() - b.dueDate.getTime();
-        } else {
-          return -1;
-        }
-      }
-      return a.closed ? 1 : -1;
-    });
-
-    return uniqueDeals;
-  }),
   get: adminProcedure
     .input(
       z.object({
@@ -160,6 +164,22 @@ export const adminDealsRouter = createTRPCRouter({
         .where(eq(deals.id, input.dealId))
         .limit(1);
 
+      const dbIncome = await ctx.db
+        .select()
+        .from(incomeRecords)
+        .where(eq(incomeRecords.dealId, input.dealId));
+
+      let customerIncome = 0;
+      let lenderIncome = 0;
+
+      for (const inc of dbIncome) {
+        if (inc.fromCustomer) {
+          customerIncome += inc.amount;
+        } else {
+          lenderIncome += inc.amount;
+        }
+      }
+
       if (!dealDb[0]) {
         throw new TRPCError({
           code: "NOT_FOUND",
@@ -167,7 +187,11 @@ export const adminDealsRouter = createTRPCRouter({
         });
       }
 
-      return dealDb[0];
+      return {
+        ...dealDb[0],
+        customerIncome,
+        lenderIncome,
+      };
     }),
 
   insertDealTask: adminProcedure
