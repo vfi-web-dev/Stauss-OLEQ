@@ -51,10 +51,13 @@ export default function FAQs() {
           <Item title="What is the fee for this service?">
             <p className={clsx(["pb-3"])}>
               We require no up-front fees and will never charge you if we cannot
-              find a loan for you.
+              find a funding source to provide approved funding for your
+              business.
             </p>
             <p className={clsx(["pb-3"])}>
-              Upon loan approval, you will be charged a 1.5% service fee.
+              Upon approval, there is a 1/2% service fee of the approved amount.
+              Followed by a 1% service fee once your transaction is fully
+              funded.
             </p>
           </Item>
           <Item title="What size of loans can you accommodate?">
