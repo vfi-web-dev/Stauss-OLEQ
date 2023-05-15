@@ -5,7 +5,7 @@ import { createColumnHelper } from "@tanstack/react-table";
 import { api } from "@/utils/api";
 import { toast } from "react-toastify";
 import Loader from "@/components/ui/Loader";
-import { PencilIcon } from "lucide-react";
+import { PencilIcon, TrashIcon } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -14,6 +14,7 @@ import {
   SelectValue,
 } from "@/components/ui/Select";
 import { RouterOutputs } from "@/utils/api";
+import clsx from "clsx";
 
 export type GetAllUser = RouterOutputs["admin"]["users"]["getAll"][number];
 
@@ -33,6 +34,16 @@ export default function UsersTable({
     onSuccess: async () => {
       await qc.admin.users.invalidate();
       toast.success("User updated");
+    },
+    onError: (err) => {
+      toast.error(err.message);
+    },
+  });
+
+  const deleteUserM = api.admin.users.delete.useMutation({
+    onSuccess: () => {
+      toast.success("User deleted");
+      qc.admin.users.invalidate();
     },
     onError: (err) => {
       toast.error(err.message);
@@ -153,6 +164,26 @@ export default function UsersTable({
             : (
               "No"
             )}
+        </button>
+      ),
+    }),
+
+    columnHelper.display({
+      header: "Delete",
+      cell: (info) => (
+        <button
+          onClick={() => {
+            if (!confirm("Are you sure you want to delete this user?")) return;
+            deleteUserM.mutate({
+              userId: info.row.original.id,
+            });
+          }}
+          disabled={deleteUserM.isLoading}
+        >
+          {deleteUserM.isLoading &&
+              deleteUserM.variables?.userId === info.row.original.id
+            ? <Loader size={"xs"} padding={"xs"} />
+            : <TrashIcon className={clsx(["h-4", "w-4", "text-red-400"])} />}
         </button>
       ),
     }),

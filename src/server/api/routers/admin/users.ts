@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
+import { adminProcedure, createTRPCRouter } from "@/server/api/trpc";
 import { lenders, users } from "@/db/schema";
 import { TRPCError } from "@trpc/server";
 import { createId } from "@/utils/nanoId";
@@ -13,7 +13,7 @@ export const adminUserRouter = createTRPCRouter({
         email: z.string().email().max(100),
         firstName: z.string().min(1).max(50),
         lastName: z.string().min(1).max(50),
-      })
+      }),
     )
     .mutation(async ({ ctx, input }) => {
       await ctx.db
@@ -33,7 +33,7 @@ export const adminUserRouter = createTRPCRouter({
         email: z.string().email().max(100),
         firstName: z.string().min(1).max(50),
         lastName: z.string().min(1).max(50),
-      })
+      }),
     )
     .mutation(async ({ ctx, input }) => {
       await ctx.db
@@ -75,7 +75,7 @@ export const adminUserRouter = createTRPCRouter({
       z.object({
         userId: z.string(),
         lenderId: z.string().or(z.null()),
-      })
+      }),
     )
     .mutation(async ({ ctx, input }) => {
       await ctx.db
@@ -92,7 +92,7 @@ export const adminUserRouter = createTRPCRouter({
       z.object({
         id: z.string(),
         isAdmin: z.boolean(),
-      })
+      }),
     )
     .mutation(async ({ ctx, input }) => {
       if (input.id === ctx.user.id && input.isAdmin === false) {
@@ -108,5 +108,21 @@ export const adminUserRouter = createTRPCRouter({
           isAdmin: input.isAdmin,
         })
         .where(eq(users.id, input.id));
+    }),
+  delete: adminProcedure
+    .input(
+      z.object({
+        userId: z.string(),
+      }),
+    ).mutation(async ({ ctx, input }) => {
+      try {
+        await ctx.db.delete(users).where(eq(users.id, input.userId));
+        return true;
+      } catch (e) {
+        throw new TRPCError({
+          message: "User not found",
+          code: "BAD_REQUEST",
+        });
+      }
     }),
 });

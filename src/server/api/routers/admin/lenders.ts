@@ -1,8 +1,9 @@
 import { z } from "zod";
-import { createTRPCRouter, adminProcedure } from "@/server/api/trpc";
+import { adminProcedure, createTRPCRouter } from "@/server/api/trpc";
 import { deals, lenders, users } from "@/db/schema";
 import { eq } from "drizzle-orm";
 import { createId } from "@/utils/nanoId";
+import { TRPCError } from "@trpc/server";
 
 export const adminLendersRouter = createTRPCRouter({
   allIndividuals: adminProcedure.query(async ({ ctx }) => {
@@ -34,7 +35,7 @@ export const adminLendersRouter = createTRPCRouter({
     .input(
       z.object({
         lenderId: z.string(),
-      })
+      }),
     )
     .query(async ({ ctx, input }) => {
       const lenderDb = await ctx.db
@@ -51,7 +52,7 @@ export const adminLendersRouter = createTRPCRouter({
       z.object({
         lenderId: z.string(),
         name: z.string(),
-      })
+      }),
     )
     .mutation(async ({ ctx, input }) => {
       await ctx.db
@@ -67,7 +68,7 @@ export const adminLendersRouter = createTRPCRouter({
     .input(
       z.object({
         name: z.string(),
-      })
+      }),
     )
     .mutation(async ({ ctx, input }) => {
       const lenderDb = await ctx.db
@@ -87,5 +88,20 @@ export const adminLendersRouter = createTRPCRouter({
       });
 
       return true;
+    }),
+  delete: adminProcedure
+    .input(
+      z.object({
+        lenderId: z.string(),
+      }),
+    ).mutation(async ({ ctx, input }) => {
+      try {
+        await ctx.db.delete(lenders).where(eq(lenders.id, input.lenderId));
+      } catch (e) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Could not delete lender",
+        });
+      }
     }),
 });
