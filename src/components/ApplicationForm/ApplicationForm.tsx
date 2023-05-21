@@ -114,9 +114,17 @@ const ApplicationForm = ({ setSubmitted }: {
   return (
     <form onSubmit={form.handleSubmit(onSubmit)} className={clsx([""])}>
       <h2
-        className={clsx(["text-2xl", "font-semibold", "pb-2", "text-center"])}
+        className={clsx([
+          "text-4xl",
+          "font-semibold",
+          "pb-2",
+          "text-center",
+          "font-serif",
+        ])}
       >
-        What kind of financing are you looking for?
+        What kind of <span className={clsx(["text-blue-700"])}>financing</span>
+        {" "}
+        are you looking for?
       </h2>
       <TypeRadios form={form} />
       {typeSelected && (

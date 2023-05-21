@@ -5,7 +5,7 @@ import Footer from "@/components/Footer/Footer";
 import Hero from "@/components/Hero/Hero";
 import HowItWorks from "@/components/HowItWorks/HowItWorks";
 import InfoSection from "@/components/InfoSection";
-// import Testimonials from "@/components/Testimonials/Testimonials";
+import LenderStream from "@/components/LenderStream";
 import TopBar from "@/components/TopBar";
 import clsx from "clsx";
 import Head from "next/head";
@@ -26,10 +26,11 @@ export default function Home() {
         <TopBar />
         <main>
           <Hero />
+          <LenderStream />
           <ApplicationWrapper />
           <About />
-          <HowItWorks />
           <FAQs />
+          <HowItWorks />
           <InfoSection />
           <Footer />
         </main>

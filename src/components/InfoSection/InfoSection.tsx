@@ -17,8 +17,12 @@ export default function InfoSection() {
             "sm:text-left",
           ])}
         >
-          <h3 className={clsx(["text-4xl", "font-semibold", "pb-6"])}>
-            Grow Your Business With Us
+          <h3
+            className={clsx(["text-4xl", "font-semibold font-serif", "pb-6"])}
+          >
+            Grow <span className={clsx(["text-blue-700"])}>Your Business</span>
+            {" "}
+            With Us
           </h3>
           <p>
             The V Financial Sourcing team is dedicated to growing your business

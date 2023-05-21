@@ -2,6 +2,8 @@ import { Disclosure } from "@headlessui/react";
 import { MenuIcon, XCircleIcon } from "lucide-react";
 import clsx from "clsx";
 import Link from "next/link";
+import * as R from "react";
+import { cn } from "@/lib/utils";
 
 const navigation = [
   { name: "Home", href: "/" },
@@ -12,9 +14,32 @@ const navigation = [
 ];
 
 export default function TopBar() {
+  const [scrollY, setScrollY] = R.useState(0);
+
+  R.useEffect(() => {
+    window.addEventListener("scroll", () => setScrollY(window.scrollY));
+
+    return () => {
+      window.removeEventListener("scroll", () => setScrollY(window.scrollY));
+    };
+  }, []);
+
   return (
-    <div className="min-h-full">
-      <Disclosure as="nav" className="border-b border-gray-200 bg-white">
+    <div className="min-h-full mb-16">
+      <Disclosure
+        as="nav"
+        className={cn(clsx([
+          "bg-gradient-to-b",
+          "from-blue-800",
+          "bg-gradient-to-r",
+          "to-blue-700",
+          "fixed",
+          "w-full",
+          "top-0",
+          "z-50",
+          scrollY > 10 && "from-white to-white",
+        ]))}
+      >
         {({ open }) => (
           <>
             <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
@@ -25,7 +50,7 @@ export default function TopBar() {
                       href={"/#apply"}
                       className={clsx([
                         "rounded-full",
-                        "bg-sky-600",
+                        "bg-blue-600",
                         "px-3",
                         "py-1",
                         "text-xs",
@@ -55,7 +80,15 @@ export default function TopBar() {
                     ])}
                   >
                     <div className={clsx(["flex", "items-center", "flex-1"])}>
-                      <h1 className={clsx(["font-semibold", "text-2xl"])}>
+                      <h1
+                        className={clsx([
+                          "font-semibold",
+                          "text-2xl",
+                          "font-serif",
+                          "text-white",
+                          scrollY > 10 && "text-blue-600",
+                        ])}
+                      >
                         V Financial Sourcing
                       </h1>
                     </div>
@@ -65,7 +98,7 @@ export default function TopBar() {
                         href={item.href}
                         className={clsx(
                           "border-transparent",
-                          "text-gray-500",
+                          scrollY > 10 ? "text-gray-700" : "text-white",
                           "hover:border-gray-300",
                           "hover:text-gray-700",
                           "inline-flex",
@@ -83,7 +116,14 @@ export default function TopBar() {
                   </div>
                 </div>
                 <div className={clsx(["flex", "items-center", "sm:hidden"])}>
-                  <h1 className={clsx(["font-semibold", "text-2xl"])}>
+                  <h1
+                    className={clsx([
+                      "font-semibold font-serif",
+                      "text-2xl",
+                      "pr-4",
+                      "text-blue-600",
+                    ])}
+                  >
                     V Financial Sourcing
                   </h1>
                 </div>
@@ -92,11 +132,13 @@ export default function TopBar() {
                     href={"/#apply"}
                     className={clsx([
                       "rounded-full",
-                      "bg-sky-600",
+                      "font-bold",
+                      scrollY > 10
+                        ? "bg-blue-600 text-white"
+                        : "bg-white text-blue-700",
                       "px-3",
                       "py-1",
                       "text-xs",
-                      "text-white",
                       "hover:text-white",
                       "focus:outline-none",
                       "focus:ring-2",
@@ -151,10 +193,10 @@ export default function TopBar() {
                     <Link
                       className={clsx(
                         "border-transparent",
-                        "text-sky-900",
-                        "hover:border-sky-300",
-                        "hover:bg-sky-50",
-                        "hover:text-sky-600",
+                        "text-blue-900",
+                        "hover:border-blue-300",
+                        "hover:bg-blue-50",
+                        "hover:text-blue-600",
                         "block",
                         "border-l-4",
                         "py-2",

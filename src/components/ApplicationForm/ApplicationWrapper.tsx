@@ -10,7 +10,6 @@ export default function ApplicationWrapper() {
     <div
       id="apply"
       className={clsx([
-        "-my-16",
         "max-w-3xl",
         "px-6",
         "sm:px-16",

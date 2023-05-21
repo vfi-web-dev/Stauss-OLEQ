@@ -2,7 +2,7 @@ import clsx from "clsx";
 
 export default function Footer() {
   return (
-    <footer className={clsx(["bg-teal-600"])}>
+    <footer className={clsx(["bg-blue-800"])}>
       <div className={clsx(["max-w-3xl", "mx-auto"])}>
         <div
           className={clsx([
