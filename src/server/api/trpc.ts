@@ -1,6 +1,5 @@
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next";
-import type { User } from "@clerk/nextjs/dist/api";
-import { getAuth, clerkClient } from "@clerk/nextjs/server";
+import { clerkClient, getAuth, User } from "@clerk/nextjs/server";
 import { initTRPC, TRPCError } from "@trpc/server";
 import superjson from "superjson";
 import db from "@/db";
@@ -77,10 +76,11 @@ const isAuthed = (requiredPermission?: "ADMIN") =>
 
     const user = dbUsers[0];
 
-    if (!user)
+    if (!user) {
       throw new TRPCError({
         code: "UNAUTHORIZED",
       });
+    }
 
     if (requiredPermission === "ADMIN" && !user.isAdmin) {
       throw new TRPCError({
@@ -102,7 +102,7 @@ const isAuthed = (requiredPermission?: "ADMIN") =>
 
 const getEmail = (user: User) => {
   return user.emailAddresses.find(
-    (email) => email.id === user.primaryEmailAddressId
+    (email) => email.id === user.primaryEmailAddressId,
   )?.emailAddress;
 };
 
