@@ -1,8 +1,21 @@
 import React from "react";
 import clsx from "clsx";
-import ImageSvg from "@/components/Hero/ImageSvg";
+import Image from "next/image";
+import { Transition } from "@headlessui/react";
 
 export default function Hero() {
+  const [show, setShow] = React.useState(false);
+
+  React.useEffect(() => {
+    const interval = setInterval(() => {
+      setShow((prev) => !prev);
+    }, 3000);
+
+    return () => {
+      clearInterval(interval);
+    };
+  }, []);
+
   return (
     <div
       className={clsx([
@@ -43,8 +56,37 @@ export default function Hero() {
         >
           Get Started Today
         </button>
-        <div className={clsx(["flex", "justify-center", "py-12"])}>
-          <ImageSvg />
+        <div className={clsx(["flex", "justify-center", "py-6"])}>
+          <div
+            className={clsx([
+              "relative",
+              "h-96",
+              "w-96",
+            ])}
+          >
+            <Transition
+              show={show}
+              enter="transition-opacity duration-1000"
+              enterFrom="opacity-0"
+              enterTo="opacity-100"
+              leave="transition-opacity duration-1000"
+              leaveFrom="opacity-100"
+              leaveTo="opacity-0"
+            >
+              <Image
+                className={clsx(["absolute inset-0 w-full h-full"])}
+                src="/dark.png"
+                alt="test"
+                fill={true}
+              />
+            </Transition>
+            <Image
+              className={clsx(["absolute inset-0 w-full h-full"])}
+              src={"/light.svg"}
+              alt="test"
+              fill={true}
+            />
+          </div>
         </div>
       </div>
     </div>

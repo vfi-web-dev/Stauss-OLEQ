@@ -14,20 +14,20 @@ const TypeRadios = ({ form }: { form: UseFormReturn<FormSchema, any> }) => {
       <RadioOption
         form={form}
         value={"middleMarket"}
-        label={"Middle Market"}
+        label={"Lower-Middle Market"}
         description="$10M+ in Revenue"
       />
       <RadioOption
         form={form}
         value={"upperMiddleMarket"}
-        label={"Upper Middle Market"}
+        label={"Middle Market"}
         description="$50M+ in Revenue"
       />
       <RadioOption
         form={form}
         value={"largeTicket"}
-        label={"Large Ticket"}
-        description="$100M+ in Revenue"
+        label={"Upper-Middle Market"}
+        description="$500M+ in Revenue"
       />
     </div>
   );
@@ -85,7 +85,7 @@ const RadioOption = ({
                 currentValue === value
                   ? "border-indigo-600"
                   : "border-transparent",
-                "pointer-events-none absolute -inset-px rounded-lg"
+                "pointer-events-none absolute -inset-px rounded-lg",
               )}
               aria-hidden="true"
             />

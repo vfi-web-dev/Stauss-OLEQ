@@ -1,10 +1,3 @@
-import NoteForm from "@/components/AdminDealDetails/NoteForm";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTrigger,
-} from "@/components/ui/Dialog";
 import useQuery from "@/hooks/useQuery";
 import { api } from "@/utils/api";
 import clsx from "clsx";
@@ -12,7 +5,6 @@ import dt from "date-and-time";
 import React from "react";
 
 export default function NotesList() {
-  const [noteDialog, setNoteDialog] = React.useState(false);
   const dealId = useQuery("dealId");
 
   const { data: notes } = api.admin.deals.getNotes.useQuery(
@@ -31,17 +23,6 @@ export default function NotesList() {
                 {note.firstName} {note.lastName}
               </span>
             </h4>
-            <Dialog open={noteDialog} onOpenChange={setNoteDialog}>
-              <DialogTrigger asChild>
-                <button>
-                  Add New Note
-                </button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>Add New Note</DialogHeader>
-                <NoteForm next={() => setNoteDialog(false)} />
-              </DialogContent>
-            </Dialog>
           </div>
           <p className={clsx(["py-3"])}>{note.note}</p>
         </div>

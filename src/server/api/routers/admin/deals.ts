@@ -135,8 +135,6 @@ export const adminDealsRouter = createTRPCRouter({
         ]) => value !== undefined),
       );
 
-      console.log(filteredObj);
-
       try {
         await ctx.db
           .update(deals)

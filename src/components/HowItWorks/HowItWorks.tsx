@@ -30,16 +30,17 @@ export default function HowItWorks() {
                   "font-serif",
                 ])}
               >
-                How{" "}
                 <span className={clsx(["text-blue-700"])}>
                   V Financial Sourcing
                 </span>{" "}
-                gets you funded{" "}
-                <span className={clsx(["text-blue-700"])}>fast</span>
+                connects you with the{" "}
+                <span className={clsx(["text-blue-700"])}>right</span>{" "}
+                funding source to facilitate a seamless transaction
               </h1>
               <p className={clsx(["max-w-sm", "mx-auto", "text-slate-500"])}>
-                Basically, finance represents money management and the process
-                of acquiring needed funds.
+                Our network of trusted lenders provides an exceptional
+                experience for our clients since we ensure that they are a good
+                fit for your organization
               </p>
             </div>
           </div>
@@ -54,22 +55,22 @@ export default function HowItWorks() {
             ])}
           >
             <Card
-              title="Finish Our 2 Minute Form"
-              description="Give us a brief overview of your needs so we can finde the right lender for you."
+              title="Complete Our 2 Minute Form"
+              description={"Provide a brief overview of your funding requirements so we can connect you with the right funding source for your organization."}
               icon={
                 <BarChart4Icon className={clsx(["h-6", "w-6", "text-white"])} />
               }
             />
             <Card
-              title="Match With A Lender"
-              description="We'll connect you with the right lender for your situation."
+              title="Match the Right Funding Source"
+              description="Get connected with a funding partner that can approve and provide adequate funding for your capital requirements. We make sure the funding source is the right fit for your organization based on your current profile."
               icon={
                 <PieChartIcon className={clsx(["h-6", "w-6", "text-white"])} />
               }
             />
             <Card
-              title="Receive Your Funds"
-              description="Finish the lender's application and get your funds!"
+              title="Receive an Attractive Term Sheet"
+              description="Connect directly with the right funding partner to discuss your needs and receive a term sheet when you are ready to move forward."
               icon={
                 <LandmarkIcon className={clsx(["h-6", "w-6", "text-white"])} />
               }
