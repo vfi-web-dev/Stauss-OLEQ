@@ -62,6 +62,7 @@ export default function Hero() {
               "relative",
               "h-96",
               "w-96",
+              "hidden",
             ])}
           >
             <Transition

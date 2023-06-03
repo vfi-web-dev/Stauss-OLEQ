@@ -37,7 +37,7 @@ export default function TopBar() {
           "w-full",
           "top-0",
           "z-50",
-          scrollY > 10 && "from-white to-white",
+          scrollY > 10 && "from-white to-white shadow-md",
         ]))}
       >
         {({ open }) => (

@@ -5,6 +5,7 @@ import Footer from "@/components/Footer/Footer";
 import Hero from "@/components/Hero/Hero";
 import HowItWorks from "@/components/HowItWorks/HowItWorks";
 import InfoSection from "@/components/InfoSection";
+import KeyFeatures from "@/components/KeyFeatures/KeyFeatures";
 import Ticker from "@/components/Ticker";
 import TopBar from "@/components/TopBar";
 import clsx from "clsx";
@@ -29,6 +30,7 @@ export default function Home() {
           <Ticker />
           <ApplicationWrapper />
           <About />
+          <KeyFeatures />
           <FAQs />
           <HowItWorks />
           <InfoSection />
