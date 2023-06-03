@@ -81,13 +81,13 @@ export default function TopBar() {
                   >
                     <div className={clsx(["flex", "items-center", "flex-1"])}>
                       <h1
-                        className={clsx([
+                        className={cn(clsx([
                           "font-semibold",
                           "text-2xl",
                           "font-serif",
                           "text-white",
                           scrollY > 10 && "text-blue-600",
-                        ])}
+                        ]))}
                       >
                         V Financial Sourcing
                       </h1>
@@ -117,12 +117,13 @@ export default function TopBar() {
                 </div>
                 <div className={clsx(["flex", "items-center", "sm:hidden"])}>
                   <h1
-                    className={clsx([
+                    className={cn(clsx([
                       "font-semibold font-serif",
                       "text-2xl",
                       "pr-4",
-                      "text-blue-600",
-                    ])}
+                      "text-white",
+                      scrollY > 10 && "text-blue-600",
+                    ]))}
                   >
                     V Financial Sourcing
                   </h1>

@@ -10,7 +10,7 @@ export default function Ticker() {
       <h1 className={clsx(["py-4", "text-xl font-medium text-slate-500"])}>
         Recent Success Stories
       </h1>
-      <Marquee className={clsx([""])}>
+      <Marquee className={clsx(["font-semibold", "text-lg"])}>
         <p className={clsx(["px-24"])}>
           Connected a Contracting company to a direct lender that was able to
           provide $6.5M in funding. This client was able to receive funds within
