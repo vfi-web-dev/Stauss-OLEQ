@@ -6,10 +6,9 @@ import {
   SignedIn,
   SignedOut,
 } from "@clerk/nextjs";
-import { api } from "../utils/api";
-
-import "../styles/globals.css";
+import { api } from "@/utils/api";
 import "react-toastify/dist/ReactToastify.css";
+import "@/styles/globals.css";
 import Layout from "@/components/Layout/Layout";
 import { ToastContainer } from "react-toastify";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
@@ -24,9 +23,7 @@ const MyApp: AppType = ({ Component, pageProps }) => {
       {publicPages.includes(router.pathname)
         ? (
           <>
-            <main>
-              <Component {...pageProps} />
-            </main>
+            <Component {...pageProps} />
             <aside>
               <ToastContainer autoClose={4000} />
             </aside>

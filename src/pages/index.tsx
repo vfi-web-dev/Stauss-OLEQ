@@ -8,7 +8,6 @@ import InfoSection from "@/components/InfoSection";
 import KeyFeatures from "@/components/KeyFeatures/KeyFeatures";
 import Ticker from "@/components/Ticker";
 import TopBar from "@/components/TopBar";
-import clsx from "clsx";
 import Head from "next/head";
 
 export default function Home() {
@@ -16,27 +15,25 @@ export default function Home() {
     <>
       <Head>
         <title>
-          Everything Starts as a Square - Get lost in the world of icon design
+          V Financial Sourcing | Get the funding you need to grow your business
         </title>
         <meta
           name="description"
-          content="A book and video course that teaches you how to design your own icons from scratch. "
+          content="Getting your business objectives funded is now easier than ever. We help you get the funding you need to grow your business."
         />
       </Head>
-      <div className={clsx(["bg-neutral-50"])}>
+      <main className={"dark bg-background text-foreground min-h-screen"}>
         <TopBar />
-        <main>
-          <Hero />
-          <Ticker />
-          <ApplicationWrapper />
-          <About />
-          <KeyFeatures />
-          <FAQs />
-          <HowItWorks />
-          <InfoSection />
-          <Footer />
-        </main>
-      </div>
+        <Hero />
+        <Ticker />
+        <ApplicationWrapper />
+        <About />
+        <KeyFeatures />
+        <FAQs />
+        <HowItWorks />
+        <InfoSection />
+        <Footer />
+      </main>
     </>
   );
 }

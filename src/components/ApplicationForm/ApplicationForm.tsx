@@ -122,7 +122,7 @@ const ApplicationForm = ({ setSubmitted }: {
           "font-serif",
         ])}
       >
-        What kind of <span className={clsx(["text-blue-700"])}>financing</span>
+        What kind of <span className={clsx(["text-sky-600"])}>financing</span>
         {" "}
         are you looking for?
       </h2>

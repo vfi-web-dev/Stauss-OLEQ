@@ -1,27 +1,27 @@
 import React from "react";
-import clsx from "clsx";
 import ApplicationForm from "@/components/ApplicationForm/ApplicationForm";
 import SuccessSection from "@/components/ApplicationForm/SuccessSection";
+import { cn } from "@/lib/utils";
 
 export default function ApplicationWrapper() {
   const [submitted, setSubmitted] = React.useState(false);
 
   return (
-    <div
-      id="apply"
-      className={clsx([
-        "max-w-3xl",
-        "px-6",
-        "sm:px-16",
-        "mx-auto",
-        "bg-white",
-        "rounded-2xl",
-        "drop-shadow-lg",
-        "py-12",
-      ])}
-    >
-      {!submitted && <ApplicationForm setSubmitted={setSubmitted} />}
-      {submitted && <SuccessSection />}
+    <div className={cn(["flex justify-center", "px-6", "sm:px-16"])}>
+      <div
+        id="apply"
+        className={cn([
+          "max-w-3xl",
+          "px-6",
+          "sm:px-16",
+          "rounded-sm",
+          "py-12",
+          "border",
+        ])}
+      >
+        {!submitted && <ApplicationForm setSubmitted={setSubmitted} />}
+        {submitted && <SuccessSection />}
+      </div>
     </div>
   );
 }
