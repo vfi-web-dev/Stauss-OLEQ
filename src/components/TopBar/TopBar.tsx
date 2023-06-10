@@ -8,8 +8,8 @@ import LogoSvg from "@/components/LogoSvg";
 const navigation = [
   { name: "Home", href: "/" },
   { name: "About", href: "/#about" },
-  { name: "How It Works", href: "/#how-it-works" },
   { name: "FAQs", href: "/#faqs" },
+  { name: "How It Works", href: "/#how-it-works" },
 ];
 
 export default function TopBar() {
@@ -51,10 +51,12 @@ export default function TopBar() {
             <Link
               key={item.name}
               href={item.href}
+              onClick={(e) => {
+                scrollToElement(e, item.href.slice(2), 80);
+              }}
               className={cn(
                 "border-transparent",
-                "hover:border-gray-300",
-                "hover:text-gray-700",
+                "hover:border-sky-600",
                 "inline-flex",
                 "items-center",
                 "border-b-2",
@@ -70,6 +72,9 @@ export default function TopBar() {
 
         <Link
           href={"/#apply"}
+          onClick={(e) => {
+            scrollToElement(e, "apply", 80);
+          }}
           className={buttonVariants({
             size: "sm",
             className: cn(["hidden", "sm:flex"]),
@@ -84,3 +89,19 @@ export default function TopBar() {
     </div>
   );
 }
+
+export const scrollToElement = (
+  e: R.MouseEvent<HTMLAnchorElement, MouseEvent>,
+  targetId: string,
+  offset = 0,
+) => {
+  e.preventDefault();
+  const targetElement = document.getElementById(targetId);
+  const position = targetElement?.offsetTop ?? 0;
+  const topOffset = position - offset;
+
+  window.scrollTo({
+    top: topOffset,
+    behavior: "smooth",
+  });
+};
