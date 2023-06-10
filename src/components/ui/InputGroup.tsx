@@ -3,7 +3,7 @@ import React from "react";
 import { type FieldError } from "react-hook-form";
 import HelperText from "@/components/ui/HelperText";
 import InlineIcon from "@/components/ui/InlineIcon";
-import { input } from "@/components/ui/Input";
+import { input } from "@/components/newUi/Input";
 import InputLabel from "@/components/ui/InputLabel";
 import { AlertCircleIcon } from "lucide-react";
 
@@ -12,15 +12,17 @@ type TBase = React.DetailedHTMLProps<
   HTMLInputElement
 >;
 
-export type InputProps = {
-  id: string;
-  name: string;
-  label: string;
-  className?: string;
-} & React.DetailedHTMLProps<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  HTMLInputElement
->;
+export type InputProps =
+  & {
+    id: string;
+    name: string;
+    label: string;
+    className?: string;
+  }
+  & React.DetailedHTMLProps<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    HTMLInputElement
+  >;
 
 type TExtraProps = {
   label?: string;
@@ -46,7 +48,7 @@ const InputGroup = React.forwardRef<HTMLInputElement, TInputProps>(
       intent,
       ...rest
     },
-    ref
+    ref,
   ) => {
     return (
       <div>
@@ -76,11 +78,11 @@ const InputGroup = React.forwardRef<HTMLInputElement, TInputProps>(
 
           {(error || inlineTrailingAddOn) && (
             <InlineIcon intent={error ? "danger" : "primary"}>
-              {error ? (
-                <AlertCircleIcon aria-hidden="true" className="h-5 w-5" />
-              ) : (
-                inlineTrailingAddOn
-              )}
+              {error
+                ? <AlertCircleIcon aria-hidden="true" className="h-5 w-5" />
+                : (
+                  inlineTrailingAddOn
+                )}
             </InlineIcon>
           )}
         </div>
@@ -91,7 +93,7 @@ const InputGroup = React.forwardRef<HTMLInputElement, TInputProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 InputGroup.displayName = "InputGroup";

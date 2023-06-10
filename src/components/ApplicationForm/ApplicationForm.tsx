@@ -51,7 +51,6 @@ const ApplicationForm = ({ setSubmitted }: {
       amountRaised: [0],
       ownerInvested: [0],
       currentCash: [0],
-      // callTime: new Date().toISOString().slice(0, 10),
     },
   });
 

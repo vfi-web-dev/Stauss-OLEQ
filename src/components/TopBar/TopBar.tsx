@@ -60,7 +60,7 @@ export default function TopBar() {
                 "border-b-2",
                 "px-4",
                 "pt-1",
-                "font-semibold",
+                "font-medium",
               )}
             >
               {item.name}

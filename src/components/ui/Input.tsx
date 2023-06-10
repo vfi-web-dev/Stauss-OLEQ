@@ -31,14 +31,15 @@ export const input = cva(
     defaultVariants: {
       intent: "primary",
     },
-  }
+  },
 );
 
-export type InputProps = React.DetailedHTMLProps<
-  React.InputHTMLAttributes<HTMLInputElement>,
-  HTMLInputElement
-> &
-  VariantProps<typeof input>;
+export type InputProps =
+  & React.DetailedHTMLProps<
+    React.InputHTMLAttributes<HTMLInputElement>,
+    HTMLInputElement
+  >
+  & VariantProps<typeof input>;
 
 const Input = React.forwardRef<HTMLInputElement, InputProps>(
   ({ className, intent, hasLeftAddon, hasRightAddon, ...props }, ref) => {
@@ -54,7 +55,7 @@ const Input = React.forwardRef<HTMLInputElement, InputProps>(
         {...props}
       />
     );
-  }
+  },
 );
 
 Input.displayName = "Input";

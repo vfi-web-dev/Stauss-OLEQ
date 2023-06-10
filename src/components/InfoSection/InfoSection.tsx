@@ -1,13 +1,17 @@
 import React from "react";
 import clsx from "clsx";
-import HandshakeSVG from "@/components/InfoSection/HandshakeSVG";
+import Image from "next/image";
 
 export default function InfoSection() {
   return (
     <div id="how-it-works" className={clsx(["max-w-3xl", "mx-auto", "px-4"])}>
       <div className={clsx(["grid", "grid-cols-2", "gap-12", "items-center"])}>
-        <div className={clsx(["flex", "col-span-2", "sm:col-span-1"])}>
-          <HandshakeSVG />
+        <div className={clsx(["relative", "h-48", "w-72"])}>
+          <Image
+            src="/compHover.png"
+            fill
+            alt="hovering computer"
+          />
         </div>
         <div
           className={clsx([
@@ -20,7 +24,7 @@ export default function InfoSection() {
           <h3
             className={clsx(["text-4xl", "font-semibold font-serif", "pb-6"])}
           >
-            Grow <span className={clsx(["text-blue-700"])}>Your Business</span>
+            Grow <span className={clsx(["text-sky-600"])}>Your Business</span>
             {" "}
             With Us
           </h3>
