@@ -19,6 +19,7 @@ const config = {
   extends: ["next/core-web-vitals", "plugin:@typescript-eslint/recommended"],
   rules: {
     "@typescript-eslint/ban-ts-comment": "off",
+    "@typescript-eslint/no-empty-interface": "off",
     // "@typescript-eslint/consistent-type-imports": [
     //   "warn",
     //   {

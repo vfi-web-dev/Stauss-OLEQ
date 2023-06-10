@@ -3,7 +3,7 @@ import React from "react";
 import { type FieldError } from "react-hook-form";
 import HelperText from "@/components/ui/HelperText";
 import InlineIcon from "@/components/ui/InlineIcon";
-import { input } from "@/components/newUi/Input";
+import { input } from "@/components/ui/Input";
 import InputLabel from "@/components/ui/InputLabel";
 import { AlertCircleIcon } from "lucide-react";
 
