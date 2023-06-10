@@ -1,23 +1,31 @@
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Controller, useForm } from "react-hook-form";
-import InputGroup from "@/components/ui/InputGroup";
+import { useForm } from "react-hook-form";
 import clsx from "clsx";
 import TypeRadios from "@/components/ApplicationForm/TypeRadios";
-import { Slider } from "@/components/ui/Slider";
+import { Slider } from "@/components/newUi/slider";
 import { api } from "@/utils/api";
 import { toast } from "react-toastify";
-import { Button } from "@/components/ui/Button";
-import TextAreaGroup from "@/components/ui/TextAreaGroup";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/Select";
-import HelperText from "../ui/HelperText";
+} from "@/components/newUi/select";
 import React from "react";
+import { Button } from "@/components/newUi/button";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/Form/Form";
+import { Input } from "@/components/newUi/Input";
+import { Textarea } from "@/components/newUi/textarea";
 
 const formSchema = z.object({
   companyName: z.string().min(1).max(255),
@@ -51,6 +59,12 @@ const ApplicationForm = ({ setSubmitted }: {
       amountRaised: [0],
       ownerInvested: [0],
       currentCash: [0],
+      lastName: "",
+      firstName: "",
+      email: "",
+      useOfFunds: "",
+      companyName: "",
+      financialStatements: "",
     },
   });
 
@@ -70,8 +84,6 @@ const ApplicationForm = ({ setSubmitted }: {
         break;
     }
   }, [form.watch("financeType")]);
-
-  const errors = form.formState.errors;
 
   const createM = api.deals.create.useMutation({
     onSuccess: () => {
@@ -103,6 +115,7 @@ const ApplicationForm = ({ setSubmitted }: {
   };
 
   const typeSelected = form.watch("financeType");
+
   const personalInfo = !!form.watch("companyName") &&
     !!form.watch("firstName") &&
     !!form.watch("lastName") &&
@@ -111,336 +124,432 @@ const ApplicationForm = ({ setSubmitted }: {
   const isLoading = createM.isLoading;
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)} className={clsx([""])}>
-      <h2
-        className={clsx([
-          "text-4xl",
-          "font-semibold",
-          "pb-2",
-          "text-center",
-          "font-serif",
-        ])}
-      >
-        What kind of <span className={clsx(["text-sky-600"])}>financing</span>
-        {" "}
-        are you looking for?
-      </h2>
-      <TypeRadios form={form} />
-      {typeSelected && (
-        <div className={clsx([])}>
-          <div className={clsx(["grid", "grid-cols-2", "gap-4"])}>
-            <h3 className={clsx(["text-2xl", "font-semibold"])}>
-              Personal Information
-            </h3>
-            <div className={clsx(["col-span-2"])}>
-              <InputGroup
-                error={errors?.companyName}
-                label="Company Name"
-                placeholder="Company Name"
-                {...form.register("companyName")}
-              />
-            </div>
-            <div className={clsx(["col-span-2"])}>
-              <InputGroup
-                error={errors?.firstName}
-                label="First Name"
-                placeholder="First Name"
-                {...form.register("firstName")}
-              />
-            </div>
-            <div className={clsx(["col-span-2"])}>
-              <InputGroup
-                error={errors?.lastName}
-                label="Last Name"
-                placeholder="Last Name"
-                {...form.register("lastName")}
-              />
-            </div>
-            <div className={clsx(["col-span-2"])}>
-              <InputGroup
-                error={errors?.email}
-                label="Email"
-                placeholder="Email"
-                {...form.register("email")}
-              />
-            </div>
-            {personalInfo && (
-              <>
-                <h3
-                  className={clsx([
-                    "text-2xl",
-                    "font-semibold",
-                    "col-span-2",
-                    "pt-6",
-                  ])}
-                >
-                  Financial Information
-                </h3>
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <label
-                    htmlFor="prevYearRevenue"
-                    className="block pb-3 text-sm font-medium text-gray-700"
+    <Form {...form}>
+      <form onSubmit={form.handleSubmit(onSubmit)} className={clsx([""])}>
+        <h2
+          className={clsx([
+            "text-4xl",
+            "font-semibold",
+            "pb-2",
+            "text-center",
+            "font-serif",
+          ])}
+        >
+          What kind of <span className={clsx(["text-sky-600"])}>financing</span>
+          {" "}
+          are you looking for?
+        </h2>
+        <TypeRadios form={form} />
+        {typeSelected && (
+          <div className={clsx([])}>
+            <div className={clsx(["grid", "grid-cols-2", "gap-4"])}>
+              <h3 className={clsx(["text-2xl", "font-semibold"])}>
+                Personal Information
+              </h3>
+              <div className={clsx(["col-span-2"])}>
+                <FormField
+                  control={form.control}
+                  name="companyName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Company Name</FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className={clsx(["col-span-2"])}>
+                <FormField
+                  control={form.control}
+                  name="firstName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>First Name</FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className={clsx(["col-span-2"])}>
+                <FormField
+                  control={form.control}
+                  name="lastName"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Last Name</FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              <div className={clsx(["col-span-2"])}>
+                <FormField
+                  control={form.control}
+                  name="email"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Email</FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
+              {personalInfo && (
+                <>
+                  <h3
+                    className={clsx([
+                      "text-2xl",
+                      "font-semibold",
+                      "col-span-2",
+                      "pt-6",
+                    ])}
                   >
-                    Previous Year Revenue:{" "}
-                    <span className={clsx([""])}>
-                      $
-                      {(form.watch("prevYearRevenue")[0] ?? 0).toLocaleString()}
-                    </span>
-                  </label>
-                  <Controller
-                    control={form.control}
-                    name="prevYearRevenue"
-                    render={({ field: { onChange, value } }) => {
-                      let max = 10_000_000;
-                      let min = 0;
-                      let inc = 250_000;
-                      switch (form.watch("financeType")) {
-                        case "middleMarket":
-                          max = 50_000_000;
-                          min = 10_000_000;
-                          inc = 1_000_000;
-                          break;
-                        case "upperMiddleMarket":
-                          max = 100_000_000;
-                          min = 50_000_000;
-                          inc = 2_500_000;
-                          break;
-                        case "largeTicket":
-                          max = 2_500_000_000;
-                          min = 100_000_000;
-                          inc = 10_000_000;
-                          break;
-                        default:
-                          break;
-                      }
-
-                      return (
-                        <Slider
-                          min={min}
-                          max={max}
-                          step={inc}
-                          onValueChange={onChange}
-                          value={value}
-                        />
-                      );
-                    }}
-                  />
-                </div>
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <label
-                    htmlFor="askAmount"
-                    className="block pb-3 text-sm font-medium text-gray-700"
+                    Financial Information
+                  </h3>
+                  <div
+                    className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
                   >
-                    Ask Amount: $
-                    {(form.getValues()?.askAmount[0] ?? 0).toLocaleString()}
-                    {" "}
-                    {(form.getValues()?.askAmount[0] ?? 0) === 250_000_000 &&
-                      "+"}
-                  </label>
-                  <Controller
-                    control={form.control}
-                    name="askAmount"
-                    render={({ field: { onChange, value } }) => {
-                      return (
-                        <Slider
-                          min={250_000}
-                          max={(form.getValues()?.askAmount[0] ?? 0) >
-                              50_000_000
-                            ? 250_000_000
-                            : 55_000_000}
-                          step={250_000}
-                          onValueChange={onChange}
-                          value={value}
-                        />
-                      );
-                    }}
-                  />
-                </div>
-
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <label
-                    htmlFor="termLength"
-                    className="block pb-3 text-sm font-medium text-gray-700"
-                  >
-                    Term Length: {form.getValues()?.termLength[0] ?? 0} Months
-                  </label>
-                  <Controller
-                    control={form.control}
-                    name="termLength"
-                    render={({ field: { onChange, value } }) => (
-                      <Slider
-                        min={0}
-                        max={84}
-                        step={6}
-                        onValueChange={onChange}
-                        value={value}
-                      />
-                    )}
-                  />
-                </div>
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <label
-                    htmlFor="timelineMonths"
-                    className="block pb-3 text-sm font-medium text-gray-700"
-                  >
-                    Time Line: {form.getValues()?.timelineMonths[0] ?? 0} Months
-                  </label>
-                  <Controller
-                    control={form.control}
-                    name="timelineMonths"
-                    render={({ field: { onChange, value } }) => (
-                      <Slider
-                        min={0}
-                        max={12}
-                        step={1}
-                        onValueChange={onChange}
-                        value={value}
-                      />
-                    )}
-                  />
-                  <div className={clsx(["pt-2"])}>
-                    <HelperText>
-                      When do you need the funds available by?
-                    </HelperText>
+                    <FormField
+                      control={form.control}
+                      name="prevYearRevenue"
+                      render={({ field }) => {
+                        let max = 10_000_000;
+                        let min = 0;
+                        let inc = 250_000;
+                        switch (form.watch("financeType")) {
+                          case "middleMarket":
+                            max = 50_000_000;
+                            min = 10_000_000;
+                            inc = 1_000_000;
+                            break;
+                          case "upperMiddleMarket":
+                            max = 100_000_000;
+                            min = 50_000_000;
+                            inc = 2_500_000;
+                            break;
+                          case "largeTicket":
+                            max = 2_500_000_000;
+                            min = 100_000_000;
+                            inc = 10_000_000;
+                            break;
+                          default:
+                            break;
+                        }
+                        return (
+                          <FormItem>
+                            <FormLabel>
+                              Previous Year Revenue:{" "}
+                              <span className={clsx([""])}>
+                                $
+                                {(form.watch("prevYearRevenue")[0] ?? 0)
+                                  .toLocaleString()}
+                              </span>
+                            </FormLabel>
+                            <FormControl>
+                              <Slider
+                                {...field}
+                                min={min}
+                                max={max}
+                                step={inc}
+                                onValueChange={field.onChange}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        );
+                      }}
+                    />
                   </div>
-                </div>
-
-                {form.getValues()?.financeType === "ventureLeasing" && (
-                  <>
-                    <div
-                      className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
-                    >
-                      <label
-                        htmlFor="amountRaised"
-                        className="block pb-3 text-sm font-medium text-gray-700"
-                      >
-                        Amount Raised: $
-                        {(
-                          form.getValues()?.amountRaised[0] ?? 0
-                        ).toLocaleString()}{" "}
-                        {form.getValues()?.amountRaised[0] === 10_000_000 &&
-                          "+"}
-                      </label>
-                      <Controller
-                        control={form.control}
-                        name="amountRaised"
-                        render={({ field: { onChange, value } }) => (
-                          <Slider
-                            min={0}
-                            max={10_000_000}
-                            step={250_000}
-                            onValueChange={onChange}
-                            value={value}
-                          />
-                        )}
-                      />
-                    </div>
-                    <div
-                      className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
-                    >
-                      <label
-                        htmlFor="ownerInvested"
-                        className="block pb-3 text-sm font-medium text-gray-700"
-                      >
-                        Personal Investment: $
-                        {(
-                          form.getValues()?.ownerInvested[0] ?? 0
-                        ).toLocaleString()}{" "}
-                        {form.getValues()?.ownerInvested[0] === 10_000_000 &&
-                          "+"}
-                      </label>
-                      <Controller
-                        control={form.control}
-                        name="ownerInvested"
-                        render={({ field: { onChange, value } }) => (
-                          <Slider
-                            min={0}
-                            max={10_000_000}
-                            step={250_000}
-                            onValueChange={onChange}
-                            value={value}
-                          />
-                        )}
-                      />
-                    </div>
-
-                    <div
-                      className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
-                    >
-                      <label
-                        htmlFor="currentCash"
-                        className="block pb-3 text-sm font-medium text-gray-700"
-                      >
-                        Current Cash: $
-                        {(
-                          form.getValues()?.currentCash[0] ?? 0
-                        ).toLocaleString()}{" "}
-                        {form.getValues()?.currentCash[0] === 10_000_000 && "+"}
-                      </label>
-                      <Controller
-                        control={form.control}
-                        name="currentCash"
-                        render={({ field: { onChange, value } }) => (
-                          <Slider
-                            min={0}
-                            max={10_000_000}
-                            step={250_000}
-                            onValueChange={onChange}
-                            value={value}
-                          />
-                        )}
-                      />
-                    </div>
-                    <div></div>
-                  </>
-                )}
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <TextAreaGroup
-                    error={errors?.useOfFunds}
-                    label="Use of Funds"
-                    placeholder="Use of Funds"
-                    helperText="Please describe how you plan to use the funds."
-                    {...form.register("useOfFunds")}
-                  />
-                </div>
-
-                <div className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}>
-                  <label
-                    htmlFor="financialStatements"
-                    className="block pb-3 text-sm font-medium text-gray-700"
+                  <div
+                    className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
                   >
-                    What kind of financial statements can you provide?
-                  </label>
-                  <Controller
-                    control={form.control}
-                    name={"financialStatements"}
-                    render={({ field: { onChange, value } }) => (
-                      <Select value={value} onValueChange={onChange}>
-                        <SelectTrigger>
-                          <SelectValue placeholder="" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="Audited">Audited</SelectItem>
-                          <SelectItem value="Reviewed">Reviewed</SelectItem>
-                          <SelectItem value="Internal">
-                            Internally Prepared with Tax Return
-                          </SelectItem>
-                        </SelectContent>
-                      </Select>
-                    )}
-                  />
-                </div>
-                <div className={clsx(["pt-6", "text-center", "col-span-2"])}>
-                  <Button color="blue" size={"lg"} disabled={isLoading}>
-                    {isLoading ? "Sending!" : "Submit"}
-                  </Button>
-                </div>
-              </>
-            )}
+                    <FormField
+                      control={form.control}
+                      name="askAmount"
+                      render={({ field }) => {
+                        return (
+                          <FormItem>
+                            <FormLabel>
+                              Ask Amount: $
+                              {(form.getValues()?.askAmount[0] ?? 0)
+                                .toLocaleString()}{" "}
+                              {(form.getValues()?.askAmount[0] ?? 0) ===
+                                  250_000_000 &&
+                                "+"}
+                            </FormLabel>
+                            <FormControl>
+                              <Slider
+                                {...field}
+                                min={250_000}
+                                max={(form.getValues()?.askAmount[0] ?? 0) >
+                                    50_000_000
+                                  ? 250_000_000
+                                  : 55_000_000}
+                                step={250_000}
+                                onValueChange={field.onChange}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        );
+                      }}
+                    />
+                  </div>
+
+                  <div
+                    className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
+                  >
+                    <FormField
+                      control={form.control}
+                      name="termLength"
+                      render={({ field }) => {
+                        return (
+                          <FormItem>
+                            <FormLabel>
+                              Term Length:{" "}
+                              {form.getValues()?.termLength[0] ?? 0} Months
+                            </FormLabel>
+                            <FormControl>
+                              <Slider
+                                {...field}
+                                min={0}
+                                max={84}
+                                step={6}
+                                onValueChange={field.onChange}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        );
+                      }}
+                    />
+                  </div>
+                  <div
+                    className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
+                  >
+                    <FormField
+                      control={form.control}
+                      name="timelineMonths"
+                      render={({ field }) => {
+                        return (
+                          <FormItem>
+                            <FormLabel>
+                              Time Line:{" "}
+                              {form.getValues()?.timelineMonths[0] ?? 0} Months
+                            </FormLabel>
+                            <FormControl>
+                              <Slider
+                                {...field}
+                                min={0}
+                                max={12}
+                                step={1}
+                                onValueChange={field.onChange}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                            <FormDescription>
+                              When do you need the funds available by?
+                            </FormDescription>
+                          </FormItem>
+                        );
+                      }}
+                    />
+                  </div>
+                  {form.getValues()?.financeType === "ventureLeasing" && (
+                    <>
+                      <div
+                        className={clsx([
+                          "pb-6",
+                          "col-span-2",
+                          "sm:col-span-1",
+                        ])}
+                      >
+                        <FormField
+                          control={form.control}
+                          name="amountRaised"
+                          render={({ field }) => {
+                            return (
+                              <FormItem>
+                                <FormLabel>
+                                  Amount Raised: $
+                                  {(
+                                    form.getValues()?.amountRaised[0] ?? 0
+                                  ).toLocaleString()}{" "}
+                                  {form.getValues()?.amountRaised[0] ===
+                                      10_000_000 &&
+                                    "+"}
+                                </FormLabel>
+                                <FormControl>
+                                  <Slider
+                                    {...field}
+                                    min={0}
+                                    max={10_000_000}
+                                    step={250_000}
+                                    onValueChange={field.onChange}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            );
+                          }}
+                        />
+                      </div>
+                      <div
+                        className={clsx([
+                          "pb-6",
+                          "col-span-2",
+                          "sm:col-span-1",
+                        ])}
+                      >
+                        <FormField
+                          control={form.control}
+                          name="ownerInvested"
+                          render={({ field }) => {
+                            return (
+                              <FormItem>
+                                <FormLabel>
+                                  Personal Investment: $
+                                  {(
+                                    form.getValues()?.ownerInvested[0] ?? 0
+                                  ).toLocaleString()}{" "}
+                                  {form.getValues()?.ownerInvested[0] ===
+                                      10_000_000 &&
+                                    "+"}
+                                </FormLabel>
+                                <FormControl>
+                                  <Slider
+                                    {...field}
+                                    min={0}
+                                    max={10_000_000}
+                                    step={250_000}
+                                    onValueChange={field.onChange}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            );
+                          }}
+                        />
+                      </div>
+
+                      <div
+                        className={clsx([
+                          "pb-6",
+                          "col-span-2",
+                          "sm:col-span-1",
+                        ])}
+                      >
+                        <FormField
+                          control={form.control}
+                          name="currentCash"
+                          render={({ field }) => {
+                            return (
+                              <FormItem>
+                                <FormLabel>
+                                  Current Cash: $
+                                  {(
+                                    form.getValues()?.currentCash[0] ?? 0
+                                  ).toLocaleString()}{" "}
+                                  {form.getValues()?.currentCash[0] ===
+                                      10_000_000 &&
+                                    "+"}
+                                </FormLabel>
+                                <FormControl>
+                                  <Slider
+                                    {...field}
+                                    min={0}
+                                    max={10_000_000}
+                                    step={250_000}
+                                    onValueChange={field.onChange}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            );
+                          }}
+                        />
+                      </div>
+                      <div></div>
+                    </>
+                  )}
+                  <div
+                    className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
+                  >
+                    <FormField
+                      control={form.control}
+                      name="useOfFunds"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Use of Funds</FormLabel>
+                          <FormControl>
+                            <Textarea {...field} />
+                          </FormControl>
+                          <FormMessage />
+                          <FormDescription>
+                            Please describe how you plan to use the funds.
+                          </FormDescription>
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <div
+                    className={clsx(["pb-6", "col-span-2", "sm:col-span-1"])}
+                  >
+                    <FormField
+                      control={form.control}
+                      name="financialStatements"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Financial Statements</FormLabel>
+                          <Select
+                            onValueChange={field.onChange}
+                            defaultValue={field.value}
+                          >
+                            <FormControl>
+                              <SelectTrigger>
+                                <SelectValue placeholder="Select a statement type to display" />
+                              </SelectTrigger>
+                            </FormControl>
+                            <SelectContent>
+                              <SelectItem value="Audited">Audited</SelectItem>
+                              <SelectItem value="Reviewed">Reviewed</SelectItem>
+                              <SelectItem value="Internal">
+                                Internally Prepared with Tax Return
+                              </SelectItem>
+                            </SelectContent>
+                          </Select>
+                          <FormDescription>
+                            What kind of financial statements can you provide?
+                          </FormDescription>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                  <div className={clsx(["pt-6", "text-center", "col-span-2"])}>
+                    <Button color="blue" size={"lg"} disabled={isLoading}>
+                      {isLoading ? "Submitting..." : "Submit"}
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
           </div>
-        </div>
-      )}
-    </form>
+        )}
+      </form>
+    </Form>
   );
 };
 
