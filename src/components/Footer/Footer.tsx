@@ -13,7 +13,7 @@ export default function Footer() {
             "justify-between",
           ])}
         >
-          <p>Copyright © 2023 Grow Lending. All Rights Reserved.</p>
+          <p>Copyright © 2023 V Financial Sourcing. All Rights Reserved.</p>
           <p>support@email.test.com</p>
         </div>
       </div>

@@ -24,7 +24,7 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/Form/Form";
-import { Input } from "@/components/newUi/Input";
+import { Input } from "@/components/newUi/input";
 import { Textarea } from "@/components/newUi/textarea";
 
 const formSchema = z.object({
