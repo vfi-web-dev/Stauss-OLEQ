@@ -23,6 +23,7 @@ export default function Document() {
           rel="stylesheet"
           href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700&display=swap"
         />
+        <link rel="icon" href="/whiteFav.png" sizes="any" />
       </Head>
       <body>
         <Main />
