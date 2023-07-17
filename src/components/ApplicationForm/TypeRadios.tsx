@@ -7,9 +7,9 @@ const TypeRadios = ({ form }: { form: UseFormReturn<FormSchema, any> }) => {
     <div className={clsx(["pb-6"])}>
       <RadioOption
         form={form}
-        value={"ventureLeasing"}
-        label={"Venture Leasing"}
-        description="Equipment Only (< 3 Years in Business)"
+        value={"lowerMarket"}
+        label={"Lower Market"}
+        description="$10M- in Revenue"
       />
       <RadioOption
         form={form}

@@ -71,7 +71,7 @@ export const dealsRouter = createTRPCRouter({
       await postmark.sendEmail({
         "From": "no-reply@vfin.com",
         "To": input.email,
-        "Subject": "Thank you for choosing VFin!",
+        "Subject": "Thank you for choosing V Financial Sourcing!",
         "HtmlBody": `
 <p>
 Hello ${input.firstName},
