@@ -60,7 +60,7 @@ export const dealsRouter = createTRPCRouter({
       await ctx.db.insert(tasks).values(readyForInsert);
       // send email to stauss
       await postmark.sendEmail({
-        From: "no-reply@vfin.com",
+        From: "V Financial Sourcing <no-reply@vfin.com>",
         To: env.ALERT_EMAIL,
         Subject: "VFIN - New Deal Submitted",
         TextBody: `A new deal has been submitted. Please review at https://vfin.com/admin/deals/${id}`,
@@ -68,7 +68,7 @@ export const dealsRouter = createTRPCRouter({
 
       // send email to customer with sign up link
       await postmark.sendEmail({
-        From: "no-reply@vfin.com",
+        From: "V Financial Sourcing <no-reply@vfin.com>",
         To: input.email,
         Subject: "Thank you for choosing V Financial Sourcing!",
         HtmlBody: `
