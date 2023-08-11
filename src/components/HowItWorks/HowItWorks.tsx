@@ -1,11 +1,10 @@
 import React from "react";
 import { BarChart4Icon, LandmarkIcon, PieChartIcon } from "lucide-react";
 import { useInView } from "react-intersection-observer";
-import { Transition } from "@headlessui/react";
 import { cn } from "@/lib/utils";
 
 export default function HowItWorks() {
-  const { ref, inView } = useInView();
+  const { ref } = useInView();
   return (
     <div id="how-it-works" ref={ref} className={cn(["px-8"])}>
       {/* <Transition */}
@@ -17,9 +16,7 @@ export default function HowItWorks() {
       {/*   leaveFrom="opacity-100 translate-y-0" */}
       {/*   leaveTo="opacity-0 translate-y-20" */}
       {/* > */}
-      <div
-        className={cn(["py-12", "max-w-3xl", "mx-auto"])}
-      >
+      <div className={cn(["py-12", "max-w-3xl", "mx-auto"])}>
         <div className={cn(["text-center"])}>
           <div className={cn(["py-4"])}>
             <h1
@@ -30,19 +27,11 @@ export default function HowItWorks() {
                 "font-serif",
               ])}
             >
-              We connect{" "}
-              <span className={cn(["text-sky-600"])}>
-                You
-              </span>{" "}
-              with the <span className={cn(["text-sky-600"])}>Right</span>{" "}
-              funding source
+              We connect <span className={cn(["text-sky-600"])}>You</span> with
+              the <span className={cn(["text-sky-600"])}>Right</span> funding
+              source
             </h1>
-            <p
-              className={cn([
-                "text-gray-400",
-                "text-lg",
-              ])}
-            >
+            <p className={cn(["text-gray-400", "text-lg"])}>
               Our network of trusted lenders provides an exceptional experience
               for our clients since we ensure that they are a good fit for your
               organization
@@ -61,7 +50,9 @@ export default function HowItWorks() {
         >
           <Card
             title="Complete Our 2 Minute Form"
-            description={"Provide a brief overview of your funding requirements so we can connect you with the right funding source for your organization."}
+            description={
+              "Provide a brief overview of your funding requirements so we can connect you with the right funding source for your organization."
+            }
             icon={
               <BarChart4Icon className={cn(["h-6", "w-6", "text-white"])} />
             }
@@ -102,19 +93,9 @@ function Card({
         "pb-6",
       ])}
     >
-      <div
-        className={cn([
-          "sm:block",
-          "sm:space-x-0",
-        ])}
-      >
+      <div className={cn(["sm:block", "sm:space-x-0"])}>
         <div
-          className={cn([
-            "rounded-full",
-            "bg-sky-600",
-            "p-4",
-            "inline-flex",
-          ])}
+          className={cn(["rounded-full", "bg-sky-600", "p-4", "inline-flex"])}
         >
           {icon}
         </div>
@@ -123,15 +104,13 @@ function Card({
             "pt-6",
             "text-3xl",
             "sm:text-2xl",
-            "font-semibold font-serif",
+            "font-serif font-semibold",
           ])}
         >
           {title}
         </h3>
       </div>
-      <p className={cn(["p-4", "text-lg"])}>
-        {description}
-      </p>
+      <p className={cn(["p-4", "text-lg"])}>{description}</p>
     </div>
   );
 }
