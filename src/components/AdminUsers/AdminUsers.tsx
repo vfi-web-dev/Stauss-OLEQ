@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/Button";
 export default function AdminUsers() {
   const [editUser, setEditUser] = React.useState<GetAllUser | boolean>(false);
   const userQ = api.admin.users.getAll.useQuery();
+  console.log(userQ.data);
 
   return (
     <div className={clsx([""])}>

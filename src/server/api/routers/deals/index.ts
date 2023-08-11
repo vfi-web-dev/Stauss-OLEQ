@@ -4,6 +4,7 @@ import { deals, DealTask, taskDefaults, tasks } from "@/db/schema";
 import { createId } from "@/utils/nanoId";
 import dt from "date-and-time";
 import { postmark } from "@/server/services/postmark";
+import { env } from "@/env.mjs";
 
 export const dealsRouter = createTRPCRouter({
   create: publicProcedure
@@ -60,19 +61,18 @@ export const dealsRouter = createTRPCRouter({
 
       // send email to stauss
       await postmark.sendEmail({
-        "From": "no-reply@vfin.com",
-        "To": "brian.gwaltney@gmail.com",
-        "Subject": "VFIN - New Deal Submitted",
-        "TextBody":
-          `A new deal has been submitted. Please review at https://vfin.com/admin/deals/${id}`,
+        From: "no-reply@vfin.com",
+        To: env.ALERT_EMAIL,
+        Subject: "VFIN - New Deal Submitted",
+        TextBody: `A new deal has been submitted. Please review at https://vfin.com/admin/deals/${id}`,
       });
 
       // send email to customer with sign up link
       await postmark.sendEmail({
-        "From": "no-reply@vfin.com",
-        "To": input.email,
-        "Subject": "Thank you for choosing V Financial Sourcing!",
-        "HtmlBody": `
+        From: "no-reply@vfin.com",
+        To: input.email,
+        Subject: "Thank you for choosing V Financial Sourcing!",
+        HtmlBody: `
 <p>
 Hello ${input.firstName},
 </p>

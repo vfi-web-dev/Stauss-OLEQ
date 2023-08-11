@@ -5,6 +5,7 @@ const server = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]),
   CLERK_SECRET_KEY: z.string(),
   POSTMARK_SERVER_TOKEN: z.string(),
+  ALERT_EMAIL: z.string().email(),
 });
 
 const client = z.object({
@@ -18,6 +19,7 @@ const processEnv = {
   NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY:
     process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY,
   POSTMARK_SERVER_TOKEN: process.env.POSTMARK_SERVER_TOKEN,
+  ALERT_EMAIL: process.env.ALERT_EMAIL,
 };
 
 // Don't touch the part below
