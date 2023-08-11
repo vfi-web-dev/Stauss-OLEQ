@@ -58,7 +58,6 @@ export const dealsRouter = createTRPCRouter({
       }));
 
       await ctx.db.insert(tasks).values(readyForInsert);
-
       // send email to stauss
       await postmark.sendEmail({
         From: "no-reply@vfin.com",
