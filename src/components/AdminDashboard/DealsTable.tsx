@@ -28,9 +28,7 @@ import clsx from "clsx";
 import { daysUntil } from "@/components/AdminDealDetails/TaskCheckbox";
 import Loader from "@/components/ui/Loader";
 
-export default function DealsTable(
-  { data }: { data: DealForTable[] },
-) {
+export default function DealsTable({ data }: { data: DealForTable[] }) {
   const qc = api.useContext();
   const lendersQ = api.admin.lenders.allIndividuals.useQuery();
   const [sorting, setSorting] = React.useState<SortingState>([]);
@@ -59,35 +57,33 @@ export default function DealsTable(
       header: "Lender",
       cell: (info) => {
         return assignLenderM.isLoading &&
-            assignLenderM.variables?.dealId === info.row.original.id
-          ? <Loader padding="xs" size="sm" />
-          : lendersQ.data
-          ? (
-            <Select
-              onValueChange={(value: string) => {
-                assignLenderM.mutate({
-                  dealId: info.row.original.id,
-                  lenderContact: value,
-                });
-              }}
-              value={info.row.original.lenderContact || undefined}
-            >
-              <SelectTrigger>
-                <SelectValue placeholder="Assign a lender" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value={""}>No Lender</SelectItem>
-                {lendersQ.data.map((lender) => {
-                  return (
-                    <SelectItem key={lender.id} value={lender.id}>
-                      {lender.lenderName} - {lender.firstName} {lender.lastName}
-                    </SelectItem>
-                  );
-                })}
-              </SelectContent>
-            </Select>
-          )
-          : null;
+          assignLenderM.variables?.dealId === info.row.original.id ? (
+          <Loader padding="xs" size="sm" />
+        ) : lendersQ.data ? (
+          <Select
+            onValueChange={(value: string) => {
+              assignLenderM.mutate({
+                dealId: info.row.original.id,
+                lenderContact: value,
+              });
+            }}
+            value={info.row.original.lenderContact || undefined}
+          >
+            <SelectTrigger>
+              <SelectValue placeholder="Assign a lender" />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value={""}>No Lender</SelectItem>
+              {lendersQ.data.map((lender) => {
+                return (
+                  <SelectItem key={lender.id} value={lender.id}>
+                    {lender.lenderName} - {lender.firstName} {lender.lastName}
+                  </SelectItem>
+                );
+              })}
+            </SelectContent>
+          </Select>
+        ) : null;
       },
     }),
     columnHelper.accessor("createdAt", {
@@ -103,7 +99,7 @@ export default function DealsTable(
     }),
     columnHelper.accessor("closed", {
       header: "Deal Closed",
-      cell: (info) => info.getValue() ? "Yes" : "No",
+      cell: (info) => (info.getValue() ? "Yes" : "No"),
     }),
     columnHelper.accessor("companyName", {
       header: "Company Name",
@@ -161,16 +157,6 @@ export default function DealsTable(
       header: "Current Cash",
       cell: (info) => formatDollars(info.getValue()),
     }),
-    // columnHelper.accessor("callTime", {
-    //   header: "Appointment Time",
-    //   cell: (info) =>
-    //     info.getValue()
-    //       ? dt.format(
-    //         info.getValue() ?? new Date("2000-12-01"),
-    //         "MM/DD/YYYY HH:mm",
-    //       )
-    //       : null,
-    // }),
   ];
 
   return (
@@ -237,9 +223,7 @@ function Table({
                           header.getContext(),
                         )}
                       </div>
-                      <div
-                        className={clsx(["col-span-1", "flex justify-end"])}
-                      >
+                      <div className={clsx(["col-span-1", "flex justify-end"])}>
                         {{
                           asc: <ChevronUpIcon className={clsx(["h-4"])} />,
                           desc: <ChevronDownIcon className={clsx(["h-4"])} />,
