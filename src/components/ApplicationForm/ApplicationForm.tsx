@@ -42,11 +42,14 @@ const formSchema = z.object({
   amountRaised: z.array(z.number()),
   ownerInvested: z.array(z.number()),
   currentCash: z.array(z.number()),
+  referral: z.string().optional(),
 });
 
 export type FormSchema = z.infer<typeof formSchema>;
 
-const ApplicationForm = ({ setSubmitted }: {
+const ApplicationForm = ({
+  setSubmitted,
+}: {
   setSubmitted: (val: boolean) => void;
 }) => {
   const form = useForm<FormSchema>({
@@ -65,6 +68,7 @@ const ApplicationForm = ({ setSubmitted }: {
       useOfFunds: "",
       companyName: "",
       financialStatements: "",
+      referral: "",
     },
   });
 
@@ -111,12 +115,14 @@ const ApplicationForm = ({ setSubmitted }: {
       amountRaised: data.amountRaised[0] ?? 0,
       ownerInvested: data.ownerInvested[0] ?? 0,
       currentCash: data.currentCash[0] ?? 0,
+      referral: data.referral,
     });
   };
 
   const typeSelected = form.watch("financeType");
 
-  const personalInfo = !!form.watch("companyName") &&
+  const personalInfo =
+    !!form.watch("companyName") &&
     !!form.watch("firstName") &&
     !!form.watch("lastName") &&
     !!form.watch("email");
@@ -135,8 +141,7 @@ const ApplicationForm = ({ setSubmitted }: {
             "font-serif",
           ])}
         >
-          What kind of <span className={clsx(["text-sky-600"])}>financing</span>
-          {" "}
+          What kind of <span className={clsx(["text-sky-600"])}>financing</span>{" "}
           are you looking for?
         </h2>
         <TypeRadios form={form} />
@@ -206,6 +211,21 @@ const ApplicationForm = ({ setSubmitted }: {
                   )}
                 />
               </div>
+              <div className={clsx(["col-span-2"])}>
+                <FormField
+                  control={form.control}
+                  name="referral"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>How did you hear about us?</FormLabel>
+                      <FormControl>
+                        <Input {...field} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </div>
               {personalInfo && (
                 <>
                   <h3
@@ -253,8 +273,9 @@ const ApplicationForm = ({ setSubmitted }: {
                               Previous Year Revenue:{" "}
                               <span className={clsx([""])}>
                                 $
-                                {(form.watch("prevYearRevenue")[0] ?? 0)
-                                  .toLocaleString()}
+                                {(
+                                  form.watch("prevYearRevenue")[0] ?? 0
+                                ).toLocaleString()}
                               </span>
                             </FormLabel>
                             <FormControl>
@@ -283,20 +304,22 @@ const ApplicationForm = ({ setSubmitted }: {
                           <FormItem>
                             <FormLabel>
                               Ask Amount: $
-                              {(form.getValues()?.askAmount[0] ?? 0)
-                                .toLocaleString()}{" "}
+                              {(
+                                form.getValues()?.askAmount[0] ?? 0
+                              ).toLocaleString()}{" "}
                               {(form.getValues()?.askAmount[0] ?? 0) ===
-                                  250_000_000 &&
-                                "+"}
+                                250_000_000 && "+"}
                             </FormLabel>
                             <FormControl>
                               <Slider
                                 {...field}
                                 min={250_000}
-                                max={(form.getValues()?.askAmount[0] ?? 0) >
-                                    50_000_000
-                                  ? 250_000_000
-                                  : 55_000_000}
+                                max={
+                                  (form.getValues()?.askAmount[0] ?? 0) >
+                                  50_000_000
+                                    ? 250_000_000
+                                    : 55_000_000
+                                }
                                 step={250_000}
                                 onValueChange={field.onChange}
                               />
@@ -388,8 +411,7 @@ const ApplicationForm = ({ setSubmitted }: {
                                     form.getValues()?.amountRaised[0] ?? 0
                                   ).toLocaleString()}{" "}
                                   {form.getValues()?.amountRaised[0] ===
-                                      10_000_000 &&
-                                    "+"}
+                                    10_000_000 && "+"}
                                 </FormLabel>
                                 <FormControl>
                                   <Slider
@@ -425,8 +447,7 @@ const ApplicationForm = ({ setSubmitted }: {
                                     form.getValues()?.ownerInvested[0] ?? 0
                                   ).toLocaleString()}{" "}
                                   {form.getValues()?.ownerInvested[0] ===
-                                      10_000_000 &&
-                                    "+"}
+                                    10_000_000 && "+"}
                                 </FormLabel>
                                 <FormControl>
                                   <Slider
@@ -463,8 +484,7 @@ const ApplicationForm = ({ setSubmitted }: {
                                     form.getValues()?.currentCash[0] ?? 0
                                   ).toLocaleString()}{" "}
                                   {form.getValues()?.currentCash[0] ===
-                                      10_000_000 &&
-                                    "+"}
+                                    10_000_000 && "+"}
                                 </FormLabel>
                                 <FormControl>
                                   <Slider

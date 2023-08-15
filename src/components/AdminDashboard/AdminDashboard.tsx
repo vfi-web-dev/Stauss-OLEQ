@@ -14,9 +14,14 @@ export type DealForTable = RouterOutputs["admin"]["deals"]["search"][number];
 
 export default function AdminDashboard() {
   const [query, setQuery] = React.useState("");
-  const dealsQ = api.admin.deals.search.useQuery({
-    query,
-  });
+  const dealsQ = api.admin.deals.search.useQuery(
+    {
+      query,
+    },
+    {
+      refetchOnWindowFocus: true,
+    },
+  );
 
   return (
     <div>
@@ -27,9 +32,11 @@ export default function AdminDashboard() {
   );
 }
 
-const DealSearchForm = (
-  { setQuery }: { setQuery: (query: string) => void },
-) => {
+const DealSearchForm = ({
+  setQuery,
+}: {
+  setQuery: (query: string) => void;
+}) => {
   const formSchema = z.object({
     query: z.string(),
   });

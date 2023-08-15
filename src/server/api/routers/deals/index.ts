@@ -24,6 +24,7 @@ export const dealsRouter = createTRPCRouter({
         amountRaised: z.number().optional(),
         ownerInvested: z.number().optional(),
         currentCash: z.number().optional(),
+        referral: z.string().optional(),
       }),
     )
     .mutation(async ({ ctx, input }) => {
@@ -44,6 +45,7 @@ export const dealsRouter = createTRPCRouter({
         amountRaised: input.amountRaised,
         ownerInvested: input.ownerInvested,
         currentCash: input.currentCash,
+        referral: input.referral,
       });
 
       const dbDefaultTasks = await ctx.db.select().from(taskDefaults);

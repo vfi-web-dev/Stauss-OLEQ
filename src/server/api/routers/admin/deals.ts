@@ -17,9 +17,12 @@ import dt from "date-and-time";
 
 export const adminDealsRouter = createTRPCRouter({
   search: adminProcedure
-    .input(z.object({
-      query: z.string(),
-    })).query(async ({ ctx, input }) => {
+    .input(
+      z.object({
+        query: z.string(),
+      }),
+    )
+    .query(async ({ ctx, input }) => {
       const { _, ...deal } = deals;
       const dealsDb = await ctx.db
         .select({
@@ -38,14 +41,16 @@ export const adminDealsRouter = createTRPCRouter({
         .leftJoin(tasks, eq(tasks.dealId, deals.id))
         .leftJoin(incomeRecords, eq(incomeRecords.dealId, deals.id))
         .orderBy(tasks.dueDate)
-        .where(or(
-          like(deals.firstName, `%${input.query}%`),
-          like(deals.companyName, `%${input.query}%`),
-          like(deals.lastName, `%${input.query}%`),
-          like(deals.email, `%${input.query}%`),
-        ));
+        .where(
+          or(
+            like(deals.firstName, `%${input.query}%`),
+            like(deals.companyName, `%${input.query}%`),
+            like(deals.lastName, `%${input.query}%`),
+            like(deals.email, `%${input.query}%`),
+          ),
+        );
 
-      type SingleDeal = typeof dealsDb[number];
+      type SingleDeal = (typeof dealsDb)[number];
 
       const uniqueDeals: SingleDeal[] = [];
 
@@ -62,8 +67,8 @@ export const adminDealsRouter = createTRPCRouter({
       const uniqueIncomeRecords: SingleDeal[] = [];
 
       for (const d of dealsDb) {
-        const included = uniqueIncomeRecords.find((incD) =>
-          d.incomeId === incD.incomeId
+        const included = uniqueIncomeRecords.find(
+          (incD) => d.incomeId === incD.incomeId,
         );
 
         if (included || !d.incomeId) {
@@ -101,6 +106,17 @@ export const adminDealsRouter = createTRPCRouter({
 
       return withIncome;
     }),
+  delete: adminProcedure
+    .input(
+      z.object({
+        dealId: z.string(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      await ctx.db.delete(deals).where(eq(deals.id, input.dealId));
+      await ctx.db.delete(tasks).where(eq(tasks.dealId, input.dealId));
+      return true;
+    }),
   update: adminProcedure
     .input(
       z.object({
@@ -129,10 +145,7 @@ export const adminDealsRouter = createTRPCRouter({
     .mutation(async ({ ctx, input }) => {
       const { dealId, ...rest } = input;
       const filteredObj = Object.fromEntries(
-        Object.entries(rest).filter(([
-          _,
-          value,
-        ]) => value !== undefined),
+        Object.entries(rest).filter(([_, value]) => value !== undefined),
       );
 
       try {
@@ -193,13 +206,14 @@ export const adminDealsRouter = createTRPCRouter({
     }),
 
   insertDealTask: adminProcedure
-    .input(z.object(
-      {
+    .input(
+      z.object({
         dealId: z.string(),
         text: z.string(),
         dueDate: z.date(),
-      },
-    )).mutation(async ({ ctx, input }) => {
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
       await ctx.db.insert(tasks).values({
         id: createId(),
         dueDate: input.dueDate,
@@ -210,41 +224,52 @@ export const adminDealsRouter = createTRPCRouter({
 
       return true;
     }),
-  deleteDealTask: adminProcedure.input(z.object({
-    taskId: z.string(),
-  })).mutation(async ({ ctx, input }) => {
-    try {
-      await ctx.db.delete(tasks).where(eq(tasks.id, input.taskId));
-    } catch (e) {
-      throw new TRPCError({
-        code: "BAD_REQUEST",
-        message: "Task not found",
-      });
-    }
+  deleteDealTask: adminProcedure
+    .input(
+      z.object({
+        taskId: z.string(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        await ctx.db.delete(tasks).where(eq(tasks.id, input.taskId));
+      } catch (e) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Task not found",
+        });
+      }
 
-    return true;
-  }),
-  updateDealTask: adminProcedure.input(z.object({
-    taskId: z.string(),
-    text: z.string().optional(),
-    dueDate: z.date().optional(),
-    complete: z.boolean().optional(),
-  })).mutation(async ({ ctx, input }) => {
-    try {
-      await ctx.db.update(tasks).set({
-        text: input.text,
-        dueDate: input.dueDate,
-        complete: input.complete,
-      }).where(eq(tasks.id, input.taskId));
-    } catch (e) {
-      throw new TRPCError({
-        code: "BAD_REQUEST",
-        message: "Could not update task",
-      });
-    }
+      return true;
+    }),
+  updateDealTask: adminProcedure
+    .input(
+      z.object({
+        taskId: z.string(),
+        text: z.string().optional(),
+        dueDate: z.date().optional(),
+        complete: z.boolean().optional(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
+      try {
+        await ctx.db
+          .update(tasks)
+          .set({
+            text: input.text,
+            dueDate: input.dueDate,
+            complete: input.complete,
+          })
+          .where(eq(tasks.id, input.taskId));
+      } catch (e) {
+        throw new TRPCError({
+          code: "BAD_REQUEST",
+          message: "Could not update task",
+        });
+      }
 
-    return true;
-  }),
+      return true;
+    }),
   getTasks: adminProcedure
     .input(z.object({ dealId: z.string() }))
     .query(async ({ ctx, input }) => {
@@ -295,10 +320,12 @@ export const adminDealsRouter = createTRPCRouter({
       return defaultAdded;
     }),
   insertNote: adminProcedure
-    .input(z.object({
-      dealId: z.string(),
-      note: z.string(),
-    }))
+    .input(
+      z.object({
+        dealId: z.string(),
+        note: z.string(),
+      }),
+    )
     .mutation(async ({ ctx, input }) => {
       await ctx.db.insert(notes).values({
         id: createId(),
@@ -309,14 +336,20 @@ export const adminDealsRouter = createTRPCRouter({
       return true;
     }),
   updateNote: adminProcedure
-    .input(z.object({
-      noteId: z.string(),
-      note: z.string(),
-    })).mutation(async ({ ctx, input }) => {
+    .input(
+      z.object({
+        noteId: z.string(),
+        note: z.string(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
       try {
-        await ctx.db.update(notes).set({
-          note: input.note,
-        }).where(eq(notes.id, input.noteId));
+        await ctx.db
+          .update(notes)
+          .set({
+            note: input.note,
+          })
+          .where(eq(notes.id, input.noteId));
       } catch (e) {
         throw new TRPCError({
           code: "BAD_REQUEST",
@@ -326,9 +359,12 @@ export const adminDealsRouter = createTRPCRouter({
       return true;
     }),
   deleteNote: adminProcedure
-    .input(z.object({
-      noteId: z.string(),
-    })).mutation(async ({ ctx, input }) => {
+    .input(
+      z.object({
+        noteId: z.string(),
+      }),
+    )
+    .mutation(async ({ ctx, input }) => {
       try {
         await ctx.db.delete(notes).where(eq(notes.id, input.noteId));
       } catch (e) {
@@ -341,23 +377,23 @@ export const adminDealsRouter = createTRPCRouter({
       return true;
     }),
   getNotes: adminProcedure
-    .input(z.object({
-      dealId: z.string(),
-    }))
+    .input(
+      z.object({
+        dealId: z.string(),
+      }),
+    )
     .query(async ({ ctx, input }) => {
-      return await ctx.db.select({
-        id: notes.id,
-        createdAt: notes.createdAt,
-        firstName: users.firstName,
-        lastName: users.lastName,
-        note: notes.note,
-      })
+      return await ctx.db
+        .select({
+          id: notes.id,
+          createdAt: notes.createdAt,
+          firstName: users.firstName,
+          lastName: users.lastName,
+          note: notes.note,
+        })
         .from(notes)
-        .leftJoin(
-          users,
-          eq(users.id, notes.userId),
-        ).where(
-          eq(notes.dealId, input.dealId),
-        ).orderBy(notes.createdAt);
+        .leftJoin(users, eq(users.id, notes.userId))
+        .where(eq(notes.dealId, input.dealId))
+        .orderBy(notes.createdAt);
     }),
 });

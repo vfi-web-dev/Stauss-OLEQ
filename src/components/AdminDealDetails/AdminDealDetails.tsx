@@ -19,17 +19,25 @@ import { Checkbox } from "@/components/ui/Checkbox";
 import { PencilIcon } from "lucide-react";
 import ExpectedIncomeForm from "@/components/AdminDealDetails/ExpectedIncomeForm";
 import RecordIncomeForm from "@/components/AdminDealDetails/RecordIncomeForm";
+import { useRouter } from "next/router";
 
 export default function AdminDealDetails() {
   const dealId = useQuery("dealId");
   const [noteDialog, setNoteDialog] = React.useState(false);
   const [taskDialog, setTaskDialog] = React.useState(false);
   const qc = api.useContext();
+  const router = useRouter();
 
   const { data: deal } = api.admin.deals.get.useQuery(
     { dealId },
     { enabled: !!dealId },
   );
+
+  const deleteM = api.admin.deals.delete.useMutation({
+    onSuccess: () => {
+      router.push("/admin");
+    },
+  });
 
   const updateM = api.admin.deals.update.useMutation({
     onMutate: async (data) => {
@@ -40,10 +48,7 @@ export default function AdminDealDetails() {
       const { dealId: dataId, ...rest } = data;
 
       const filteredObj = Object.fromEntries(
-        Object.entries(rest).filter(([
-          _,
-          value,
-        ]) => value !== undefined),
+        Object.entries(rest).filter(([_, value]) => value !== undefined),
       );
 
       qc.admin.deals.get.setData({ dealId }, (old) => {
@@ -89,15 +94,30 @@ export default function AdminDealDetails() {
     expectedCustomerIncome,
     customerIncome,
     lenderIncome,
+    referral,
   } = deal;
 
   return (
     <div className={clsx(["container", "px-4", "md:px-12"])}>
       <div className={clsx(["flex", "justify-between"])}>
-        <h1 className={clsx(["text-2xl", "font-semibold"])}>
-          {companyName}
-        </h1>
+        <h1 className={clsx(["text-2xl", "font-semibold"])}>{companyName}</h1>
         <div className={clsx(["flex", "items-center"])}>
+          <div className={clsx(["pr-6"])}>
+            <Button
+              onClick={() => {
+                if (confirm("Are you sure you want to delete this deal?")) {
+                  deleteM.mutate({
+                    dealId,
+                  });
+                }
+              }}
+              size="sm"
+              variant="destructive"
+              disabled={deleteM.isLoading}
+            >
+              {deleteM.isLoading ? "Deleting..." : "Delete Deal"}
+            </Button>
+          </div>
           <Checkbox
             id="markComplete"
             className={clsx(["h-6 w-6", "rounded-md", "mr-3"])}
@@ -106,7 +126,8 @@ export default function AdminDealDetails() {
               updateM.mutate({
                 dealId,
                 closed: !!checked.valueOf(),
-              })}
+              })
+            }
           />
           <label
             htmlFor="markComplete"
@@ -131,6 +152,9 @@ export default function AdminDealDetails() {
       </div>
       <div className={clsx(["py-2"])}>
         <p>Submitted: {dt.format(createdAt, "MMMM D, YYYY")}</p>
+      </div>
+      <div className={clsx(["py-2"])}>
+        <p>Referral: {referral}</p>
       </div>
       <div className={clsx(["py-2"])}>
         <h3 className={clsx(["text-xl"])}>Loan Details</h3>
@@ -202,9 +226,7 @@ export default function AdminDealDetails() {
                 "justify-start",
               ])}
             >
-              <span>
-                Expected Fees{" "}
-              </span>
+              <span>Expected Fees </span>
               <PencilIcon className={clsx(["h-5", "w-5", "ml-3"])} />
             </button>
           </DialogTrigger>
@@ -235,9 +257,7 @@ export default function AdminDealDetails() {
                 "justify-start",
               ])}
             >
-              <span>
-                Recorded Fees{" "}
-              </span>
+              <span>Recorded Fees </span>
               <PencilIcon className={clsx(["h-5", "w-5", "ml-3"])} />
             </button>
           </DialogTrigger>
@@ -266,9 +286,7 @@ export default function AdminDealDetails() {
       <div className={clsx(["py-3", "flex", "space-x-4"])}>
         <Dialog open={noteDialog} onOpenChange={setNoteDialog}>
           <DialogTrigger asChild>
-            <Button>
-              Add New Note
-            </Button>
+            <Button>Add New Note</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>Add New Note</DialogHeader>
@@ -277,9 +295,7 @@ export default function AdminDealDetails() {
         </Dialog>
         <Dialog open={taskDialog} onOpenChange={setTaskDialog}>
           <DialogTrigger asChild>
-            <Button>
-              Add New Task
-            </Button>
+            <Button>Add New Task</Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>Add New Task</DialogHeader>
