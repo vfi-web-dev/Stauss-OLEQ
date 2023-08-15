@@ -35,6 +35,7 @@ export default function AdminDealDetails() {
 
   const deleteM = api.admin.deals.delete.useMutation({
     onSuccess: () => {
+      qc.admin.deals.search.invalidate();
       router.push("/admin");
     },
   });
