@@ -16,7 +16,7 @@ export default function FAQs() {
       <div className={cn(["max-w-3xl", "w-full"])}>
         <div className={cn(["text-center"])}>
           <h1 className={cn(["text-5xl", "font-semibold", "font-serif"])}>
-            Frequently <span className={cn(["text-sky-600"])}>Asked{" "}</span>
+            Frequently <span className={cn(["text-sky-600"])}>Asked </span>
             Questions
           </h1>
           <p className={cn(["py-4"])}>
@@ -82,10 +82,6 @@ export default function FAQs() {
                 We will reach out to you within a few days to setup a meeting to
                 discuss the details of your situation.
               </p>
-              <p className={cn(["pb-3"])}>
-                Depending on the lender and the loan details, most loans can be
-                funded in 3-6 months.
-              </p>
             </Item>
           </Accordion>
         </div>
@@ -103,11 +99,7 @@ const Item = ({
 }) => {
   return (
     <AccordionItem
-      className={cn([
-        "data-[state=open]:text-sky-600",
-        "p-4",
-        "text-2xl",
-      ])}
+      className={cn(["data-[state=open]:text-sky-600", "p-4", "text-2xl"])}
       value={title}
     >
       <AccordionTrigger className={cn(["h-24"])}>{title}</AccordionTrigger>
