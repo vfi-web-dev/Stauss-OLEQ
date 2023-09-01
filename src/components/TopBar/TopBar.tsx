@@ -42,10 +42,17 @@ export default function TopBar() {
           "px-4",
         ])}
       >
-        <LogoSvg className={cn(["fill-white", "h-7", "sm:hidden"])} />
-        <WhiteNameSVG
-          className={cn(["fill-white", "h-7", "hidden", "sm:block"])}
-        />
+        <Link
+          onClick={(e) => {
+            scrollToElement(e, "top");
+          }}
+          href={"/"}
+        >
+          <LogoSvg className={cn(["fill-white", "h-7", "sm:hidden"])} />
+          <WhiteNameSVG
+            className={cn(["fill-white", "h-7", "hidden", "sm:block"])}
+          />
+        </Link>
         <div className={cn(["hidden", "sm:block"])}>
           {navigation.map((item) => (
             <Link
@@ -82,9 +89,7 @@ export default function TopBar() {
         >
           GET STARTED
         </Link>
-        <WhiteNameSVG
-          className={cn(["fill-white", "h-7", "sm:hidden"])}
-        />
+        <WhiteNameSVG className={cn(["fill-white", "h-7", "sm:hidden"])} />
       </nav>
     </div>
   );
