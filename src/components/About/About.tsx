@@ -30,11 +30,11 @@ export default function About() {
               <span className={cn(["pr-4"])}>
                 <LogoSvg className={cn(["fill-white", "h-6", "w-6"])} />
               </span>
-              V Financial Sourcing is a capital connection platform designed to
-              connect clients with the right lender for their equipment &
-              project funding needs. Our team understands the uncertainty of
-              when an organization may need to explore financing options, and
-              the purchasing and projects are moving targets.
+              V Financial Sourcing is a capital connection service designed to
+              connect clients with the right lender for their debt financing
+              solutions. Our team understands the uncertainty of when an
+              organization may need to explore and execute funding solutions and
+              alternative sources of capital.
             </p>
           </div>
           <div
@@ -61,20 +61,20 @@ export default function About() {
           <span className={cn(["pr-4"])}>
             <LogoSvg className={cn(["fill-white", "h-6", "w-6"])} />
           </span>
-          With no upfront fees, our team is dedicated to working with our lender
-          network to ultimately provide you and your team with competitive and
-          favorable terms to obtain an approval and provide funding for your
-          equipment and projects.
+          Currently with no fees to the client, our team is dedicated to working
+          with our trusted network of lenders to ultimately provide you with
+          competitive and favorable terms to obtain an approval and provide
+          funding solutions for your debt financing needs.
         </p>
         <p className={clsx(["pt-3", "flex"])}>
           <span className={cn(["pr-4"])}>
             <LogoSvg className={cn(["fill-white", "h-6", "w-6"])} />
           </span>
           Our goal is to take the back and forth out of finding a funding
-          partner and to provide a connection that works best for the borrower.
-          Once a connection is made, our lenders will be ready to obtain the
-          needed information and will be ready to move quickly with a term sheet
-          for your review.
+          partner and to facilitate a connection that works best for the
+          borrower. Once a connection is made, our lenders will be ready to
+          obtain the needed information and will be ready to move quickly to
+          provide a term sheet for your review.
         </p>
       </div>
     </div>
