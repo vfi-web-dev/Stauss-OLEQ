@@ -9,15 +9,12 @@ export default function KeyFeatures() {
         <h1
           className={cn([
             "text-5xl",
-            "font-semibold font-serif",
+            "font-serif font-semibold",
             "text-center",
             "pb-12",
           ])}
         >
-          What Sets{" "}
-          <span className={cn(["text-sky-600"])}>
-            Us {" "}
-          </span>
+          What Sets <span className={cn(["text-sky-600"])}>Us </span>
           Apart
         </h1>
         <div className={cn([])}>
@@ -46,11 +43,7 @@ export default function KeyFeatures() {
                   "justify-self-center",
                 ])}
               >
-                <Image
-                  src={feature.src}
-                  fill
-                  alt="computer"
-                />
+                <Image src={feature.src} fill alt="computer" />
               </div>
               <h2
                 className={cn([
@@ -76,12 +69,12 @@ const keyFeatures = [
   },
   {
     content:
-      "Our direct lenders provide funding for New & Used Equipment in virtually all industries",
+      "Our direct and indirect lenders provide debt financing solutions for a wide range of capital needs, asset classes, and products",
     src: "/network.png",
   },
   {
     content:
-      "Diversify your lending resources with independent direct lenders that provide great flexibility and can finance all types of assets",
+      "Diversity your lending resources with independent direct and indirect lenders that provide great flexibility and can provide a funding product that meets your specific needs",
     src: "/factory.png",
   },
   {
