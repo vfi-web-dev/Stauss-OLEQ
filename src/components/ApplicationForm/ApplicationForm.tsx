@@ -73,7 +73,8 @@ const ApplicationForm = ({
   });
 
   React.useEffect(() => {
-    switch (form.watch("financeType")) {
+    const financeType = form.watch("financeType");
+    switch (financeType) {
       case "middleMarket":
         form.setValue("prevYearRevenue", [10_000_000]);
         break;
@@ -87,7 +88,7 @@ const ApplicationForm = ({
         form.setValue("prevYearRevenue", [0]);
         break;
     }
-  }, [form.watch("financeType")]);
+  }, [form]);
 
   const createM = api.deals.create.useMutation({
     onSuccess: () => {

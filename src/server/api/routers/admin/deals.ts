@@ -23,10 +23,30 @@ export const adminDealsRouter = createTRPCRouter({
       }),
     )
     .query(async ({ ctx, input }) => {
-      const { _, ...deal } = deals;
       const dealsDb = await ctx.db
         .select({
-          ...deal,
+          id: deals.id,
+          createdAt: deals.createdAt,
+          financeType: deals.financeType,
+          companyName: deals.companyName,
+          firstName: deals.firstName,
+          lastName: deals.lastName,
+          email: deals.email,
+          prevYearRevenue: deals.prevYearRevenue,
+          askAmount: deals.askAmount,
+          useOfFunds: deals.useOfFunds,
+          termLength: deals.termLength,
+          timelineMonths: deals.timelineMonths,
+          financialStatements: deals.financialStatements,
+          amountRaised: deals.amountRaised,
+          ownerInvested: deals.ownerInvested,
+          currentCash: deals.currentCash,
+          callTime: deals.callTime,
+          lenderContact: deals.lenderContact,
+          closed: deals.closed,
+          expectedCustomerIncome: deals.expectedCustomerIncome,
+          expectedLenderIncome: deals.expectedLenderIncome,
+          referral: deals.referral,
           lenderFirstName: users.firstName,
           lenderLastName: users.lastName,
           lenderCompany: lenders.name,
